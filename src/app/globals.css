@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-outfit);
+
+  --color-background: #f9fafb;
+  --color-surface: #ffffff;
+  --color-surface-highlight: #f3f4f6;
+  
+  --color-primary: #FF0000;
+  --color-primary-dark: #CC0000;
+  --color-secondary: #3B82F6;
+  --color-accent: #06b6d4;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  --color-text-main: #111827;
+  --color-text-muted: #6b7280;
+  --color-text-inverted: #f9fafb;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom Utilities from Mockup */
+@utility glass-header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility sidebar-item {
+  border-left-width: 3px;
+  border-left-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+  padding-left: 1.5rem; /* px-6 */
+  padding-right: 1.5rem;
+  padding-top: 0.75rem; /* py-3 */
+  padding-bottom: 0.75rem;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  color: var(--color-text-muted);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms; /* transition-colors */
+}
+
+@utility sidebar-item-active {
+  @apply sidebar-item;
+  background: linear-gradient(to right, rgba(255, 0, 0, 0.05), rgba(255, 0, 0, 0));
+  border-left-color: var(--color-primary);
+  color: var(--color-text-main);
+}
+
+@utility btn-primary {
+  background: linear-gradient(135deg, #FF0000, #CC0000);
+  color: white;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
 }

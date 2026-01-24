@@ -1,7 +1,7 @@
 # YouTube Content Engine - Coding Guidelines
 
 > **Project:** YouTube Content Engine (YCE)
-> **Tech Stack:** Next.js 14, TypeScript, Tailwind, Prisma, Neon, Better Auth, Stripe, Claude API
+> **Tech Stack:** Next.js 14, TypeScript, Tailwind, Prisma, Neon, Better Auth, Paystack, Vercel AI SDK + OpenRouter
 
 ---
 
@@ -188,7 +188,29 @@ export async function createProject(userId: string, data: ProjectCreateInput) {
 
 ---
 
-## AI Generation Pattern
+## AI Generation Pattern (Vercel AI SDK + OpenRouter)
+
+### Provider Setup
+Configure OpenRouter as the AI provider for multi-model access.
+
+```tsx
+// src/lib/ai/provider.ts
+import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+
+export const openrouter = createOpenRouter({
+  apiKey: process.env.OPENROUTER_API_KEY,
+});
+
+// Available models via OpenRouter
+export const models = {
+  claude: openrouter('anthropic/claude-sonnet-4-20250514'),
+  gpt4: openrouter('openai/gpt-4o'),
+  gemini: openrouter('google/gemini-2.0-flash-001'),
+} as const;
+
+// Default model for generation
+export const defaultModel = models.claude;
+```
 
 ### Prompt Templates
 Store prompts as template strings with placeholders.
@@ -211,15 +233,14 @@ Output as JSON array:
 `;
 ```
 
-### Generation Service
-Wrap AI calls in typed services.
+### Generation Service (generateText)
+Use `generateText` for single-response AI calls.
 
 ```tsx
 // src/lib/ai/packaging.ts
-import Anthropic from '@anthropic-ai/sdk';
+import { generateText } from 'ai';
+import { defaultModel } from './provider';
 import { TITLE_GENERATION_PROMPT } from './prompts/titles';
-
-const anthropic = new Anthropic();
 
 interface TitleOption {
   archetype: string;
@@ -237,14 +258,64 @@ export async function generateTitles(
     .replace('{{niche}}', niche)
     .replace('{{avatar}}', JSON.stringify(avatar));
 
-  const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-20250514',
-    max_tokens: 2000,
-    messages: [{ role: 'user', content: prompt }],
+  const { text } = await generateText({
+    model: defaultModel,
+    prompt,
+    maxTokens: 2000,
   });
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : '';
   return JSON.parse(text) as TitleOption[];
+}
+```
+
+### Streaming Generation (streamText)
+Use `streamText` for real-time streaming responses.
+
+```tsx
+// src/app/api/generate/script/route.ts
+import { streamText } from 'ai';
+import { defaultModel } from '@/lib/ai/provider';
+
+export async function POST(req: Request) {
+  const user = await getAuthUser();
+  if (!user) return unauthorizedResponse();
+
+  const { topic, avatar, structure } = await req.json();
+
+  const result = streamText({
+    model: defaultModel,
+    prompt: buildScriptPrompt(topic, avatar, structure),
+    maxTokens: 4000,
+  });
+
+  return result.toDataStreamResponse();
+}
+```
+
+### Structured Output (generateObject)
+Use `generateObject` with Zod schemas for typed responses.
+
+```tsx
+// src/lib/ai/strategy.ts
+import { generateObject } from 'ai';
+import { defaultModel } from './provider';
+import { z } from 'zod';
+
+const TopicAnalysisSchema = z.object({
+  validatedTopic: z.string(),
+  demandScore: z.number().min(0).max(100),
+  competitionLevel: z.enum(['low', 'medium', 'high']),
+  recommendations: z.array(z.string()),
+});
+
+export async function analyzeTopicDemand(topic: string, niche: string) {
+  const { object } = await generateObject({
+    model: defaultModel,
+    schema: TopicAnalysisSchema,
+    prompt: `Analyze topic demand for "${topic}" in the ${niche} niche...`,
+  });
+
+  return object;
 }
 ```
 
@@ -448,11 +519,22 @@ export function PhaseCard({ phase, status, onClick }: PhaseCardProps) {
 
 ```env
 # .env.local
+
+# Database
 DATABASE_URL=postgresql://...
-ANTHROPIC_API_KEY=sk-ant-...
-STRIPE_SECRET_KEY=sk_live_...
-STRIPE_WEBHOOK_SECRET=whsec_...
+
+# AI Provider (OpenRouter - provides access to Claude, GPT-4, Gemini, etc.)
+OPENROUTER_API_KEY=sk-or-...
+
+# Payments (Paystack)
+PAYSTACK_SECRET_KEY=sk_live_...
+PAYSTACK_PUBLIC_KEY=pk_live_...
+PAYSTACK_WEBHOOK_SECRET=...
+
+# Auth
 BETTER_AUTH_SECRET=...
+
+# App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 

@@ -40,7 +40,7 @@ A YouTube content creation pipeline that automates:
 - **Phase 5 (Distribution):** 2-week cross-platform calendar
 
 ### Two Products
-1. **SaaS Web App:** Next.js, Tailwind, Prisma, Neon, Better Auth, Stripe
+1. **SaaS Web App:** Next.js, Tailwind, Prisma, Neon, Better Auth, Paystack
 2. **Skill Pack:** Installable Antigravity/Cursor skills + workflows
 
 ---
@@ -55,8 +55,8 @@ UI Components:   shadcn/ui
 Database:        Neon (PostgreSQL)
 ORM:             Prisma
 Auth:            Better Auth
-Payments:        Stripe
-AI:              Claude API (Anthropic)
+Payments:        Paystack
+AI:              Vercel AI SDK + OpenRouter (multi-model: Claude, GPT-4, Gemini)
 Hosting:         Vercel
 ```
 
@@ -144,28 +144,44 @@ Before starting any feature, read:
 
 ---
 
-## AI Generation Pattern
+## AI Generation Pattern (Vercel AI SDK + OpenRouter)
 
 All AI generation should follow this pattern:
 
 ```typescript
-// 1. Define prompt template
+// 1. Import from Vercel AI SDK + OpenRouter provider
+import { generateText, streamText, generateObject } from 'ai';
+import { openrouter } from '@/lib/ai/provider';
+
+// 2. Define prompt template
 const PROMPT = `...{{placeholder}}...`;
 
-// 2. Create typed service function
+// 3. Create typed service function
 async function generateX(input: InputType): Promise<OutputType> {
   const prompt = PROMPT.replace('{{placeholder}}', input.value);
   
-  const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-20250514',
-    max_tokens: 2000,
-    messages: [{ role: 'user', content: prompt }],
+  // Option A: Single response
+  const { text } = await generateText({
+    model: openrouter('anthropic/claude-sonnet-4-20250514'),
+    prompt,
+    maxTokens: 2000,
   });
   
-  return parseResponse(response);
+  return parseResponse(text);
 }
 
-// 3. Expose via API route
+// 4. For streaming responses (scripts, long content)
+async function streamX(input: InputType) {
+  const result = streamText({
+    model: openrouter('anthropic/claude-sonnet-4-20250514'),
+    prompt: buildPrompt(input),
+    maxTokens: 4000,
+  });
+  
+  return result.toDataStreamResponse();
+}
+
+// 5. Expose via API route
 export async function POST(req: Request) {
   const user = await getAuthUser();
   if (!user) return unauthorizedResponse();
@@ -176,6 +192,23 @@ export async function POST(req: Request) {
   const result = await generateX(validated);
   return NextResponse.json(result);
 }
+```
+
+### Provider Setup (lib/ai/provider.ts)
+
+```typescript
+import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+
+export const openrouter = createOpenRouter({
+  apiKey: process.env.OPENROUTER_API_KEY,
+});
+
+// Easily switch models
+export const models = {
+  claude: openrouter('anthropic/claude-sonnet-4-20250514'),
+  gpt4: openrouter('openai/gpt-4o'),
+  gemini: openrouter('google/gemini-2.0-flash-001'),
+};
 ```
 
 ---

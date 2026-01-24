@@ -97,8 +97,9 @@ YouTube Content Engine reduces this to **30-60 minutes** of guided AI interactio
 │  ├── /api/research/* (Google Trends, externals)        │
 │  └── /api/export (markdown, PDF)                        │
 ├─────────────────────────────────────────────────────────┤
-│  [AI Engine]                                            │
-│  ├── Claude/Gemini API                                  │
+│  [AI Engine - Vercel AI SDK + OpenRouter]               │
+│  ├── OpenRouter Provider (multi-model access)           │
+│  ├── Vercel AI SDK (generateText, streamText, tools)    │
 │  ├── Prompt templates (per phase)                       │
 │  └── Output structured as JSON → UI                     │
 ├─────────────────────────────────────────────────────────┤
@@ -230,8 +231,8 @@ YouTube Content Engine reduces this to **30-60 minutes** of guided AI interactio
 - **Database:** Neon (PostgreSQL) or Supabase
 - **ORM:** Prisma
 - **Auth:** Better Auth
-- **Payments:** Stripe
-- **AI:** Claude API (primary), OpenAI (backup)
+- **Payments:** Paystack
+- **AI:** Vercel AI SDK + OpenRouter (multi-model access: Claude, GPT-4, Gemini, etc.)
 - **Hosting:** Vercel
 
 ### Skill Pack Stack
