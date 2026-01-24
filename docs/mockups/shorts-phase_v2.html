@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE - Shorts v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#f9fafb', surface: '#ffffff', surfaceHighlight: '#f3f4f6',
+                        primary: '#FF0000', accent: '#f43f5e', text: { main: '#111827', muted: '#6b7280' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9fafb;
+            color: #111827;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .sidebar {
+            background: #ffffff;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .short-card {
+            transition: transform 0.2s;
+        }
+
+        .short-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-20 sidebar flex flex-col items-center py-6 gap-6">
+        <div
+            class="w-10 h-10 bg-gradient-to-br from-primary to-purple-500 rounded-lg flex items-center justify-center font-bold text-gray-900 mb-4">
+            S</div>
+        <div
+            class="w-10 h-10 rounded-lg flex items-center justify-center text-text-muted hover:bg-surfaceHighlight/50 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+        </div>
+        <div
+            class="w-10 h-10 rounded-lg bg-surfaceHighlight/50 flex items-center justify-center text-accent border border-accent/50 relative group">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <div
+                class="absolute left-14 bg-surface px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition">
+                Shorts Bridge</div>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto bg-background p-8">
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold font-heading">Shorts Bridge</h1>
+                <p class="text-text-muted">6 Strategic Shorts for "AI Design Tutorial"</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium bg-surfaceHighlight px-3 py-1 rounded-full">3 Topic • 3 Extract</span>
+            </div>
+        </header>
+
+        <!-- Topic Shorts Row -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="text-primary">#</span> Topic Shorts (High Reach)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Short 1 -->
+                <div class="short-card bg-surface p-5 rounded-2xl border border-gray-200 relative overflow-hidden">
+                    <div
+                        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
+                        1</div>
+                    <div class="text-xs font-bold text-text-muted uppercase mb-2">Trend Jack</div>
+                    <h3 class="font-bold text-lg mb-4">"Midjourney v6 is LYING to you"</h3>
+                    <div class="p-3 bg-surfaceHighlight/50 rounded-lg text-sm text-text-muted mb-4">
+                        Hook: Stop believing these perfect AI renders...
+                    </div>
+                    <button
+                        class="w-full py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-medium transition">Edit
+                        Script</button>
+                </div>
+
+                <!-- Short 2 -->
+                <div class="short-card bg-surface p-5 rounded-2xl border border-gray-200 relative overflow-hidden">
+                    <div
+                        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
+                        2</div>
+                    <div class="text-xs font-bold text-text-muted uppercase mb-2">Mistake Fix</div>
+                    <h3 class="font-bold text-lg mb-4">"Your AI UI sucks (Fix it in 5s)"</h3>
+                    <div class="p-3 bg-surfaceHighlight/50 rounded-lg text-sm text-text-muted mb-4">
+                        Hook: Does your button look like this? It's wrong.
+                    </div>
+                    <button
+                        class="w-full py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-medium transition">Edit
+                        Script</button>
+                </div>
+
+                <!-- Short 3 -->
+                <div class="short-card bg-surface p-5 rounded-2xl border border-gray-200 relative overflow-hidden">
+                    <div
+                        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
+                        3</div>
+                    <div class="text-xs font-bold text-text-muted uppercase mb-2">Industry Secret</div>
+                    <h3 class="font-bold text-lg mb-4">"The Secret Tool Pros Use"</h3>
+                    <div class="p-3 bg-surfaceHighlight/50 rounded-lg text-sm text-text-muted mb-4">
+                        Hook: Senior designers don't use DALL-E. They use this.
+                    </div>
+                    <button
+                        class="w-full py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-medium transition">Edit
+                        Script</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extract Shorts Row -->
+        <section>
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="text-accent">#</span> Extract Shorts (Conversion)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Extract 1 -->
+                <div class="short-card bg-surface p-5 rounded-2xl border border-gray-200 relative overflow-hidden group">
+                    <div class="absolute inset-0 border-2 border-accent/20 rounded-2xl pointer-events-none"></div>
+                    <div class="text-xs font-bold text-accent uppercase mb-2">From Script 0:45</div>
+                    <h3 class="font-bold text-lg mb-4">"The VibeCode Protocol Explained"</h3>
+                    <p class="text-sm text-text-muted mb-4">Direct extract from main video explanation.</p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs bg-accent/10 text-accent px-2 py-1 rounded">Clip</span>
+                        <span class="text-xs text-text-muted">High Retention Segment</span>
+                    </div>
+                </div>
+
+                <!-- Placeholder for others -->
+                <div
+                    class="bg-surface/30 border border-dashed border-gray-200 rounded-xl flex items-center justify-center">
+                    <span class="text-text-muted text-sm">Extract 2 Placeholder</span>
+                </div>
+                <div
+                    class="bg-surface/30 border border-dashed border-gray-200 rounded-xl flex items-center justify-center">
+                    <span class="text-text-muted text-sm">Extract 3 Placeholder</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>
+
+
+

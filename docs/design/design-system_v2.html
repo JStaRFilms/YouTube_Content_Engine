@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE Design System v2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#f9fafb', // Slate 900
+                        surface: '#ffffff',    // Slate 800
+                        surfaceHighlight: '#f3f4f6', // Slate 700
+                        primary: '#FF0000',    // YouTube Red
+                        primaryDark: '#CC0000', // Dark Red
+                        secondary: '#3B82F6',  // Royal Blue
+                        accent: '#06b6d4',     // Cyan 500
+                        success: '#10b981',    // Emerald 500
+                        warning: '#f59e0b',    // Amber 500
+                        error: '#ef4444',      // Red 500
+                        text: {
+                            main: '#111827',   // Slate 50
+                            muted: '#6b7280',  // Slate 400
+                            inverted: '#f9fafb' // Slate 900
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 10px #FF0000' },
+                            '50%': { boxShadow: '0 0 20px #3B82F6' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #FF0000, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .nav-item.active {
+            color: #FF0000;
+            background: rgba(139, 92, 246, 0.1);
+        }
+    </style>
+</head>
+
+<body class="p-8 pb-32">
+
+    <!-- Header -->
+    <div class="max-w-7xl mx-auto mb-16 animate-fade-in">
+        <div class="flex items-center gap-4 mb-4">
+            <!-- YCE Monogram -->
+            <div
+                class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg shadow-red-500/20">
+                <span class="font-heading font-bold text-2xl text-gray-900">Y</span>
+            </div>
+            <h1 class="text-4xl font-bold font-heading">VibeCode Design System <span class="text-primary">v2</span></h1>
+        </div>
+        <p class="text-text-muted text-xl max-w-2xl">
+            A hybrid aesthetic combining <span class="text-primary">Professional Trust</span> with <span
+                class="gradient-text font-bold">Playful Creativity</span>.
+            Designed for the YouTube Content Engine.
+        </p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Left Column: Branding & Core -->
+        <div class="lg:col-span-4 space-y-12">
+
+            <!-- Branding -->
+            <section class="animate-slide-up" style="animation-delay: 0.1s;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-accent">#</span> Branding
+                </h2>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center shadow-lg shadow-red-500/30 transform hover:rotate-6 transition-transform cursor-pointer">
+                            <span class="font-heading font-bold text-3xl text-gray-900">YCE</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">YCE Monogram</h3>
+                            <p class="text-sm text-text-muted">Gradient Primary</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-surfaceHighlight border border-gray-200 flex items-center justify-center">
+                            <span class="font-heading font-bold text-primary">Y</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                            <span class="font-heading font-bold text-background">Y</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Colors -->
+            <section class="animate-slide-up" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-accent">#</span> Color Palette
+                </h2>
+                <div class="space-y-4">
+                    <!-- Violet -->
+                    <div class="group cursor-pointer">
+                        <div
+                            class="h-12 rounded-lg bg-primary mb-2 shadow-lg shadow-primary/20 group-hover:scale-[1.02] transition-transform">
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-900 font-medium">Primary</span>
+                            <span class="text-text-muted">YouTube Red / #FF0000</span>
+                        </div>
+                    </div>
+                    <!-- Fuchsia -->
+                    <div class="group cursor-pointer">
+                        <div
+                            class="h-12 rounded-lg bg-secondary mb-2 shadow-lg shadow-secondary/20 group-hover:scale-[1.02] transition-transform">
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-900 font-medium">Secondary</span>
+                            <span class="text-text-muted">Royal Blue / #3B82F6</span>
+                        </div>
+                    </div>
+                    <!-- Backgrounds -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 rounded-lg bg-background border border-gray-200">
+                            <span class="text-xs text-text-muted">Background</span>
+                            <div class="text-gray-900 font-mono text-xs mt-1">#f9fafb</div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-surface border border-gray-200">
+                            <span class="text-xs text-text-muted">Surface</span>
+                            <div class="text-gray-900 font-mono text-xs mt-1">#ffffff</div>
+                        </div>
+                    </div>
+                    <!-- Semantic -->
+                    <div class="flex gap-2">
+                        <div class="h-8 flex-1 rounded bg-success"></div>
+                        <div class="h-8 flex-1 rounded bg-warning"></div>
+                        <div class="h-8 flex-1 rounded bg-error"></div>
+                        <div class="h-8 flex-1 rounded bg-accent"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typography -->
+            <section class="animate-slide-up" style="animation-delay: 0.3s;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-accent">#</span> Typography
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <h1 class="text-4xl font-bold mb-2">Display Heading</h1>
+                        <p class="text-xs text-text-muted font-mono">Outfit Bold / 4xl</p>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2 text-gray-900">Section Heading</h2>
+                        <p class="text-xs text-text-muted font-mono">Outfit Bold / 2xl</p>
+                    </div>
+                    <div>
+                        <p class="text-base text-text-muted leading-relaxed">
+                            Inter is used for body text. It provides excellent legibility for complex dashboards and
+                            long-form content.
+                            The <span class="text-primary font-medium">contrast</span> is carefully managed to reduce
+                            eye strain in dark mode.
+                        </p>
+                        <p class="text-xs text-text-muted font-mono mt-2">Inter Regular / Base</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Middle Column: Components -->
+        <div class="lg:col-span-8 space-y-12">
+
+            <!-- Cards & Glassmorphism -->
+            <section class="animate-slide-up" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-accent">#</span> Cards & Panels
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Standard Card -->
+                    <div
+                        class="bg-surface rounded-2xl p-6 border border-gray-200 hover:border-gray-200 transition-colors">
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <span
+                                class="text-xs font-medium px-2 py-1 rounded-full bg-success/10 text-success">Active</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">Standard Card</h3>
+                        <p class="text-sm text-text-muted mb-4">Base surface component for dashboards.</p>
+                        <div class="w-full h-1 bg-surfaceHighlight rounded-full overflow-hidden">
+                            <div class="w-2/3 h-full bg-primary rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Glass Card -->
+                    <div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+                        <div
+                            class="absolute -right-4 -top-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/30 transition-colors">
+                        </div>
+                        <h3 class="text-lg font-bold mb-1 relative z-10">Glassmorphism Panel</h3>
+                        <p class="text-sm text-text-muted mb-4 relative z-10">Used for overlay elements cards.</p>
+                        <button
+                            class="relative z-10 text-sm font-medium text-accent hover:text-gray-900 transition-colors">View
+                            Details →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buttons & Interactions -->
+            <section class="animate-slide-up" style="animation-delay: 0.3s;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-accent">#</span> Interactive Elements
+                </h2>
+                <div class="glass-panel p-8 rounded-2xl space-y-8">
+
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <button class="btn-primary px-6 py-2.5 rounded-xl font-medium">Primary Action</button>
+                        <button
+                            class="bg-surface hover:bg-surfaceHighlight border border-gray-200 text-gray-900 px-6 py-2.5 rounded-xl font-medium transition-colors">Secondary</button>
+                        <button class="text-text-muted hover:text-gray-900 font-medium px-4">Ghost Button</button>
+                        <button
+                            class="w-10 h-10 rounded-xl bg-surface border border-gray-200 flex items-center justify-center text-text-muted hover:text-gray-900 hover:border-primary/50 transition-colors">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Inputs -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-text-muted">Email Address</label>
+                            <input type="text" placeholder="user@example.com"
+                                class="w-full bg-background border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-text-muted">Select Phase</label>
+                            <select
+                                class="w-full bg-background border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none">
+                                <option>Strategy Phase</option>
+                                <option>Scripting Phase</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Example -->
+            <section class="animate-slide-up" style="animation-delay: 0.4s;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-accent">#</span> Navigation Shell
+                </h2>
+                <div class="border border-gray-200 rounded-2xl overflow-hidden flex h-64">
+                    <!-- Sidebar -->
+                    <div class="w-64 bg-surface border-r border-gray-200 p-4 flex flex-col gap-2">
+                        <div class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            <span class="font-medium">Dashboard</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-text-muted hover:text-gray-900 hover:bg-gray-100 cursor-pointer transition-colors">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                            <span class="font-medium">Analytics</span>
+                        </div>
+                    </div>
+                    <!-- Body -->
+                    <div class="flex-1 bg-background p-6">
+                        <div
+                            class="h-full border-2 border-dashed border-gray-200 rounded-xl flex items-center justify-center text-text-muted">
+                            Page Content Area
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+
+

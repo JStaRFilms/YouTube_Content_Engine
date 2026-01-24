@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Content Engine - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .creative-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .bounce-animation {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-neutral-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold gradient-text creative-font">YCE</div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-neutral-600 hover:text-indigo-500 transition-colors">Features</a>
+                    <a href="#pricing" class="text-neutral-600 hover:text-indigo-500 transition-colors">Pricing</a>
+                    <a href="#testimonials" class="text-neutral-600 hover:text-indigo-500 transition-colors">Testimonials</a>
+                    <a href="#docs" class="text-neutral-600 hover:text-indigo-500 transition-colors">Docs</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-neutral-600 hover:text-indigo-500 transition-colors">Sign In</button>
+                    <button class="px-4 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl font-bold mb-6 creative-font">
+                        Create YouTube Videos 10x Faster
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        Transform 16 hours of planning into 30 minutes of AI-powered content creation. 
+                        From topic validation to distribution calendar.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <button class="px-8 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-neutral-50 transition-colors hover-lift">
+                            Start Free Trial
+                        </button>
+                        <button class="px-8 py-3 bg-white/20 glass-effect text-white rounded-lg font-semibold hover:bg-white/30 transition-colors hover-lift">
+                            Watch Demo
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-6 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-emerald-400 mr-2"></i>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-emerald-400 mr-2"></i>
+                            <span>Setup in 2 minutes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white/10 glass-effect rounded-2xl p-8 floating">
+                        <div class="aspect-video bg-neutral-900 rounded-lg flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-play-circle text-6xl mb-4 bounce-animation"></i>
+                                <p class="text-lg font-semibold">See YCE in Action</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <p class="text-neutral-600">Trusted by content creators worldwide</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-indigo-600 mb-2">10K+</div>
+                    <p class="text-sm text-neutral-600">Videos Created</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-indigo-600 mb-2">2M+</div>
+                    <p class="text-sm text-neutral-600">Hours Saved</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-indigo-600 mb-2">95%</div>
+                    <p class="text-sm text-neutral-600">User Satisfaction</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-indigo-600 mb-2">50+</div>
+                    <p class="text-sm text-neutral-600">Countries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-neutral-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 creative-font">Everything You Need to Create</h2>
+                <p class="text-xl text-neutral-600">From idea to distribution, we've got you covered</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-xl p-8 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-search text-indigo-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Topic Validation</h3>
+                    <p class="text-neutral-600 mb-4">
+                        Cross-reference YouTube Studio, competitors, and Google Trends to find proven topics.
+                    </p>
+                    <ul class="space-y-2 text-sm text-neutral-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            3-source validation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Demand scoring
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Competitive analysis
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-xl p-8 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-magic text-pink-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Title Engineering</h3>
+                    <p class="text-neutral-600 mb-4">
+                        Generate 10 engineered titles using proven archetypes and psychological triggers.
+                    </p>
+                    <ul class="space-y-2 text-sm text-neutral-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Open loop titles
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Counterintuitive angles
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Thumbnail concepts
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-xl p-8 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-pen text-cyan-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Script Architecture</h3>
+                    <p class="text-neutral-600 mb-4">
+                        Build retention-focused scripts with hook-loop architecture and visual cue markers.
+                    </p>
+                    <ul class="space-y-2 text-sm text-neutral-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            4-step hook formula
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Loop structure
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Visual timeline
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-xl p-8 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-emerald-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Shorts Strategy</h3>
+                    <p class="text-neutral-600 mb-4">
+                        Generate 6 shorts scripts with posting schedule for maximum reach and engagement.
+                    </p>
+                    <ul class="space-y-2 text-sm text-neutral-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Topic shorts
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Extract clips
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            2-week calendar
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white rounded-xl p-8 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-film text-amber-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Production Planning</h3>
+                    <p class="text-neutral-600 mb-4">
+                        Get detailed edit plans, sound design, and quality checklists for flawless production.
+                    </p>
+                    <ul class="space-y-2 text-sm text-neutral-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Edit rotation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Sound design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            QC checklist
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white rounded-xl p-8 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-share-alt text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Distribution Engine</h3>
+                    <p class="text-neutral-600 mb-4">
+                        Auto-generate SEO metadata and cross-platform posting schedules for maximum impact.
+                    </p>
+                    <ul class="space-y-2 text-sm text-neutral-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            SEO metadata
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            Social calendar
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-2"></i>
+                            LinkedIn posts
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 creative-font">Choose Your Plan</h2>
+                <p class="text-xl text-neutral-600">Start free, scale as you grow</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Free Plan -->
+                <div class="bg-neutral-50 rounded-xl p-8 hover-lift">
+                    <h3 class="text-xl font-semibold mb-4">Free</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$0</span>
+                        <span class="text-neutral-600">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>1 project per month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>Basic features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>Community support</span>
+                        </li>
+                        <li class="flex items-center text-neutral-400">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                    <button class="w-full px-6 py-3 bg-white border border-neutral-300 rounded-lg font-medium hover:bg-neutral-50 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="bg-indigo-600 text-white rounded-xl p-8 hover-lift transform scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold">Pro</h3>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Most Popular</span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$49</span>
+                        <span class="opacity-80">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-300 mr-3"></i>
+                            <span>10 projects per month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-300 mr-3"></i>
+                            <span>All features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-300 mr-3"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-300 mr-3"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                    <button class="w-full px-6 py-3 bg-white text-indigo-600 rounded-lg font-medium hover:bg-neutral-50 transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Agency Plan -->
+                <div class="bg-neutral-50 rounded-xl p-8 hover-lift">
+                    <h3 class="text-xl font-semibold mb-4">Agency</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$99</span>
+                        <span class="text-neutral-600">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>Unlimited projects</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>Team collaboration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>Dedicated support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-emerald-500 mr-3"></i>
+                            <span>Custom integrations</span>
+                        </li>
+                    </ul>
+                    <button class="w-full px-6 py-3 bg-white border border-neutral-300 rounded-lg font-medium hover:bg-neutral-50 transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-neutral-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 creative-font">Loved by Creators</h2>
+                <p class="text-xl text-neutral-600">See what our users have to say</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/user1/48/48.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Alex Chen</h4>
+                            <p class="text-sm text-neutral-600">Tech YouTuber</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                    </div>
+                    <p class="text-neutral-600">
+                        "YCE cut my content planning from 12 hours to 45 minutes. The topic validation alone is worth the price."
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/user2/48/48.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Sarah Miller</h4>
+                            <p class="text-sm text-neutral-600">Content Agency</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                    </div>
+                    <p class="text-neutral-600">
+                        "We manage 25 creator accounts with YCE. It standardized our entire workflow and improved content quality."
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/user3/48/48.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Mike Johnson</h4>
+                            <p class="text-sm text-neutral-600">Educational Creator</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                    </div>
+                    <p class="text-neutral-600">
+                        "The script architecture feature doubled my audience retention. I can't imagine creating content without it now."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 hero-gradient text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-4 creative-font">Ready to 10x Your Content Creation?</h2>
+            <p class="text-xl mb-8 opacity-90">
+                Join thousands of creators who save hours every week with YCE
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-neutral-50 transition-colors hover-lift">
+                    Start Free Trial
+                </button>
+                <button class="px-8 py-3 bg-white/20 glass-effect text-white rounded-lg font-semibold hover:bg-white/30 transition-colors hover-lift">
+                    Book a Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold gradient-text creative-font mb-4">YCE</div>
+                    <p class="text-neutral-400">
+                        The complete YouTube content engine for serious creators.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-neutral-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-neutral-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-neutral-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-neutral-400">
+                <p>&copy; 2026 YouTube Content Engine. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
