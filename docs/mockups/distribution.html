@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE - Distribution Phase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f1', 100: '#ffdfdf', 200: '#ffc5c5', 300: '#ff9d9d', 400: '#ff6464',
+                            500: '#ff0000', 600: '#dd0000', 700: '#b90000', 800: '#990909', 900: '#7f0e0e',
+                        },
+                        slate: { 850: '#1e293b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
+                    },
+                    animation: { 'bounce-short': 'bounce 0.5s infinite' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Roboto', sans-serif; }
+        .hover-bounce { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-bounce:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-20 lg:w-64 bg-slate-900 text-white fixed h-full flex flex-col transition-all z-20">
+        <div class="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-800">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white shrink-0">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </div>
+            <span class="ml-3 font-bold text-lg hidden lg:block">Content<span class="text-primary-500">Engine</span></span>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <a href="strategy.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="brain-circuit" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">1. Strategy</span>
+            </a>
+            <a href="packaging.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">2. Packaging</span>
+            </a>
+            <a href="scripting.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="file-text" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3. Scripting</span>
+            </a>
+            <a href="shorts.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="smartphone" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3.5 Shorts</span>
+            </a>
+            <a href="production.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="camera" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">4. Production</span>
+            </a>
+            <a href="distribution.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 bg-primary-600 text-white border-l-4 border-white lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="share-2" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">5. Distribution</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-20 lg:ml-64 flex-1">
+        
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8 sticky top-0 z-10">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Distribution Hub</h1>
+                <p class="text-xs text-slate-500">React Performance Guide 2026</p>
+            </div>
+            <div class="flex items-center gap-3">
+                 <button class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-bold py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4"></i> Add to Calendar
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Posting Schedule -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-primary-600"></i> 2-Week Schedule
+                    </h2>
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <!-- Day 1 -->
+                        <div class="p-4 border-b border-slate-100 flex items-center gap-4 hover:bg-slate-50 transition-colors">
+                            <div class="w-16 text-center">
+                                <span class="block text-xs font-bold text-slate-500 uppercase">Mon</span>
+                                <span class="block text-2xl font-black text-slate-900">12</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary-100 text-primary-700 uppercase">Main Video</span>
+                                    <span class="text-sm font-bold text-slate-900">YouTube Upload</span>
+                                </div>
+                                <p class="text-xs text-slate-500">10:00 AM EST • "React Compiler: Is Manual Optimization Dead?"</p>
+                            </div>
+                            <button class="text-slate-400 hover:text-primary-600"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                        </div>
+
+                         <!-- Day 1 Short -->
+                         <div class="p-4 border-b border-slate-100 flex items-center gap-4 hover:bg-slate-50 transition-colors bg-slate-50/50">
+                            <div class="w-16 text-center opacity-50">
+                                <span class="block text-xs font-bold text-slate-500 uppercase">Mon</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 uppercase">Short #1</span>
+                                    <span class="text-sm font-bold text-slate-900">TikTok & YT Shorts</span>
+                                </div>
+                                <p class="text-xs text-slate-500">12:00 PM EST • "Stop Using useEffect"</p>
+                            </div>
+                             <button class="text-slate-400 hover:text-primary-600"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                        </div>
+
+                         <!-- Day 3 -->
+                         <div class="p-4 border-b border-slate-100 flex items-center gap-4 hover:bg-slate-50 transition-colors">
+                            <div class="w-16 text-center">
+                                <span class="block text-xs font-bold text-slate-500 uppercase">Wed</span>
+                                <span class="block text-2xl font-black text-slate-900">14</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 uppercase">LinkedIn</span>
+                                    <span class="text-sm font-bold text-slate-900">Text Post</span>
+                                </div>
+                                <p class="text-xs text-slate-500">09:00 AM EST • "Why I stopped using memoization..."</p>
+                            </div>
+                             <button class="text-slate-400 hover:text-primary-600"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metadata & LinkedIn -->
+                <div class="lg:col-span-1 space-y-6">
+                    
+                    <!-- Metadata Box -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="tags" class="w-4 h-4 text-primary-600"></i> SEO Metadata
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Generated Description</label>
+                                <textarea readonly class="w-full text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded p-2 h-24 resize-none">In this video, we explore the new React Compiler and why manual optimization like useMemo and useCallback might be a thing of the past.
+
+Timestamps:
+0:00 - The Hook
+0:45 - Breaking Beliefs
+...</textarea>
+                                <button class="mt-2 text-xs font-medium text-primary-600 hover:underline">Copy to Clipboard</button>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Tags</label>
+                                <div class="flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded">#reactjs</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded">#webdev</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-1 rounded">#programming</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn Box -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                         <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-blue-700"></i> LinkedIn Post
+                        </h3>
+                        <p class="text-xs text-slate-600 italic mb-4">"Ready-to-post text based on your script's 'Breaking Beliefs' section."</p>
+                         <button class="w-full text-center py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+                            View 3 Post Options
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-end pt-8 border-t border-slate-200">
+                <a href="export.html" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover-bounce transition-all flex items-center gap-2">
+                    Complete Project <i data-lucide="check-circle" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

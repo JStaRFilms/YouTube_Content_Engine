@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE - Packaging Phase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f1', 100: '#ffdfdf', 200: '#ffc5c5', 300: '#ff9d9d', 400: '#ff6464',
+                            500: '#ff0000', 600: '#dd0000', 700: '#b90000', 800: '#990909', 900: '#7f0e0e',
+                        },
+                        slate: { 850: '#1e293b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
+                    },
+                    animation: { 'bounce-short': 'bounce 0.5s infinite' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Roboto', sans-serif; }
+        .hover-bounce { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-bounce:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-20 lg:w-64 bg-slate-900 text-white fixed h-full flex flex-col transition-all z-20">
+        <div class="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-800">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white shrink-0">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </div>
+            <span class="ml-3 font-bold text-lg hidden lg:block">Content<span class="text-primary-500">Engine</span></span>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <a href="strategy.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="brain-circuit" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">1. Strategy</span>
+            </a>
+            <a href="packaging.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 bg-primary-600 text-white border-l-4 border-white lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">2. Packaging</span>
+            </a>
+            <a href="scripting.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="file-text" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3. Scripting</span>
+            </a>
+            <a href="shorts.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="smartphone" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3.5 Shorts</span>
+            </a>
+            <a href="production.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="camera" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">4. Production</span>
+            </a>
+            <a href="distribution.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="share-2" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">5. Distribution</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-20 lg:ml-64 flex-1">
+        
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8 sticky top-0 z-10">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Packaging Lab</h1>
+                <p class="text-xs text-slate-500">React Performance Guide 2026</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-bold py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Regenerate All
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                
+                <!-- Title Generator -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="type" class="w-5 h-5 text-primary-600"></i> Engineered Titles
+                    </h2>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="divide-y divide-slate-100">
+                            <!-- Option 1 -->
+                            <label class="flex items-start gap-4 p-4 hover:bg-slate-50 cursor-pointer transition-colors">
+                                <input type="radio" name="title" class="mt-1.5 w-4 h-4 text-primary-600 border-slate-300 focus:ring-primary-500">
+                                <div class="space-y-1">
+                                    <p class="font-bold text-slate-900 text-lg">Stop Using useEffect (Use This Instead)</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-500">Negativity Bias</span>
+                                        <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-500">Curiosity Gap</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Option 2 -->
+                            <label class="flex items-start gap-4 p-4 hover:bg-slate-50 cursor-pointer transition-colors bg-primary-50 border-l-4 border-primary-500">
+                                <input type="radio" name="title" checked class="mt-1.5 w-4 h-4 text-primary-600 border-slate-300 focus:ring-primary-500">
+                                <div class="space-y-1">
+                                    <p class="font-bold text-slate-900 text-lg">React Compiler: Is Manual Optimization Dead?</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-500">Question</span>
+                                        <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-500">New Mechanism</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                             <!-- Option 3 -->
+                             <label class="flex items-start gap-4 p-4 hover:bg-slate-50 cursor-pointer transition-colors">
+                                <input type="radio" name="title" class="mt-1.5 w-4 h-4 text-primary-600 border-slate-300 focus:ring-primary-500">
+                                <div class="space-y-1">
+                                    <p class="font-bold text-slate-900 text-lg">Why 90% of React Apps Are Slow</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-500">Statistic</span>
+                                        <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-500">Fear</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thumbnail Concepts -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="image" class="w-5 h-5 text-primary-600"></i> Thumbnail Concepts
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Concept Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 hover:border-primary-300 transition-colors cursor-pointer ring-2 ring-primary-500 ring-offset-2">
+                            <div class="aspect-video bg-slate-100 rounded-lg flex items-center justify-center relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-slate-900/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button class="bg-white text-slate-900 px-4 py-2 rounded-lg font-bold text-sm">Preview Prompt</button>
+                                </div>
+                                <div class="text-center p-4">
+                                    <p class="font-mono text-xs text-slate-400 mb-2">VISUALIZATION</p>
+                                    <p class="text-slate-500 text-sm">Split screen. Left: "Old React" (Red X, messy code). Right: "New React" (Green Check, clean code). Face: Shocked/Realization.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Concept A: The Comparison</h3>
+                                <p class="text-sm text-slate-500 mt-1">Classic before/after. High CTR potential due to immediate value proposition.</p>
+                            </div>
+                        </div>
+
+                        <!-- Concept Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 hover:border-primary-300 transition-colors cursor-pointer opacity-70 hover:opacity-100">
+                            <div>
+                                <h3 class="font-bold text-slate-900">Concept B: The "Dead" Grave</h3>
+                                <p class="text-sm text-slate-500 mt-1">Gravestone labeled "useEffect". Hand rising from ground labeled "Compiler". High drama.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Synergy Check -->
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6">
+                <h3 class="font-bold text-emerald-900 flex items-center gap-2 mb-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i> Synergy Check Passed
+                </h3>
+                <p class="text-emerald-800 text-sm">
+                    Selected Title: "React Compiler: Is Manual Optimization Dead?"<br>
+                    Selected Thumb: Comparison (Old vs New)<br>
+                    <strong>Verdict:</strong> Strong curiosity gap. The title asks a question, the thumbnail hints at the answer (green checkmark on new way).
+                </p>
+            </div>
+
+            <div class="flex justify-end pt-8 border-t border-slate-200">
+                <a href="scripting.html" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-primary-200 hover-bounce transition-all flex items-center gap-2">
+                    Next: Scripting Phase <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

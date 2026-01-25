@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE - Strategy Phase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f1', 100: '#ffdfdf', 200: '#ffc5c5', 300: '#ff9d9d', 400: '#ff6464',
+                            500: '#ff0000', 600: '#dd0000', 700: '#b90000', 800: '#990909', 900: '#7f0e0e',
+                        },
+                        slate: { 850: '#1e293b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
+                    },
+                    animation: { 'bounce-short': 'bounce 0.5s infinite' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Roboto', sans-serif; }
+        .hover-bounce { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-bounce:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Sidebar (Collapsed for focus or Standard) -->
+    <aside class="w-20 lg:w-64 bg-slate-900 text-white fixed h-full flex flex-col transition-all z-20">
+        <div class="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-800">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white shrink-0">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </div>
+            <span class="ml-3 font-bold text-lg hidden lg:block">Content<span class="text-primary-500">Engine</span></span>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <a href="strategy.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 bg-primary-600 text-white border-l-4 border-white lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="brain-circuit" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">1. Strategy</span>
+            </a>
+            <a href="packaging.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">2. Packaging</span>
+            </a>
+            <a href="scripting.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="file-text" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3. Scripting</span>
+            </a>
+            <a href="shorts.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="smartphone" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3.5 Shorts</span>
+            </a>
+            <a href="production.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="camera" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">4. Production</span>
+            </a>
+            <a href="distribution.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="share-2" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">5. Distribution</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-20 lg:ml-64 flex-1">
+        
+        <!-- Header -->
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8 sticky top-0 z-10">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Strategy & Validation</h1>
+                <p class="text-xs text-slate-500">React Performance Guide 2026</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-slate-500">Validation Score:</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                    Strong Signal
+                </span>
+                <button class="ml-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2 px-4 rounded-lg shadow-sm hover-bounce transition-colors">
+                    Save Progress
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+
+            <!-- Tabs -->
+            <div class="flex border-b border-slate-200">
+                <button class="px-6 py-3 text-primary-600 font-bold border-b-2 border-primary-600">Overview</button>
+                <button class="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">Competitors</button>
+                <button class="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">Google Trends</button>
+                <button class="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">YT Studio</button>
+            </div>
+
+            <!-- Content -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Main Validation Card -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5 text-primary-600"></i>
+                            3-Source Validation
+                        </h2>
+                        
+                        <div class="space-y-4">
+                            <!-- Source 1 -->
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900">Google Trends</h3>
+                                    <p class="text-sm text-slate-600">"React Compiler" is at <span class="font-bold text-emerald-600">Breakout</span> status (+5000%).</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Source 2 -->
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900">Competitor Outliers</h3>
+                                    <p class="text-sm text-slate-600">Competitor X's video has <span class="font-bold text-emerald-600">3.5x VPH</span> (Views Per Hour) compared to their average.</p>
+                                </div>
+                            </div>
+
+                            <!-- Source 3 -->
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0 mt-1">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900">YouTube Studio</h3>
+                                    <p class="text-sm text-slate-600">Topic not explicitly found in your audience history, but adjacent to "React Hooks".</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-primary-50 rounded-xl border border-primary-100">
+                            <h4 class="font-bold text-primary-900 mb-1">AI Recommendation</h4>
+                            <p class="text-sm text-primary-800">Green light. The "React Compiler" angle is currently unsatisfied in the market. Proceed to packaging.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Data Side -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="font-bold text-slate-900 mb-4">Competitor Data</h3>
+                        <div class="space-y-3">
+                            <input type="text" placeholder="Paste Video URL or Title" class="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg">
+                            <input type="text" placeholder="Views (e.g., 10k)" class="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg">
+                            <button class="w-full bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium py-2 rounded-lg text-sm transition-colors">
+                                + Add Data Point
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Action -->
+            <div class="flex justify-end pt-8 border-t border-slate-200">
+                <a href="packaging.html" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-primary-200 hover-bounce transition-all flex items-center gap-2">
+                    Next: Packaging Phase <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
