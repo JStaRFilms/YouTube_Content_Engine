@@ -11,8 +11,8 @@ As a developer, I want the database schema defined, so I can store users, projec
 Define schema with: User, Subscription, Project models per PRD.
 
 **Acceptance Criteria:**
-- [ ] Prisma schema file created
-- [ ] Models: User, Subscription, Project
-- [ ] Enums: Plan, ProjectStatus, Phase
-- [ ] Migrations run successfully
-- [ ] Prisma client generated
+- [x] Prisma schema file created
+- [x] Models: User, Subscription, Project
+- [x] Enums: Plan, ProjectStatus, Phase
+- [x] Migrations run successfully
+- [x] Prisma client generated

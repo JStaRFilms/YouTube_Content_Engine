@@ -14,8 +14,8 @@ As a user, I want to see all phases of my project, so I can navigate between the
 4. Phase status indicators (pending/active/completed)
 
 **Acceptance Criteria:**
-- [ ] Project title displayed
-- [ ] All 6 phases in sidebar
-- [ ] Clicking phase loads that section
-- [ ] Current phase highlighted
-- [ ] Completed phases show checkmark
+- [x] Project title displayed
+- [x] All 6 phases in sidebar
+- [x] Clicking phase loads that section
+- [x] Current phase highlighted
+- [x] Completed phases show checkmark

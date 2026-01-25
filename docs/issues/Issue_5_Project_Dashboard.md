@@ -14,8 +14,8 @@ As a user, I want to see all my video projects, so I can track progress.
 4. Add "New Project" button
 
 **Acceptance Criteria:**
-- [ ] Dashboard shows user's projects
-- [ ] Projects sorted by last updated
-- [ ] Status badge shows current phase
-- [ ] Empty state for no projects
-- [ ] New Project button visible
+- [x] Dashboard shows user's projects
+- [x] Projects sorted by last updated
+- [x] Status badge shows current phase
+- [x] Empty state for no projects
+- [x] New Project button visible

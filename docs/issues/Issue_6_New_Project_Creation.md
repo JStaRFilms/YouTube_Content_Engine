@@ -14,7 +14,7 @@ As a creator, I want to start a new project with title and niche, so I can begin
 4. Redirect to project detail
 
 **Acceptance Criteria:**
-- [ ] Form validates title required
-- [ ] Project creates in database
-- [ ] Redirects to /projects/[id]
-- [ ] Project appears in dashboard
+- [x] Form validates title required
+- [x] Project creates in database
+- [x] Redirects to /projects/[id]
+- [x] Project appears in dashboard

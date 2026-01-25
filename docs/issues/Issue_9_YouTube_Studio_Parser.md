@@ -14,8 +14,8 @@ As a creator, I want to upload my YouTube Studio export, so the system can analy
 4. Display parsed results in table
 
 **Acceptance Criteria:**
-- [ ] File upload accepts .html
-- [ ] Parser extracts all topics
-- [ ] Volume indicators displayed (High/Medium/Low)
-- [ ] Results sorted by volume
-- [ ] Error handling for invalid files
+- [x] File upload accepts .html
+- [x] Parser extracts all topics
+- [x] Volume indicators displayed (High/Medium/Low)
+- [x] Results sorted by volume
+- [x] Error handling for invalid files

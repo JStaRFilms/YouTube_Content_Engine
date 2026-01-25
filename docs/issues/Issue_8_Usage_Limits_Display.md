@@ -14,7 +14,7 @@ As a user, I want to see my remaining projects this month, so I don't hit limits
 4. Show upgrade prompt if near limit
 
 **Acceptance Criteria:**
-- [ ] Usage count displayed on dashboard
-- [ ] Correct limit per plan (Free=1, Pro=10, Agency=unlimited)
-- [ ] Upgrade prompt shows when near limit
-- [ ] Free users see "Upgrade to create more"
+- [x] Usage count displayed on dashboard
+- [x] Correct limit per plan (Free=1, Pro=10, Agency=unlimited)
+- [x] Upgrade prompt shows when near limit
+- [x] Free users see "Upgrade to create more"

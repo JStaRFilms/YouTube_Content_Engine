@@ -14,8 +14,8 @@ As a user, I want to subscribe to Pro/Agency plans, so I get more project limits
 4. Store subscription status in DB
 
 **Acceptance Criteria:**
-- [ ] Stripe checkout redirects work
-- [ ] Webhook handles subscription.created
-- [ ] Webhook handles subscription.deleted
-- [ ] User plan stored in database
-- [ ] Settings page shows current plan
+- [x] Stripe checkout redirects work
+- [x] Webhook handles subscription.created
+- [x] Webhook handles subscription.deleted
+- [x] User plan stored in database
+- [x] Settings page shows current plan

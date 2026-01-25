@@ -14,8 +14,8 @@ As a user, I want to sign up/login with Google or email, so my projects are priv
 4. Create auth routes: /login, /signup, /logout
 
 **Acceptance Criteria:**
-- [ ] Google OAuth login works
-- [ ] Email/password signup works
-- [ ] Session persists across refreshes
-- [ ] Logout clears session
-- [ ] Protected routes redirect to login
+- [x] Google OAuth login works
+- [x] Email/password signup works
+- [x] Session persists across refreshes
+- [x] Logout clears session
+- [x] Protected routes redirect to login

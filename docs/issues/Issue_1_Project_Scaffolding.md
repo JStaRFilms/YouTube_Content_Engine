@@ -14,8 +14,8 @@ As a developer, I want the project scaffolded with all dependencies, so I can st
 4. Setup: Folder structure per Coding Guidelines
 
 **Acceptance Criteria:**
-- [ ] Next.js 14 app running on localhost:3000
-- [ ] All dependencies installed
-- [ ] Folder structure matches Coding Guidelines
-- [ ] TypeScript strict mode enabled
-- [ ] shadcn/ui initialized
+- [x] Next.js 14 app running on localhost:3000
+- [x] All dependencies installed
+- [x] Folder structure matches Coding Guidelines
+- [x] TypeScript strict mode enabled
+- [x] shadcn/ui initialized
