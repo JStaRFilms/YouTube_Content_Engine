@@ -459,14 +459,14 @@ NEXT_PUBLIC_APP_URL="http://localhost:3000"
 
 ### Testing Checklist
 
-- [ ] `npx tsc --noEmit` passes
-- [ ] Visit `/login` - see login form with Google button
-- [ ] Click Google button - redirects to Google OAuth
-- [ ] Complete Google auth - redirects to `/dashboard`
-- [ ] Check database - User record created
-- [ ] Refresh page - session persists (still logged in)
-- [ ] Visit `/dashboard` - loads without redirect
-- [ ] Click logout - redirects to home, session cleared
-- [ ] Visit `/dashboard` again - redirects to `/login`
-- [ ] Sign up with email - verify email flow works
-- [ ] Login with email/password - works after verification
+- [x] `npx tsc --noEmit` passes
+- [x] Visit `/login` - see login form with Google button
+- [x] Click Google button - redirects to Google OAuth
+- [x] Complete Google auth - redirects to `/dashboard`
+- [x] Check database - User record created
+- [x] Refresh page - session persists (still logged in)
+- [x] Visit `/dashboard` - loads without redirect
+- [x] Click logout - redirects to home, session cleared
+- [x] Visit `/dashboard` again - redirects to `/login`
+- [x] Sign up with email - verify email flow works
+- [x] Login with email/password - works after verification
