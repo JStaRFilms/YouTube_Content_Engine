@@ -23,14 +23,28 @@ export function NewProjectWizard() {
     e.preventDefault();
     setIsLoading(true);
 
-    // Mock API call for MUS
     try {
-      // In real implementation: await fetch('/api/projects', ...)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      // Redirect to strategy phase (placeholder)
-      router.push("/dashboard");
+      const response = await fetch('/api/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || 'Failed to create project');
+      }
+
+      const project = await response.json();
+
+      // Redirect to the new project's strategy page
+      router.push(`/projects/${project.id}/strategy`);
+      router.refresh();
+
     } catch (error) {
       console.error(error);
+      // TODO: Show error toast
+      alert('Failed to create project. Please try again.');
     } finally {
       setIsLoading(false);
     }

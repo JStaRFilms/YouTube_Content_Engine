@@ -31,6 +31,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${inter.variable} ${outfit.variable} ${geistMono.variable} antialiased font-sans`}
+        suppressHydrationWarning
       >
         {children}
       </body>

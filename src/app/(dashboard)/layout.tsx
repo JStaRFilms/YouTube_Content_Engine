@@ -14,7 +14,7 @@ export default async function DashboardLayout({
   });
 
   if (!session) {
-    redirect("/sign-in");
+    redirect("/login");
   }
 
   return (

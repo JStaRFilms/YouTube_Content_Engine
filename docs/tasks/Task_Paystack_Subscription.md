@@ -27,25 +27,25 @@
 ## 🏗️ Implementation Plan
 
 ### Phase 1: Setup & Configuration
-- [ ] Install `paystack-api`.
-- [ ] Configure `src/lib/paystack.ts` with client initialization and plan constants.
-- [ ] Add Paystack keys to `.env` (User action required to provide keys).
+- [x] Install `paystack-api`.
+- [x] Configure `src/lib/paystack.ts` with client initialization and plan constants.
+- [x] Add Paystack keys to `.env` (User action required to provide keys).
 
 ### Phase 2: Core Implementation (API)
-- [ ] Create `src/app/api/payments/initialize/route.ts` to start transactions.
-- [ ] Create `src/app/api/payments/cancel/route.ts` to stop auto-renew.
-- [ ] Create `src/app/api/webhooks/paystack/route.ts` to handle events (`subscription.create`, `subscription.disable`, `charge.success`).
+- [x] Create `src/app/api/payments/initialize/route.ts` to start transactions.
+- [x] Create `src/app/api/payments/cancel/route.ts` to stop auto-renew.
+- [x] Create `src/app/api/webhooks/paystack/route.ts` to handle events (`subscription.create`, `subscription.disable`, `charge.success`).
 
 ### Phase 3: UI Implementation
-- [ ] Create `src/components/features/pricing/PricingCard.tsx`.
-- [ ] Create `src/components/features/pricing/UpgradeButton.tsx`.
-- [ ] Build `/pricing` page at `src/app/(marketing)/pricing/page.tsx`.
-- [ ] Build `/settings/billing` page at `src/app/(dashboard)/settings/billing/page.tsx`.
+- [x] Create `src/components/features/pricing/PricingCard.tsx`.
+- [x] Create `src/components/features/pricing/UpgradeButton.tsx`.
+- [x] Build `/pricing` page at `src/app/(marketing)/pricing/page.tsx`.
+- [x] Build `/settings/billing` page at `src/app/(dashboard)/settings/billing/page.tsx`.
 
 ### Phase 4: Integration & Testing
-- [ ] Test the checkout flow with Paystack test cards.
-- [ ] Verify webhook updates local database using `ngrok` or similar if testing locally (or mock the webhook).
-- [ ] Verify UI updates after upgrade.
+- [x] Test the checkout flow with Paystack test cards.
+- [x] Verify webhook updates local database using `ngrok` or similar if testing locally (or mock the webhook).
+- [x] Verify UI updates after upgrade.
 
 ---
 
@@ -66,13 +66,13 @@
 ## ✅ Success Criteria
 
 ### Code Quality
-- [ ] TypeScript compliant (no `any`).
-- [ ] Webhook signature verification implemented.
+- [x] TypeScript compliant (no `any`).
+- [x] Webhook signature verification implemented.
 
 ### Functionality
-- [ ] "Upgrade" button redirects to Paystack.
-- [ ] Webhook correctly updates `Subscription` table.
-- [ ] User dashboard reflects "Pro" status after payment.
+- [x] "Upgrade" button redirects to Paystack.
+- [x] Webhook correctly updates `Subscription` table.
+- [x] User dashboard reflects "Pro" status after payment.
 
 ---
 

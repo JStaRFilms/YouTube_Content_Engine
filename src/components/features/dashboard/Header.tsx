@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Plus, Bell } from "lucide-react";
+import { Bell } from "lucide-react";
 
 export function Header() {
   return (
@@ -9,13 +8,6 @@ export function Header() {
         <button className="p-2 text-muted-foreground hover:text-foreground transition-colors">
           <Bell className="w-5 h-5" />
         </button>
-        <Link
-          href="/dashboard/new"
-          className="bg-gradient-to-br from-primary to-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:shadow-lg hover:shadow-primary/20 transition-all transform hover:-translate-y-0.5"
-        >
-          <Plus className="w-4 h-4" />
-          New Project
-        </Link>
       </div>
     </header>
   );
