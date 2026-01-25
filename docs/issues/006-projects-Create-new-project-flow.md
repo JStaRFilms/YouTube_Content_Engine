@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Projects] Create new project flow
 
 ## Labels
@@ -16,9 +16,9 @@ As a creator, I want to start a new video project by entering a title and option
 6. On success, redirect to `/projects/[id]`
 
 ## Acceptance Criteria
-- [ ] Form validates title is required (min 1 char)
-- [ ] Form submits to API endpoint
-- [ ] Project created in database with status DRAFT
-- [ ] Redirects to project detail page after creation
-- [ ] New project appears in dashboard
-- [ ] Error state shows if creation fails
+- [x] Form validates title is required (min 1 char)
+- [x] Form submits to API endpoint
+- [x] Project created in database with status DRAFT
+- [x] Redirects to project detail page after creation
+- [x] New project appears in dashboard
+- [x] Error state shows if creation fails

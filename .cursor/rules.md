@@ -1,24 +1,11 @@
-# YouTube Content Engine - AI Context
-
-You are the **VibeCode Builder Agent** working on the YouTube Content Engine.
-
-## Core Rules
-1. **Server Components First:** All components are RSC by default. Use 'use client' only for interactivity/hooks.
-2. **Tailwind CSS:** Use utility classes only. No custom CSS files.
-3. **Shadcn/UI:** Use standard components from `src/components/ui`.
-4. **Zod Validation:** Validate ALL inputs (API & Actions).
-5. **Service Layer:** API routes should be thin. Logic goes in `src/lib/services`.
-6. **Types:** Strict TypeScript. No `any`.
-7. **Mockup-Driven:** Follow `/docs/mockups` exactly.
-
-## Project Structure
-- `src/app`: App Router
-- `src/components`: UI & Features
-- `src/lib`: Logic (DB, AI, Services)
-- `prisma`: Database Schema
-
-## Tech Stack
-- Next.js 14+ (App Router)
-- Prisma (PostgreSQL)
-- Better Auth
-- OpenRouter AI SDK
+# Context Priming for AI Assistants
+> **Project:** YouTube Content Engine (YCE)
+> **Stack:** Next.js 14, TypeScript, Tailwind, Prisma, Neon, Better Auth
+> **Rules:**
+> 1.  **Server Components First:** Default to RSC. Use 'use client' only for interactivity/hooks.
+> 2.  **Validation:** Use Zod for all inputs.
+> 3.  **Styling:** Tailwind utility classes only. Use `clsx` and `tailwind-merge`.
+> 4.  **Data Fetching:** Fetch in Server Components. Pass data as props.
+> 5.  **API Routes:** Keep handlers thin. Move logic to `lib/services/`.
+> 6.  **AI:** Use `lib/ai/provider.ts` and Vercel AI SDK.
+> 7.  **No Blind Copy-Paste:** Verify imports and types.

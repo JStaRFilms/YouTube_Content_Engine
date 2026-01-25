@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Dashboard] Create project list view
 
 ## Labels
@@ -16,9 +16,9 @@ As a user, I want to see all my video projects in a dashboard, so I can track pr
 6. Sort projects by last updated (descending)
 
 ## Acceptance Criteria
-- [ ] Dashboard shows list of user's projects
-- [ ] Each project card displays title, current phase, and status
-- [ ] Projects sorted by most recently updated first
-- [ ] Empty state shows when user has no projects
-- [ ] "New Project" button visible and links to /new
-- [ ] Loading state shows while fetching projects
+- [x] Dashboard shows list of user's projects
+- [x] Each project card displays title, current phase, and status
+- [x] Projects sorted by most recently updated first
+- [x] Empty state shows when user has no projects
+- [x] "New Project" button visible and links to /new
+- [x] Loading state shows while fetching projects

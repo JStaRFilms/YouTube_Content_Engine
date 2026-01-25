@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Dashboard] Display project usage limits
 
 ## Labels
@@ -15,9 +15,9 @@ As a user, I want to see my remaining projects this month, so I know when I'm ap
 5. Block project creation when at limit (Free tier)
 
 ## Acceptance Criteria
-- [ ] Usage count accurate for current month
-- [ ] Correct limits: Free=1, Pro=10, Agency=unlimited
-- [ ] Usage badge visible on dashboard
-- [ ] Upgrade prompt appears at 80%+ usage
-- [ ] Free users see "Upgrade to create more" when at limit
-- [ ] Create button disabled when at limit
+- [x] Usage count accurate for current month
+- [x] Correct limits: Free=1, Pro=10, Agency=unlimited
+- [x] Usage badge visible on dashboard
+- [x] Upgrade prompt appears at 80%+ usage
+- [x] Free users see "Upgrade to create more" when at limit
+- [x] Create button disabled when at limit

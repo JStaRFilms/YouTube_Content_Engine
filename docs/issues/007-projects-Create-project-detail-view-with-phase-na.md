@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Projects] Create project detail view with phase navigation
 
 ## Labels
@@ -16,9 +16,9 @@ As a user, I want to see all phases of my video project and navigate between the
 6. Allow clicking any phase (not linear gating)
 
 ## Acceptance Criteria
-- [ ] Project title displayed at top
-- [ ] Sidebar shows all 6 phases: Strategy, Packaging, Scripting, Shorts, Production, Distribution
-- [ ] Clicking a phase loads that phase's content
-- [ ] Current phase is highlighted
-- [ ] Completed phases show checkmark icon
-- [ ] Phase content area is responsive
+- [x] Project title displayed at top
+- [x] Sidebar shows all 6 phases: Strategy, Packaging, Scripting, Shorts, Production, Distribution
+- [x] Clicking a phase loads that phase's content
+- [x] Current phase is highlighted
+- [x] Completed phases show checkmark icon
+- [x] Phase content area is responsive

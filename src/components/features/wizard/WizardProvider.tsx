@@ -1,42 +1,48 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { WizardState, TopicInputValues } from '@/types/wizard';
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import { WizardState, WizardAction, WizardData } from '@/types/wizard';
+
+const initialState: WizardState = {
+  currentStep: 1,
+  data: {},
+};
+
+function wizardReducer(state: WizardState, action: WizardAction): WizardState {
+  switch (action.type) {
+    case 'NEXT_STEP':
+      return { ...state, currentStep: state.currentStep + 1 };
+    case 'PREV_STEP':
+      return { ...state, currentStep: Math.max(1, state.currentStep - 1) };
+    case 'SET_STEP':
+      return { ...state, currentStep: action.payload };
+    case 'UPDATE_DATA':
+      return { ...state, data: { ...state.data, ...action.payload } };
+    default:
+      return state;
+  }
+}
 
 interface WizardContextType {
   state: WizardState;
-  updateData: (data: Partial<TopicInputValues>) => void;
   nextStep: () => void;
   prevStep: () => void;
+  setStep: (step: number) => void;
+  updateData: (data: Partial<WizardData>) => void;
 }
 
 const WizardContext = createContext<WizardContextType | undefined>(undefined);
 
 export function WizardProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<WizardState>({
-    currentStep: 1,
-    data: {
-      seedIdeas: [{ value: '' }, { value: '' }, { value: '' }], // Initial empty state
-    },
-  });
+  const [state, dispatch] = useReducer(wizardReducer, initialState);
 
-  const updateData = (newData: Partial<TopicInputValues>) => {
-    setState((prev) => ({
-      ...prev,
-      data: { ...prev.data, ...newData },
-    }));
-  };
-
-  const nextStep = () => {
-    setState((prev) => ({ ...prev, currentStep: prev.currentStep + 1 }));
-  };
-
-  const prevStep = () => {
-    setState((prev) => ({ ...prev, currentStep: Math.max(1, prev.currentStep - 1) }));
-  };
+  const nextStep = () => dispatch({ type: 'NEXT_STEP' });
+  const prevStep = () => dispatch({ type: 'PREV_STEP' });
+  const setStep = (step: number) => dispatch({ type: 'SET_STEP', payload: step });
+  const updateData = (data: Partial<WizardData>) => dispatch({ type: 'UPDATE_DATA', payload: data });
 
   return (
-    <WizardContext.Provider value={{ state, updateData, nextStep, prevStep }}>
+    <WizardContext.Provider value={{ state, nextStep, prevStep, setStep, updateData }}>
       {children}
     </WizardContext.Provider>
   );

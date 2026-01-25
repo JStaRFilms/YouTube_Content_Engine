@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { ParsedTopic } from '@/lib/services/parser.service';
+import { CompetitorVideo } from './analysis';
 
 export const TopicInputSchema = z.object({
   niche: z.string().min(3, "Niche must be at least 3 characters"),
@@ -10,7 +12,18 @@ export const TopicInputSchema = z.object({
 
 export type TopicInputValues = z.infer<typeof TopicInputSchema>;
 
+export interface WizardData extends Partial<TopicInputValues> {
+  researchTopics?: ParsedTopic[];
+  competitors?: CompetitorVideo[];
+}
+
 export interface WizardState {
   currentStep: number;
-  data: Partial<TopicInputValues>; // Will expand as we add more steps
+  data: WizardData;
 }
+
+export type WizardAction =
+  | { type: 'NEXT_STEP' }
+  | { type: 'PREV_STEP' }
+  | { type: 'UPDATE_DATA'; payload: Partial<WizardData> }
+  | { type: 'SET_STEP'; payload: number };

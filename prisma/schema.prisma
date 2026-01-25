@@ -24,18 +24,20 @@ model Subscription {
   id              String   @id @default(cuid())
   userId          String   @unique
   user            User     @relation(fields: [userId], references: [id])
-  plan            Plan     @default(FREE)
+  plan            String   @default("FREE") // Changed enum to String for SQLite compatibility simplicity or keep enum if supported
   paystackCustomerId String?
   paystackSubCode    String?
   currentPeriodEnd DateTime?
   createdAt       DateTime @default(now())
 }
 
-enum Plan {
-  FREE
-  PRO
-  AGENCY
-}
+// Emulating enums as Strings or managing them in code for SQLite
+// In a real Postgres setup, these would be enums
+// enum Plan {
+//   FREE
+//   PRO
+//   AGENCY
+// }
 
 model Project {
   id          String   @id @default(cuid())
@@ -43,33 +45,33 @@ model Project {
   user        User     @relation(fields: [userId], references: [id])
   title       String
   niche       String?
-  status      ProjectStatus @default(DRAFT)
-  currentPhase Phase    @default(STRATEGY)
+  status      String @default("DRAFT") // ProjectStatus
+  currentPhase String    @default("STRATEGY") // Phase
   
   // Phase outputs stored as JSON
-  strategyOutput    Json?
-  packagingOutput   Json?
-  scriptingOutput   Json?
-  shortsOutput      Json?
-  productionOutput  Json?
-  distributionOutput Json?
+  strategyOutput    String? // Json in Postgres, String in SQLite
+  packagingOutput   String?
+  scriptingOutput   String?
+  shortsOutput      String?
+  productionOutput  String?
+  distributionOutput String?
   
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
 
-enum ProjectStatus {
-  DRAFT
-  IN_PROGRESS
-  COMPLETED
-  ARCHIVED
-}
+// enum ProjectStatus {
+//   DRAFT
+//   IN_PROGRESS
+//   COMPLETED
+//   ARCHIVED
+// }
 
-enum Phase {
-  STRATEGY
-  PACKAGING
-  SCRIPTING
-  SHORTS
-  PRODUCTION
-  DISTRIBUTION
-}
+// enum Phase {
+//   STRATEGY
+//   PACKAGING
+//   SCRIPTING
+//   SHORTS
+//   PRODUCTION
+//   DISTRIBUTION
+// }

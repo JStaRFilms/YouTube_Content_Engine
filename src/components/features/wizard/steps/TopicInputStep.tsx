@@ -108,9 +108,9 @@ export function TopicInputStep() {
                   Add Idea
                 </Button>
               </div>
-              <p className="text-sm text-muted-foreground">
+              <FormDescription>
                 Rough concepts you want to explore. The AI will refine these.
-              </p>
+              </FormDescription>
               
               {fields.map((field, index) => (
                 <FormField

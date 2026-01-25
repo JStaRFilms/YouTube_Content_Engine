@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Setup] Define Prisma schema and run migrations
 
 ## Labels
@@ -18,8 +18,8 @@ As a developer, I want the database schema defined, so I can store users, projec
 5. Generate Prisma client
 
 ## Acceptance Criteria
-- [ ] Schema file created with all models
-- [ ] Enums defined: Plan (FREE/PRO/AGENCY), ProjectStatus (DRAFT/IN_PROGRESS/COMPLETED/ARCHIVED), Phase (STRATEGY/PACKAGING/SCRIPTING/SHORTS/PRODUCTION/DISTRIBUTION)
-- [ ] Migration runs successfully
-- [ ] Prisma client generated
-- [ ] `npx prisma studio` shows empty tables
+- [x] Schema file created with all models
+- [x] Enums defined: Plan (FREE/PRO/AGENCY), ProjectStatus (DRAFT/IN_PROGRESS/COMPLETED/ARCHIVED), Phase (STRATEGY/PACKAGING/SCRIPTING/SHORTS/PRODUCTION/DISTRIBUTION)
+- [x] Migration runs successfully
+- [x] Prisma client generated
+- [x] `npx prisma studio` shows empty tables
