@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Setup] Initialize Next.js 14 project with core dependencies
 
 ## Labels
@@ -21,10 +21,10 @@ As a developer, I want the project scaffolded with all dependencies, so I can st
 6. Create `src/lib/ai/provider.ts` with model configuration
 
 ## Acceptance Criteria
-- [ ] Next.js 14 app runs on localhost:3000
-- [ ] All dependencies installed and lock file committed
-- [ ] Folder structure matches `src/app`, `src/components`, `src/lib` pattern
-- [ ] TypeScript strict mode enabled in tsconfig.json
-- [ ] shadcn/ui initialized with default theme
-- [ ] ESLint configured and passing
-- [ ] `provider.ts` created with OpenRouter + default model `openai/gpt-oss-120b`
+- [x] Next.js 14 app runs on localhost:3000
+- [x] All dependencies installed and lock file committed
+- [x] Folder structure matches `src/app`, `src/components`, `src/lib` pattern
+- [x] TypeScript strict mode enabled in tsconfig.json
+- [x] shadcn/ui initialized with default theme
+- [x] ESLint configured and passing
+- [x] `provider.ts` created with OpenRouter + default model `openai/gpt-oss-120b`
