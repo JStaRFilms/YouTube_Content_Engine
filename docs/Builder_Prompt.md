@@ -146,12 +146,12 @@ Before starting any feature, read:
 
 ## AI Generation Pattern (Vercel AI SDK + OpenRouter)
 
-All AI generation should follow this pattern:
+All AI generation should follow this pattern. **All model config lives in `provider.ts`.**
 
 ```typescript
-// 1. Import from Vercel AI SDK + OpenRouter provider
+// 1. Import from Vercel AI SDK + centralized provider
 import { generateText, streamText, generateObject } from 'ai';
-import { openrouter } from '@/lib/ai/provider';
+import { model, getModel } from '@/lib/ai/provider';  // <-- SINGLE SOURCE
 
 // 2. Define prompt template
 const PROMPT = `...{{placeholder}}...`;
@@ -160,9 +160,8 @@ const PROMPT = `...{{placeholder}}...`;
 async function generateX(input: InputType): Promise<OutputType> {
   const prompt = PROMPT.replace('{{placeholder}}', input.value);
   
-  // Option A: Single response
   const { text } = await generateText({
-    model: openrouter('anthropic/claude-sonnet-4-20250514'),
+    model,  // Uses DEFAULT_MODEL from provider.ts
     prompt,
     maxTokens: 2000,
   });
@@ -173,7 +172,7 @@ async function generateX(input: InputType): Promise<OutputType> {
 // 4. For streaming responses (scripts, long content)
 async function streamX(input: InputType) {
   const result = streamText({
-    model: openrouter('anthropic/claude-sonnet-4-20250514'),
+    model,  // Uses DEFAULT_MODEL from provider.ts
     prompt: buildPrompt(input),
     maxTokens: 4000,
   });
@@ -194,7 +193,7 @@ export async function POST(req: Request) {
 }
 ```
 
-### Provider Setup (lib/ai/provider.ts)
+### Provider Setup (lib/ai/provider.ts) - SINGLE SOURCE OF TRUTH
 
 ```typescript
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
@@ -203,13 +202,28 @@ export const openrouter = createOpenRouter({
   apiKey: process.env.OPENROUTER_API_KEY,
 });
 
-// Easily switch models
-export const models = {
-  claude: openrouter('anthropic/claude-sonnet-4-20250514'),
-  gpt4: openrouter('openai/gpt-4o'),
-  gemini: openrouter('google/gemini-2.0-flash-001'),
+// ============================================
+// MODEL CONFIGURATION - CHANGE HERE ONLY
+// ============================================
+export const DEFAULT_MODEL = 'openai/gpt-oss-120b:free';
+
+// Available models (switch DEFAULT_MODEL to any of these)
+export const MODELS = {
+  free: 'openai/gpt-oss-120b:free',        // Default - Free tier
+  claude: 'anthropic/claude-sonnet-4-20250514',
+  gpt4: 'openai/gpt-4o',
+  gemini: 'google/gemini-2.0-flash-001',
 };
+
+// Helper to get model instance
+export const getModel = (modelId?: string) => 
+  openrouter(modelId ?? DEFAULT_MODEL);
+
+// Default model instance (import this everywhere)
+export const model = openrouter(DEFAULT_MODEL);
 ```
+
+**To switch models globally:** Just change `DEFAULT_MODEL` in `provider.ts`. All generation will use the new model.
 
 ---
 

@@ -1,19 +1,44 @@
 ## Issue #39: YT Studio Parser Script
 
-**Title:** [Skill Pack] Include YT Studio HTML parser
+**Title:** [Skill Pack] Create PowerShell/Node parser script
 
 **Labels:** `MUS`, `skill-pack`, `FR-205`
 
-**User Story:**
-As a dev, I want a script to parse YouTube Studio HTML.
+---
 
-**Proposed Solution:**
-1. PowerShell script (Windows)
-2. Node.js alternative (cross-platform)
-3. Usage: `parse_yt_studio.ps1 input.html output.md`
+### User Story
+As a dev, I want a script to parse YouTube Studio HTML, so I don't do it manually.
 
-**Acceptance Criteria:**
-- [ ] Script parses HTML correctly
-- [ ] Outputs markdown format
-- [ ] Handles missing data gracefully
-- [ ] Documented usage
+### Usage
+```bash
+# PowerShell
+.\parse_yt_studio.ps1 -InputFile studio.html -OutputFile topics.md
+
+# Node.js
+node parse_yt_studio.js studio.html > topics.md
+```
+
+### Output Format
+```markdown
+# YouTube Studio Topics
+
+## High Volume
+- Topic 1
+- Topic 2
+
+## Medium Volume
+- Topic 3
+
+## Low Volume
+- Topic 4
+```
+
+### Implementation
+- Reuse parser logic from Issue #9
+- CLI wrapper for standalone use
+- Output as markdown
+
+### Acceptance Criteria
+- [ ] Accepts HTML file as input
+- [ ] Outputs markdown
+- [ ] Works standalone (no server)

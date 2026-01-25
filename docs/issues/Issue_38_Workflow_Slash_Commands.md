@@ -1,19 +1,38 @@
 ## Issue #38: Workflow Slash Commands
 
-**Title:** [Skill Pack] Create individual phase commands
+**Title:** [Skill Pack] Create phase-specific slash commands
 
 **Labels:** `MUS`, `skill-pack`, `FR-202`
 
-**User Story:**
-As a dev, I want to run each phase via /command.
+---
 
-**Proposed Solution:**
-1. Create .md workflow for each phase
-2. Register in .agent/workflows/
-3. Commands: /yce-strategy, /yce-packaging, etc.
+### User Story
+As a dev, I want to invoke each phase via `/command`, so I can run them individually.
 
-**Acceptance Criteria:**
-- [ ] All 5 phases have workflows
-- [ ] Slash commands work
-- [ ] Output saves to project folder
-- [ ] Proper handoffs between phases
+### Commands
+| Command | Phase | Description |
+|---------|-------|-------------|
+| `/yce-strategy` | 1 | Topic research & validation |
+| `/yce-packaging` | 2 | Title & thumbnail |
+| `/yce-scripting` | 3 | Full script |
+| `/yce-shorts` | 3.5 | Shorts generation |
+| `/yce-production` | 4 | Filming & editing |
+| `/yce-distribution` | 5 | SEO & posting |
+| `/yce-full` | All | Complete pipeline |
+
+### Workflow File Structure
+```
+.agent/workflows/
+├── yce-strategy.md
+├── yce-packaging.md
+├── yce-scripting.md
+├── yce-shorts.md
+├── yce-production.md
+├── yce-distribution.md
+└── yce-full.md
+```
+
+### Acceptance Criteria
+- [ ] All 7 commands defined
+- [ ] Each workflow follows standard format
+- [ ] `/yce-full` chains all phases

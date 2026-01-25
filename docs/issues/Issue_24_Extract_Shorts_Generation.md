@@ -1,20 +1,45 @@
 ## Issue #24: Extract Shorts Generation
 
-**Title:** [Shorts] Generate 3 extract shorts with sandwich method
+**Title:** [Shorts] Generate 3 clip-based extract shorts
 
 **Labels:** `MUS`, `shorts`, `FR-017`
 
-**User Story:**
-As a creator, I want 3 clip-based shorts from my main video.
+---
 
-**Proposed Solution:**
-1. Identify: Result, Pain, Value sections from script
-2. Generate: Hook (5 sec), CTA (5-10 sec)
-3. User picks timestamp for meat
+### User Story
+As a creator, I want 3 clip-based shorts with sandwich method for Week 2.
 
-**Acceptance Criteria:**
-- [ ] Section suggestions from script
-- [ ] Hook options generated
-- [ ] CTA options generated
-- [ ] Timestamp input for clip
-- [ ] Full sandwich preview
+### Sandwich Method
+```
+[New Hook] + [Clip from main video] + [CTA]
+```
+
+### Extract Sources
+- **Result** - Best outcome/transformation moment
+- **Pain** - Relatable problem statement
+- **Value** - Most actionable tip
+
+### Schema
+
+```typescript
+const ExtractShortSchema = z.object({
+  id: z.string(),
+  sourceSection: z.enum(['result', 'pain', 'value']),
+  originalTimestamp: z.string(),
+  sandwichHook: z.string(),
+  extractContent: z.string(),
+  cta: z.string(),
+  fullScript: z.string(),
+});
+```
+
+### API: `POST /api/projects/[id]/generate/extract-shorts`
+- Input: Full script from scripting phase
+- Output: 3 extracts with new hooks
+- Identifies best moments to clip
+
+### Acceptance Criteria
+- [ ] Identifies 3 best clip moments
+- [ ] Generates new hooks per extract
+- [ ] Shows original timestamp
+- [ ] CTA drives to main video

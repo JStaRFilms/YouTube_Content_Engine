@@ -190,8 +190,8 @@ export async function createProject(userId: string, data: ProjectCreateInput) {
 
 ## AI Generation Pattern (Vercel AI SDK + OpenRouter)
 
-### Provider Setup
-Configure OpenRouter as the AI provider for multi-model access.
+### Provider Setup (SINGLE SOURCE OF TRUTH)
+All AI configuration lives in one file. **Never hardcode model strings elsewhere.**
 
 ```tsx
 // src/lib/ai/provider.ts
@@ -201,15 +201,25 @@ export const openrouter = createOpenRouter({
   apiKey: process.env.OPENROUTER_API_KEY,
 });
 
-// Available models via OpenRouter
-export const models = {
-  claude: openrouter('anthropic/claude-sonnet-4-20250514'),
-  gpt4: openrouter('openai/gpt-4o'),
-  gemini: openrouter('google/gemini-2.0-flash-001'),
+// ============================================
+// MODEL CONFIGURATION - CHANGE HERE ONLY
+// ============================================
+export const DEFAULT_MODEL = 'openai/gpt-oss-120b:free';
+
+// Available models (switch DEFAULT_MODEL to any of these)
+export const MODELS = {
+  free: 'openai/gpt-oss-120b:free',        // Default - Free tier
+  claude: 'anthropic/claude-sonnet-4-20250514',
+  gpt4: 'openai/gpt-4o',
+  gemini: 'google/gemini-2.0-flash-001',
 } as const;
 
-// Default model for generation
-export const defaultModel = models.claude;
+// Helper to get model instance
+export const getModel = (modelId?: string) => 
+  openrouter(modelId ?? DEFAULT_MODEL);
+
+// Default model instance (use this everywhere)
+export const model = openrouter(DEFAULT_MODEL);
 ```
 
 ### Prompt Templates
@@ -234,12 +244,12 @@ Output as JSON array:
 ```
 
 ### Generation Service (generateText)
-Use `generateText` for single-response AI calls.
+Use `generateText` for single-response AI calls. **Always import `model` from provider.ts.**
 
 ```tsx
 // src/lib/ai/packaging.ts
 import { generateText } from 'ai';
-import { defaultModel } from './provider';
+import { model } from './provider';  // <-- Single import point
 import { TITLE_GENERATION_PROMPT } from './prompts/titles';
 
 interface TitleOption {
@@ -259,7 +269,7 @@ export async function generateTitles(
     .replace('{{avatar}}', JSON.stringify(avatar));
 
   const { text } = await generateText({
-    model: defaultModel,
+    model,  // Uses DEFAULT_MODEL from provider.ts
     prompt,
     maxTokens: 2000,
   });
@@ -274,7 +284,7 @@ Use `streamText` for real-time streaming responses.
 ```tsx
 // src/app/api/generate/script/route.ts
 import { streamText } from 'ai';
-import { defaultModel } from '@/lib/ai/provider';
+import { model } from '@/lib/ai/provider';  // <-- Single import point
 
 export async function POST(req: Request) {
   const user = await getAuthUser();
@@ -283,7 +293,7 @@ export async function POST(req: Request) {
   const { topic, avatar, structure } = await req.json();
 
   const result = streamText({
-    model: defaultModel,
+    model,  // Uses DEFAULT_MODEL from provider.ts
     prompt: buildScriptPrompt(topic, avatar, structure),
     maxTokens: 4000,
   });
@@ -298,7 +308,7 @@ Use `generateObject` with Zod schemas for typed responses.
 ```tsx
 // src/lib/ai/strategy.ts
 import { generateObject } from 'ai';
-import { defaultModel } from './provider';
+import { model } from './provider';  // <-- Single import point
 import { z } from 'zod';
 
 const TopicAnalysisSchema = z.object({
@@ -310,7 +320,7 @@ const TopicAnalysisSchema = z.object({
 
 export async function analyzeTopicDemand(topic: string, niche: string) {
   const { object } = await generateObject({
-    model: defaultModel,
+    model,  // Uses DEFAULT_MODEL from provider.ts
     schema: TopicAnalysisSchema,
     prompt: `Analyze topic demand for "${topic}" in the ${niche} niche...`,
   });

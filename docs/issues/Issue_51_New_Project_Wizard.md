@@ -1,14 +1,12 @@
-## Issue #51: New Project Wizard
+---
+title: "[Wizard] AI-assisted new project wizard"
+labels: future-scope, wizard
+---
 
-**Title:** [Wizard] Create step-by-step guided flow
+## Description
+Guided wizard with AI-assisted topic suggestions based on niche and past performance.
 
-**Labels:** `MUS`, `wizard`, `FR-102`
-
-**User Story:**
-As a user, I want a guided flow so I'm not overwhelmed.
-
-**Acceptance Criteria:**
-- [ ] Steps: Niche → Research → Packaging → Scripting → Shorts → Production → Distribution
-- [ ] Progress indicator
-- [ ] Back/Next navigation
-- [ ] Can skip ahead if phase complete
+## Acceptance Criteria
+- [ ] Step-by-step project creation flow
+- [ ] AI topic suggestions based on niche
+- [ ] Past performance data integration

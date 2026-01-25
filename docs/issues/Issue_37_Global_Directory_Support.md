@@ -1,19 +1,25 @@
 ## Issue #37: Global Directory Support
 
-**Title:** [Skill Pack] Fork for global installation
+**Title:** [Skill Pack] Support global skills directory
 
 **Labels:** `MUS`, `skill-pack`, `FR-201`
 
-**User Story:**
-As a dev, I want skills installed globally.
+---
 
-**Proposed Solution:**
-1. Modify install to use global path
-2. Windows: `%USERPROFILE%\.gemini\antigravity\skills\`
-3. Mac: `~/.gemini/antigravity/skills/`
+### User Story
+As a dev, I want skills installed globally, so they work in any project.
 
-**Acceptance Criteria:**
+### Global Paths
+- **Windows**: `%USERPROFILE%\.gemini\antigravity\skills\`
+- **Mac/Linux**: `~/.gemini/antigravity/skills/`
+
+### Implementation
+- Detect OS using `process.platform`
+- Resolve home directory with `os.homedir()`
+- Create directory if not exists
+- Copy skill files to global location
+
+### Acceptance Criteria
 - [ ] Detects OS correctly
-- [ ] Uses correct path
-- [ ] Creates folders if missing
-- [ ] Skills accessible in any project
+- [ ] Creates directory if missing
+- [ ] Skills accessible from any project

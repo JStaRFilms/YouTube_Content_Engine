@@ -1,20 +1,41 @@
 ## Issue #29: QC Checklist
 
-**Title:** [Production] Generate quality control checklist
+**Title:** [Production] Quality control checklist before export
 
 **Labels:** `MUS`, `production`, `FR-022`
 
-**User Story:**
-As a creator, I want quality checks before export.
+---
 
-**Proposed Solution:**
-1. Boredom Test (mark dull timestamps)
-2. Mute Test (visual engagement check)
-3. 10% Rule (cut target)
-4. Pattern Interrupt Check
+### User Story
+As a creator, I want quality checks before export, so I catch issues early.
 
-**Acceptance Criteria:**
-- [ ] All 4 tests listed
-- [ ] Instructions clear
-- [ ] Checkable items
-- [ ] Guidance text
+### QC Tests
+
+| Test | Description |
+|------|-------------|
+| **Boredom Test** | Watch at 2x speed - still engaging? |
+| **Mute Test** | Watch muted - visuals tell story? |
+| **10% Rule** | Something changes every 10% of runtime |
+| **Pattern Interrupt Check** | Interrupt every 30-45 sec? |
+
+### Schema
+
+```typescript
+const QCCheckSchema = z.object({
+  test: z.enum(['boredom_test', 'mute_test', 'ten_percent_rule', 'pattern_interrupt_check']),
+  description: z.string(),
+  passed: z.boolean().nullable(),
+  notes: z.string().optional(),
+});
+```
+
+### API: `GET /api/projects/[id]/checklist/qc`
+- Returns QC checklist with descriptions
+- User marks pass/fail
+- Notes field for issues found
+
+### Acceptance Criteria
+- [ ] All 4 tests displayed
+- [ ] Pass/Fail/Pending states
+- [ ] Notes for issues
+- [ ] Summary of pass rate

@@ -1,19 +1,33 @@
 ## Issue #33: Full Project Export
 
-**Title:** [Export] Implement markdown/PDF export
+**Title:** [Export] Export entire project as markdown/PDF
 
 **Labels:** `MUS`, `export`, `FR-026`
 
-**User Story:**
-As a creator, I want to download everything as files.
+---
 
-**Proposed Solution:**
-1. Compile all phases to markdown
-2. Create zip with folder structure
-3. PDF option (future)
+### User Story
+As a creator, I want to export everything to markdown/PDF, so I can access offline.
 
-**Acceptance Criteria:**
-- [ ] Download button works
-- [ ] All phases included
-- [ ] Folder structure maintained
-- [ ] Markdown formatted correctly
+### Export Contents
+- Project metadata
+- All phase outputs
+- Script with visual cues
+- Shorts scripts
+- Checklists
+- Distribution calendar
+
+### Export Formats
+- **Markdown**: Single .md file or folder structure
+- **PDF**: Formatted document
+- **JSON**: Raw data for programmatic use
+
+### API: `GET /api/projects/[id]/export?format=md|pdf|json`
+- Returns file download
+- PDF generated with puppeteer or similar
+
+### Acceptance Criteria
+- [ ] Markdown export works
+- [ ] PDF export works
+- [ ] JSON export works
+- [ ] Download triggers instantly
