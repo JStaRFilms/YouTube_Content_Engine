@@ -1,0 +1,73 @@
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  avatar        String?
+  subscription  Subscription?
+  projects      Project[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Subscription {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+  plan            Plan     @default(FREE)
+  stripeCustomerId String?
+  stripeSubId     String?
+  currentPeriodEnd DateTime?
+  createdAt       DateTime @default(now())
+}
+
+enum Plan {
+  FREE
+  PRO
+  AGENCY
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  niche       String?
+  status      ProjectStatus @default(DRAFT)
+  currentPhase Phase    @default(STRATEGY)
+  
+  // Phase outputs stored as JSON
+  strategyOutput    Json?
+  packagingOutput   Json?
+  scriptingOutput   Json?
+  shortsOutput      Json?
+  productionOutput  Json?
+  distributionOutput Json?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum ProjectStatus {
+  DRAFT
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
+}
+
+enum Phase {
+  STRATEGY
+  PACKAGING
+  SCRIPTING
+  SHORTS
+  PRODUCTION
+  DISTRIBUTION
+}
