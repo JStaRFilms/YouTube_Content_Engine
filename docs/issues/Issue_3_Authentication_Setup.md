@@ -15,15 +15,14 @@
 As a user, I want to sign up and login with Google OAuth or email/password, so my projects are private and I can access them across devices.
 
 ### Acceptance Criteria
-
-- [ ] Google OAuth login works (redirects to Google, returns with session)
-- [ ] Email/password signup works with email verification
-- [ ] Email/password login works for verified users
-- [ ] Session persists across page refreshes (cookies)
-- [ ] Logout clears session and redirects to home
-- [ ] Protected routes redirect unauthenticated users to `/login`
-- [ ] Auth state accessible via React hook (`useSession`)
-- [ ] User record created in database on first login
+- [x] Google OAuth login works (redirects to Google, returns with session)
+- [x] Email/password signup works with email verification
+- [x] Email/password login works for verified users
+- [x] Session persists across page refreshes (cookies)
+- [x] Logout clears session and redirects to home
+- [x] Protected routes redirect unauthenticated users to `/login`
+- [x] Auth state accessible via React hook (`useSession`)
+- [x] User record created in database on first login
 
 ---
 
@@ -384,7 +383,7 @@ export function OAuthButtons() {
 ### Implementation Pseudocode
 
 ```
-1. INSTALL: npm install better-auth
+1. INSTALL: pnpm install better-auth
 
 2. CREATE src/lib/auth.ts
    - Configure Better Auth with Prisma adapter

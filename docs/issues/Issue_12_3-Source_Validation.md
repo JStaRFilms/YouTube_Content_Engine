@@ -205,7 +205,7 @@ export function ValidationResults({ topics, onSelect }) {
 
 ### Implementation
 
-1. `npm install fuse.js` (fuzzy search)
+1. `pnpm install fuse.js` (fuzzy search)
 2. Create validation service
 3. Create API endpoints (POST to validate, PATCH to select)
 4. Create ValidationResults component

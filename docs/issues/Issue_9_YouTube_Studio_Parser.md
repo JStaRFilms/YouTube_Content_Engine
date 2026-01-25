@@ -474,7 +474,7 @@ export function YTStudioResults({ topics, parsedAt }: YTStudioResultsProps) {
 ### Implementation Pseudocode
 
 ```
-1. INSTALL: npm install cheerio react-dropzone
+1. INSTALL: pnpm install cheerio react-dropzone
 
 2. CREATE parser:
    - src/lib/parsers/youtube-studio.ts

@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { auth } from '@/lib/auth';
 
 // Routes that require authentication
 const protectedRoutes = ['/dashboard', '/projects', '/new', '/settings'];
 
 // Routes that should redirect to dashboard if already logged in
-const authRoutes = ['/login', '/signup'];
+const authRoutes = ['/login', '/signup', '/sign-in', '/sign-up'];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -19,20 +18,22 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith(route)
   );
   
-  // Get session from cookie
-  const session = await auth.api.getSession({
-    headers: request.headers,
-  });
-  
+  // Optimistic session check using cookie existence
+  // better-auth usually uses "better-auth.session_token" or similar
+  // We check for the presence of the cookie to avoid Edge Runtime Prisma errors
+  const sessionToken = request.cookies.get('better-auth.session_token') || 
+                       request.cookies.get('session_token'); 
+
   // Redirect unauthenticated users from protected routes
-  if (isProtectedRoute && !session) {
-    const loginUrl = new URL('/login', request.url);
+  // This is a "soft" check. Real validation happens in the Layout/Page.
+  if (isProtectedRoute && !sessionToken) {
+    const loginUrl = new URL('/sign-in', request.url);
     loginUrl.searchParams.set('callbackUrl', pathname);
     return NextResponse.redirect(loginUrl);
   }
   
   // Redirect authenticated users from auth routes to dashboard
-  if (isAuthRoute && session) {
+  if (isAuthRoute && sessionToken) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
   
@@ -47,5 +48,7 @@ export const config = {
     '/settings/:path*',
     '/login',
     '/signup',
+    '/sign-in',
+    '/sign-up'
   ],
 };

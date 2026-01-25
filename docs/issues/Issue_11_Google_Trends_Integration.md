@@ -103,7 +103,7 @@ export async function POST(req: Request, { params }) {
 
 ### Implementation
 
-1. `npm install google-trends-api`
+1. `pnpm install google-trends-api`
 2. Create service at `src/lib/services/google-trends.ts`
 3. Create API route at `src/app/api/projects/[id]/google-trends/route.ts`
 4. Create UI components for search and results

@@ -1,11 +1,22 @@
 import { Sidebar } from "@/components/features/dashboard/Sidebar";
 import { Header } from "@/components/features/dashboard/Header";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/sign-in");
+  }
+
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <Sidebar />
