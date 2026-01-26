@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Strategy] Implement 3-source cross-validation view
 
 ## Labels
@@ -15,9 +15,10 @@ As a creator, I want to see which topics appear in all 3 data sources, so I can 
 5. Highlight 3/3 as "Perfect Storm", 2/3 as "Strong"
 
 ## Acceptance Criteria
-- [ ] All topics from 3 sources combined
-- [ ] Duplicate detection works across sources
-- [ ] Match count displayed per topic (1/3, 2/3, 3/3)
-- [ ] 3/3 matches highlighted gold/green
-- [ ] 2/3 matches highlighted yellow
-- [ ] User can select final topic for next phase
+- [x] All topics from 3 sources combined
+- [x] Duplicate detection works across sources
+- [x] Match count displayed per topic (1/3, 2/3, 3/3)
+- [x] 3/3 matches highlighted gold/green
+- [x] 2/3 matches highlighted yellow
+- [x] User can select final topic for next phase
+

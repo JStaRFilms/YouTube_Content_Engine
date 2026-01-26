@@ -1,4 +1,4 @@
-﻿## Title
+## Title
 [Strategy] Implement YouTube Studio HTML parser
 
 ## Labels
@@ -15,9 +15,10 @@ As a creator, I want to upload my YouTube Studio "Inspiration" HTML export, so t
 5. Display results in sortable table
 
 ## Acceptance Criteria
-- [ ] File upload accepts only .html files
-- [ ] Parser extracts all topic names correctly
-- [ ] Volume indicators displayed with color coding (High=green, Medium=yellow, Low=gray)
-- [ ] Results sorted by volume priority (High first)
-- [ ] Error message shown for invalid/corrupt files
-- [ ] Parsed data persists in project
+- [x] File upload accepts only .html files
+- [x] Parser extracts all topic names correctly
+- [x] Volume indicators displayed with color coding (High=green, Medium=yellow, Low=gray)
+- [x] Results sorted by volume priority (High first)
+- [x] Error message shown for invalid/corrupt files
+- [x] Parsed data persists in project
+

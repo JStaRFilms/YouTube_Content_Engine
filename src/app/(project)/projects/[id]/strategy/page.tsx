@@ -1,10 +1,47 @@
+'use client';
+
 import Link from 'next/link';
-import { Target, Check, Minus, ArrowRight } from 'lucide-react';
+import { Target, Check, Minus, ArrowRight, Video, TrendingUp, BarChart2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { use } from 'react';
+import { use, useState } from 'react';
+import { StudioUpload } from '@/components/features/analysis/StudioUpload';
+import { CrossValidationView } from '@/components/features/analysis/CrossValidationView';
+import { CompetitorVideo, StudioTopic, TrendTopic } from '@/types/analysis';
+
+type Tab = 'overview' | 'competitors' | 'trends' | 'studio';
 
 export default function StrategyPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const [activeTab, setActiveTab] = useState<Tab>('overview');
+
+  // State for the 3 sources
+  const [studioTopics, setStudioTopics] = useState<StudioTopic[]>([]);
+  const [competitors, setCompetitors] = useState<CompetitorVideo[]>([
+     // Mock initial data for visualization if empty
+  ]);
+  const [trends, setTrends] = useState<TrendTopic[]>([
+     { query: 'React Compiler', volume: 100000, status: 'Breakout' },
+     { query: 'Next.js 15', volume: 50000, status: 'Rising' }
+  ]);
+
+  const handleStudioTopics = (newTopics: StudioTopic[]) => {
+    setStudioTopics(prev => {
+        // Combine old and new
+        const combined = [...prev, ...newTopics];
+        
+        // Deduplicate by exact topic name match
+        const unique = combined.filter((topic, index, self) =>
+            index === self.findIndex((t) => t.topic === topic.topic)
+        );
+        return unique;
+    });
+  };
+
+  const clearTopics = () => {
+    if (confirm('Are you sure you want to clear all parsed topics?')) {
+        setStudioTopics([]);
+    }
+  };
 
   return (
     <>
@@ -17,7 +54,7 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
         <div className="flex items-center gap-3">
           <span className="text-sm font-medium text-slate-500">Validation Score:</span>
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-            Strong Signal
+            {studioTopics.length > 0 ? 'Data Loaded' : 'Waiting for Data'}
           </span>
           <Button variant="outline" className="ml-4 bg-slate-900 hover:bg-slate-800 text-white border-none shadow-sm hover:scale-105 transition-all">
             Save Progress
@@ -28,92 +65,126 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
       <div className="p-8 max-w-7xl mx-auto space-y-8 w-full">
         {/* Tabs */}
         <div className="flex border-b border-slate-200">
-          <button className="px-6 py-3 text-red-600 font-bold border-b-2 border-red-600">
+          <button 
+            onClick={() => setActiveTab('overview')}
+            className={`px-6 py-3 font-bold border-b-2 transition-colors ${activeTab === 'overview' ? 'text-red-600 border-red-600' : 'text-slate-500 border-transparent hover:text-slate-700'}`}
+          >
             Overview
           </button>
-          <button className="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">
+          <button 
+             onClick={() => setActiveTab('competitors')}
+             className={`px-6 py-3 font-medium border-b-2 transition-colors ${activeTab === 'competitors' ? 'text-red-600 border-red-600' : 'text-slate-500 border-transparent hover:text-slate-700'}`}
+          >
             Competitors
           </button>
-          <button className="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">
+          <button 
+             onClick={() => setActiveTab('trends')}
+             className={`px-6 py-3 font-medium border-b-2 transition-colors ${activeTab === 'trends' ? 'text-red-600 border-red-600' : 'text-slate-500 border-transparent hover:text-slate-700'}`}
+          >
             Google Trends
           </button>
-          <button className="px-6 py-3 text-slate-500 font-medium hover:text-slate-700 transition-colors">
+          <button 
+             onClick={() => setActiveTab('studio')}
+             className={`px-6 py-3 font-medium border-b-2 transition-colors ${activeTab === 'studio' ? 'text-red-600 border-red-600' : 'text-slate-500 border-transparent hover:text-slate-700'}`}
+          >
             YT Studio
           </button>
         </div>
 
         {/* Content */}
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main Validation Card */}
+          
+          {/* Main Content Area (2 cols) */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <Target className="w-5 h-5 text-red-600" />
-                3-Source Validation
-              </h2>
+            
+            {activeTab === 'overview' && (
+              <CrossValidationView 
+                competitors={competitors} 
+                trends={trends} 
+                studioTopics={studioTopics} 
+              />
+            )}
 
-              <div className="space-y-4">
-                {/* Source 1 */}
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 mt-1">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900">Google Trends</h3>
-                    <p className="text-sm text-slate-600">
-                      "React Compiler" is at{' '}
-                      <span className="font-bold text-emerald-600">Breakout</span>{' '}
-                      status (+5000%).
-                    </p>
-                  </div>
-                </div>
-
-                {/* Source 2 */}
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 mt-1">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900">Competitor Outliers</h3>
-                    <p className="text-sm text-slate-600">
-                      Competitor X's video has{' '}
-                      <span className="font-bold text-emerald-600">3.5x VPH</span>{' '}
-                      (Views Per Hour) compared to their average.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Source 3 */}
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0 mt-1">
-                    <Minus className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900">YouTube Studio</h3>
-                    <p className="text-sm text-slate-600">
-                      Topic not explicitly found in your audience history, but
-                      adjacent to "React Hooks".
-                    </p>
-                  </div>
-                </div>
+            {activeTab === 'studio' && (
+              <div className="space-y-6">
+                <StudioUpload onTopicsParsed={handleStudioTopics} />
+                
+                {studioTopics.length > 0 && (
+                   <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-bold text-slate-900">Parsed Topics ({studioTopics.length})</h3>
+                        <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={clearTopics}
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        >
+                            <Trash2 className="w-4 h-4 mr-2" />
+                            Clear All
+                        </Button>
+                      </div>
+                      <div className="max-h-96 overflow-y-auto space-y-2">
+                         {studioTopics.map((topic, i) => (
+                            <div key={i} className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                               <div className="flex items-center gap-2">
+                                 <span className="font-medium text-slate-900">{topic.topic}</span>
+                                 {topic.competition === 'Low' && (
+                                    <span className="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
+                                      Gap
+                                    </span>
+                                 )}
+                               </div>
+                               <span className={`text-xs px-2 py-1 rounded-full ${
+                                  topic.volume === 'High' ? 'bg-emerald-100 text-emerald-800' : 
+                                  topic.volume === 'Medium' ? 'bg-yellow-100 text-yellow-800' : 'bg-slate-200 text-slate-600'
+                               }`}>
+                                  {topic.volume} Vol
+                               </span>
+                            </div>
+                         ))}
+                      </div>
+                   </div>
+                )}
               </div>
+            )}
 
-              <div className="mt-6 p-4 bg-red-50 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-900 mb-1">
-                  AI Recommendation
-                </h4>
-                <p className="text-sm text-red-800">
-                  Green light. The "React Compiler" angle is currently unsatisfied
-                  in the market. Proceed to packaging.
-                </p>
+            {activeTab === 'competitors' && (
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                 <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <Video className="w-5 h-5 text-red-600" />
+                    Competitor Analysis
+                 </h3>
+                 <p className="text-slate-500 mb-4">Competitor analysis tools coming soon. For now, add data manually.</p>
+                 {/* Placeholder for Competitor components */}
+                 <div className="text-center p-8 border-2 border-dashed border-slate-200 rounded-xl">
+                    <p className="text-slate-400">List of competitor videos will appear here.</p>
+                 </div>
               </div>
-            </div>
+            )}
+
+            {activeTab === 'trends' && (
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                 <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <TrendingUp className="w-5 h-5 text-red-600" />
+                    Google Trends
+                 </h3>
+                 <p className="text-slate-500 mb-4">Trends data integration.</p>
+                  <div className="space-y-2">
+                     {trends.map((trend, i) => (
+                        <div key={i} className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                           <span className="font-medium text-slate-900">{trend.query}</span>
+                           <span className="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded-full">{trend.status}</span>
+                        </div>
+                     ))}
+                  </div>
+              </div>
+            )}
           </div>
 
-          {/* Input Data Side */}
+          {/* Sidebar Input Area (1 col) */}
           <div className="space-y-6">
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-              <h3 className="font-bold text-slate-900 mb-4">Competitor Data</h3>
+              <h3 className="font-bold text-slate-900 mb-4">Quick Add Data</h3>
               <div className="space-y-3">
                 <input
                   type="text"
@@ -126,9 +197,18 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
                   className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                 />
                 <button className="w-full bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium py-2 rounded-lg text-sm transition-colors">
-                  + Add Data Point
+                  + Add Competitor Data
                 </button>
               </div>
+            </div>
+
+            <div className="bg-primary-50 rounded-2xl p-6 border border-primary-100">
+               <h4 className="font-bold text-primary-900 mb-2">Strategy Tips</h4>
+               <ul className="text-sm text-primary-800 space-y-2 list-disc pl-4">
+                  <li>Aim for "High" volume topics in Studio.</li>
+                  <li>Cross-reference with Google Trends "Breakout" queries.</li>
+                  <li>Find gaps where competitors have high views but poor quality.</li>
+               </ul>
             </div>
           </div>
         </div>
