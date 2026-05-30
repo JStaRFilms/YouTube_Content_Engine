@@ -1,16 +1,11 @@
-import { FoundationPage } from '@/components/foundation-page';
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { phaseLinks } from '@/lib/mock-data';
 
-type Params = Promise<{ id: string }>;
+const tabs = ['Twitter/X Thread','LinkedIn Post','Email Update'] as const;
 
-export default async function Phase5Page({ params }: { params: Params }) {
-  const { id } = await params;
-
-  return (
-    <FoundationPage
-      eyebrow={`Idea ${id} / Phase 5`}
-      title="Repurposing phase route scaffolded"
-      description="The repurposing and export workspace route is in place while full content tools remain intentionally out of scope for BUILD-001."
-      activeLabel="Phase 5 route live"
-    />
-  );
+export default function Phase5Page() {
+  const [tab,setTab]=useState<(typeof tabs)[number]>('Twitter/X Thread');
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-4"><Link href={phaseLinks.workspace} className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 bg-zinc-900">←</Link><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 05 Repurposing</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">Export & Distribution Desk</span></div></div><button className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-1.5 rounded text-xs">DOWNLOAD COMPLETE ZIP BUNDLE</button></header><div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar"><div className="flex justify-between items-center bg-emerald-500/5 border border-emerald-500/20 px-5 py-4 rounded-lg"><p className="text-xs text-zinc-300 font-light">All previous production phases have been fully approved.</p><span className="font-mono text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-semibold">100% PIPELINE ALIGNED</span></div><section className="grid grid-cols-1 md:grid-cols-3 gap-8"><div className="md:col-span-2 bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-5 flex flex-col h-[520px] overflow-hidden"><div className="flex border-b border-zinc-800/80 flex-shrink-0">{tabs.map((name)=><button key={name} onClick={()=>setTab(name)} className={`flex-1 pb-3 text-center font-display font-semibold text-xs border-b-2 ${tab===name?'border-indigo-500 text-white':'border-transparent text-zinc-400'}`}>{name}</button>)}</div><div className="flex-1 overflow-y-auto custom-scrollbar pt-2 space-y-4"><div className="p-3 bg-zinc-950 border border-zinc-800 rounded text-xs text-zinc-300">{tab}</div></div></div><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4"><h3 className="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">Export Bundle Manifest</h3>{['/strategy_brief.md','/packaging_titles.md','/script_final.md','/six_shorts_manifest.md','/production_checklist.md'].map((f)=><div key={f} className="flex items-center justify-between pb-1 border-b border-zinc-800 font-mono text-[10px] text-zinc-400"><span>{f}</span><span className="text-emerald-400">INCLUDED</span></div>)}</div></section></div></>;
 }

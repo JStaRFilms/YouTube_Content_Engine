@@ -1,12 +1,10 @@
-import { FoundationPage } from '@/components/foundation-page';
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+
+const steps = ['Define Your Bedrock Niche','Target Audience Demographics & Pains','Competitor & Outlier References','High-Value Monetization Offers'];
 
 export default function OnboardingPage() {
-  return (
-    <FoundationPage
-      eyebrow="Genesis Stage Setup"
-      title="Onboarding route scaffolded for the bedrock wizard"
-      description="The onboarding entry point is in place with the approved dark visual foundation so the multi-step wizard can be implemented against the mockup without revisiting app setup."
-      activeLabel="Onboarding route live"
-    />
-  );
+  const [step,setStep]=useState(1);
+  return <div className="min-h-screen flex items-center justify-center p-4 md:p-8 bg-zinc-950 overflow-y-auto"><div className="w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl relative overflow-hidden"><div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div><div className="p-6 md:p-8 border-b border-zinc-800 flex items-center justify-between"><div className="flex items-center gap-2.5"><div className="w-7 h-7 rounded bg-indigo-600 flex items-center justify-center font-display font-extrabold text-xs shadow-md">YT</div><div><span className="font-display font-bold text-sm text-white tracking-wide">CONTENT ENGINE</span><p className="font-mono text-[9px] text-zinc-500 tracking-wider">GENESIS STAGE SETUP</p></div></div><div className="font-mono text-[10px] text-zinc-400 bg-zinc-950 border border-zinc-800 px-2 py-1 rounded">STEP {step} / 4</div></div><div className="px-6 md:px-8 py-3 bg-zinc-950/40 border-b border-zinc-800/60 flex items-center gap-2">{steps.map((_,i)=><div key={i} className={`flex-1 h-1 rounded-full ${i<step?'bg-indigo-500':'bg-zinc-800'}`}></div>)}</div><div className="p-6 md:p-8 space-y-6"><div><h2 className="font-display font-bold text-xl text-white">{steps[step-1]}</h2><p className="text-xs text-zinc-400 font-light mt-1">Mockup-matched static onboarding wizard with step switching only.</p></div><div className="space-y-4"><input className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100" placeholder="Channel Name"/><textarea rows={3} className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100" placeholder="Describe your channel..."/></div></div><div className="p-6 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between"><button onClick={()=>setStep((s)=>Math.max(1,s-1))} className={`px-4 py-2 border border-zinc-800 bg-zinc-900 rounded text-xs ${step===1?'invisible text-zinc-600':'text-zinc-400 hover:text-zinc-200'}`}>Back</button>{step===4?<Link href="/dashboard" className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2 rounded text-xs">Complete Setup</Link>:<button onClick={()=>setStep((s)=>Math.min(4,s+1))} className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2 rounded text-xs">Next Step</button>}</div></div></div>;
 }

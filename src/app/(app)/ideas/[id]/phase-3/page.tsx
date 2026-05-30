@@ -1,16 +1,9 @@
-import { FoundationPage } from '@/components/foundation-page';
+import Link from 'next/link';
+import { phaseLinks } from '@/lib/mock-data';
 
-type Params = Promise<{ id: string }>;
+export default function Phase3Page() {
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-4"><Link href={phaseLinks.workspace} className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 bg-zinc-900">←</Link><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 03 Scripting</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">Retention Script Studio</span></div></div><Link href={phaseLinks.shorts} className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs">Approve Script & Proceed</Link></header><div className="flex-1 flex overflow-hidden"><div className="hidden lg:block w-80 border-r border-zinc-800/80 bg-zinc-950 p-5 overflow-y-auto space-y-6 custom-scrollbar"><div className="pb-3 border-b border-zinc-800"><h3 className="font-display font-bold text-xs text-zinc-300">Grounding Reference Desk</h3></div><div className="p-3 bg-zinc-900 border border-zinc-800 rounded"><h4 className="font-display font-bold text-xs text-white">Winner Title</h4><p className="text-[11px] text-zinc-400">This Simple Next.js Loopholes Exposes Your Secure JWTs</p></div></div><div className="flex-1 flex flex-col bg-zinc-900/10 overflow-hidden"><div className="h-10 border-b border-zinc-800 bg-zinc-950/80 px-6 flex items-center justify-between"><div className="flex items-center gap-4 font-mono text-[10px] text-zinc-400"><div>Word count: <span className="text-zinc-200 font-bold">1,842</span></div><div>Estimated Speech length: <span className="text-emerald-400 font-bold">12:16</span></div></div></div><div className="flex-1 grid grid-cols-1 md:grid-cols-3 overflow-hidden"><div className="md:col-span-2 flex flex-col h-full border-r border-zinc-800/80 overflow-hidden"><div className="bg-zinc-950 px-4 py-2 border-b border-zinc-800"><span className="font-mono text-[10px] text-zinc-500 font-bold uppercase">Main Script Markdown Editor</span></div><textarea className="flex-1 w-full bg-zinc-950 p-6 font-mono text-xs text-zinc-200 focus:outline-none resize-none leading-relaxed"># Title: This Simple Next.js Loopholes Exposes Your Secure JWTs
 
-export default async function Phase3Page({ params }: { params: Params }) {
-  const { id } = await params;
-
-  return (
-    <FoundationPage
-      eyebrow={`Idea ${id} / Phase 3`}
-      title="Scripting phase route scaffolded"
-      description="The scripting workspace route is ready for future implementation of the two-pane editor and retention planning tools shown in the mockups."
-      activeLabel="Phase 3 route live"
-    />
-  );
+## SECTION 1: THE HOOK (00:00 - 00:45)
+This is a standard Next.js 15 application...</textarea></div><div className="h-full bg-zinc-950 p-4 space-y-4 overflow-y-auto custom-scrollbar"><div className="bg-zinc-900 border border-zinc-800 rounded p-4 space-y-3"><h4 className="font-display font-bold text-xs text-white pb-2 border-b border-zinc-800/80">30-Second Hook Audit</h4><div className="space-y-2 text-xs text-zinc-300"><div>✓ Stakes established in first 10s</div><div>✓ Promise explicitly stated</div><div>✓ Frame visual action described</div></div></div></div></div></div></div></>;
 }

@@ -1,12 +1,5 @@
-import { FoundationPage } from '@/components/foundation-page';
+import { LoadingStateCard } from '@/components/ui-states';
 
 export default function JobsPage() {
-  return (
-    <FoundationPage
-      eyebrow="Background Processing"
-      title="Jobs console route scaffolded"
-      description="The build includes a route placeholder for ingestion logs and background job monitoring, matching the sitemap without pulling in job infrastructure yet."
-      activeLabel="Jobs route live"
-    />
-  );
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Console Monitor</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">Ingestion Scraper Jobs</span></div></header><div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar"><section className="grid grid-cols-1 md:grid-cols-3 gap-6"><div className="md:col-span-2 bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4"><h3 className="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">Active background tasks</h3><div className="space-y-4"><div className="space-y-2"><div className="flex justify-between items-center text-xs"><span className="font-mono font-bold text-indigo-400">Google Trends scraper: \"Next.js Security\"</span><span className="font-mono text-[10px] text-indigo-400 animate-pulse font-semibold">RUNNING</span></div><div className="w-full bg-zinc-950 rounded-full h-1.5 border border-zinc-800 overflow-hidden"><div className="bg-indigo-600 h-1.5 rounded-full" style={{width:'82%'}}></div></div></div></div></div><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5"><span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest font-semibold">JOB METRIC COUNTERS</span></div></section><section className="space-y-3"><div className="flex justify-between items-center"><h3 className="font-display font-bold text-sm text-zinc-300">Live raw console stdout stdout</h3></div><div className="bg-zinc-950 border border-zinc-800 rounded-lg p-5 h-64 font-mono text-[11px] text-zinc-400 leading-relaxed overflow-y-auto custom-scrollbar space-y-1"><p>[2026-05-30T14:20:00Z] INITIALIZING SCAPER CLIENT THREAD #0492...</p><p className="text-emerald-400">-&gt; [200 OK] SECURE CHANNEL VERIFIED. INGESTION MATRIX BOUND.</p></div></section><LoadingStateCard /></div></>;
 }

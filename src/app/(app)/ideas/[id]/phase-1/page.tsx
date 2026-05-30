@@ -1,16 +1,6 @@
-import { FoundationPage } from '@/components/foundation-page';
+import Link from 'next/link';
+import { phaseLinks } from '@/lib/mock-data';
 
-type Params = Promise<{ id: string }>;
-
-export default async function Phase1Page({ params }: { params: Params }) {
-  const { id } = await params;
-
-  return (
-    <FoundationPage
-      eyebrow={`Idea ${id} / Phase 1`}
-      title="Strategy phase route scaffolded"
-      description="The dedicated Phase 1 workspace path is in place for the future 3-source evidence gate and strategy generation flow."
-      activeLabel="Phase 1 route live"
-    />
-  );
+export default function Phase1Page() {
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-4"><Link href={phaseLinks.workspace} className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 bg-zinc-900">←</Link><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 01 Strategy</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">Grounded Angle Builder</span></div></div><div className="flex items-center gap-2"><button className="border border-zinc-800 text-zinc-400 bg-zinc-900 px-3.5 py-1.5 rounded text-xs font-mono">Skip Phase</button><Link href={phaseLinks.phase2} className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs">Approve & Advance</Link></div></header><div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar"><div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4"><h4 className="font-display font-bold text-xs text-white">Strategy Stage: Incomplete Evidence Inlets</h4><p className="text-[11px] text-zinc-400 mt-1">You are running the Strategist Engine without validating the <strong>Trend Query</strong> source.</p></div><section className="grid grid-cols-1 md:grid-cols-3 gap-6"><div className="md:col-span-2 bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4"><div className="flex justify-between items-center pb-3 border-b border-zinc-800/80"><h3 className="font-display font-bold text-sm text-white">3-Source Evidence Validation Checklist</h3><span className="font-mono text-[9px] bg-zinc-950 text-zinc-500 border border-zinc-800 px-1.5 py-0.5 rounded">2 / 3 COMPLETED</span></div>{['YouTube Demand proof','Competitor Outlier Proof','Trend & Search Validation'].map((item,i)=><div key={item} className={`flex items-start gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded ${i===2?'opacity-60':''}`}><input type="checkbox" checked={i<2} readOnly className="mt-0.5 accent-emerald-500"/><div className="min-w-0 flex-1"><h4 className="font-display font-semibold text-xs text-zinc-200">{item}</h4></div><span className={`font-mono text-[8px] px-1.5 py-0.2 rounded font-semibold ${i<2?'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20':'bg-amber-500/10 text-amber-400 border border-amber-500/20'}`}>{i<2?'VALIDATED':'MISSING'}</span></div>)}</div><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5"><span className="font-mono text-[10px] text-zinc-500 uppercase">GROUNDING RATING</span><div className="my-6"><span className="text-3xl font-display font-extrabold text-amber-400">6.8 <span className="text-xs text-zinc-600">/ 10</span></span></div></div></section></div></>;
 }

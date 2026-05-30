@@ -1,16 +1,6 @@
-import { FoundationPage } from '@/components/foundation-page';
+import Link from 'next/link';
+import { phaseLinks } from '@/lib/mock-data';
 
-type Params = Promise<{ id: string }>;
-
-export default async function Phase4Page({ params }: { params: Params }) {
-  const { id } = await params;
-
-  return (
-    <FoundationPage
-      eyebrow={`Idea ${id} / Phase 4`}
-      title="Production phase route scaffolded"
-      description="The production checklist route is registered and visually grounded for future implementation."
-      activeLabel="Phase 4 route live"
-    />
-  );
+export default function Phase4Page() {
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-4"><Link href={phaseLinks.workspace} className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 bg-zinc-900">←</Link><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 04 Production</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">Shoot checklist</span></div></div><Link href={phaseLinks.phase5} className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs">Complete Filming & Proceed</Link></header><div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar"><section className="grid grid-cols-1 md:grid-cols-3 gap-8"><div className="md:col-span-2 space-y-6"><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6"><h3 className="font-display font-bold text-sm text-white pb-2 border-b border-zinc-800/80">Filming & Shooting Checklist</h3><div className="space-y-3 mt-4">{['Shoot hook transition (first 45 seconds)','Record RSC context loop explanations','Collect code screenshots and CLI command outputs'].map((item)=><div key={item} className="flex items-start gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded"><input type="checkbox" className="mt-0.5 accent-emerald-500"/><div className="text-xs text-zinc-200">{item}</div></div>)}</div></div></div><div className="space-y-6"><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6"><h3 className="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">Active Camera Setup</h3><div className="space-y-3 text-xs mt-4"><div className="text-zinc-200 font-semibold">Sony FX3 - 24mm f/1.8</div><div className="text-zinc-200 font-semibold">S-Log3 / CineEI - ISO 800</div></div></div></div></section></div></>;
 }

@@ -1,16 +1,6 @@
-import { FoundationPage } from '@/components/foundation-page';
+import Link from 'next/link';
+import { phaseLinks } from '@/lib/mock-data';
 
-type Params = Promise<{ id: string }>;
-
-export default async function ShortsPage({ params }: { params: Params }) {
-  const { id } = await params;
-
-  return (
-    <FoundationPage
-      eyebrow={`Idea ${id} / Phase 3.5`}
-      title="Shorts planning route scaffolded"
-      description="The six-shorts planning path is available now so the workflow can grow phase by phase without revisiting routing architecture."
-      activeLabel="Shorts route live"
-    />
-  );
+export default function ShortsPage() {
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-4"><Link href={phaseLinks.phase3} className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 bg-zinc-900">←</Link><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 3.5 Shorts System</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">Six-Shorts Distribution Board</span></div></div><Link href={phaseLinks.phase4} className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs">Approve Shorts & Proceed</Link></header><div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar"><section className="grid grid-cols-1 md:grid-cols-3 gap-6"><div className="md:col-span-2 bg-zinc-900 border border-zinc-800 rounded-lg p-6"><h3 className="font-display font-bold text-sm text-white">The Six-Shorts Production System</h3><p className="text-xs text-zinc-400 font-light leading-relaxed mt-2">Every cornerstone long-form video is forced into a 6-shorts package.</p></div><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5"><span className="font-mono text-[10px] text-amber-500 uppercase tracking-widest font-semibold">RETENTION CHECKLIST</span></div></section><section className="grid grid-cols-1 md:grid-cols-3 gap-6">{['Next.js Big Vulnerability','Hijacking JWTs Live','Middleware Security Plug','Browser sweep simulation','Loopholes explanations','Proxy middleware test'].map((title,i)=><div key={title} className="bg-zinc-900 border border-zinc-800 rounded-lg p-5 space-y-3 relative"><span className="absolute top-3 right-3 font-mono text-[8px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded font-semibold uppercase">{i<3?`TOPIC SHORT ${i+1}`:`EXTRACT SHORT ${i-2}`}</span><div className="space-y-1 pt-1"><h4 className="font-display font-bold text-xs text-white">{title}</h4></div><div className="h-24 bg-zinc-950 border border-zinc-800 rounded p-2.5 font-mono text-[9px] text-zinc-400 overflow-y-auto custom-scrollbar">Short script content preview...</div></div>)}</section></div></>;
 }

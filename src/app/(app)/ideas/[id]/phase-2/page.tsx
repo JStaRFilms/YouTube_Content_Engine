@@ -1,16 +1,6 @@
-import { FoundationPage } from '@/components/foundation-page';
+import Link from 'next/link';
+import { phaseLinks } from '@/lib/mock-data';
 
-type Params = Promise<{ id: string }>;
-
-export default async function Phase2Page({ params }: { params: Params }) {
-  const { id } = await params;
-
-  return (
-    <FoundationPage
-      eyebrow={`Idea ${id} / Phase 2`}
-      title="Packaging phase route scaffolded"
-      description="The title and thumbnail packaging route exists and shares the approved design foundation without prematurely implementing production UI details."
-      activeLabel="Phase 2 route live"
-    />
-  );
+export default function Phase2Page() {
+  return <><header className="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40"><div className="flex items-center gap-4"><Link href={phaseLinks.workspace} className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 bg-zinc-900">←</Link><div className="flex items-center gap-2"><span className="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 02 Packaging</span><span className="text-zinc-700">/</span><span className="font-display font-semibold text-xs text-zinc-200">A/B Click Promise</span></div></div><Link href={phaseLinks.phase3} className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs">Approve & Proceed</Link></header><div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar"><div className="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-5 py-3"><div className="flex items-center gap-3"><span className="font-mono text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-semibold uppercase">Strategy Grounded</span><p className="text-xs text-zinc-300 font-light truncate max-w-xl">Angle: Expose server context clashes inside Next.js RSCs to secure JWT extractions.</p></div><span className="font-mono text-[10px] text-zinc-500">P1 confidence: 9.4/10</span></div><section className="space-y-4"><div className="flex justify-between items-center"><h3 className="font-display font-bold text-sm text-zinc-300">Generated Title Options Matrix</h3></div><div className="grid gap-3">{['This Simple Next.js Loopholes Exposes Your Secure JWTs','Why junior developers are leaving RSC context wide open','Next.js RSC Context Clashes: The Blunt Security Guide'].map((title,i)=><div key={title} className={`p-4 bg-zinc-900 rounded flex items-center justify-between relative overflow-hidden ${i===0?'border border-indigo-500/30':'border border-zinc-800'}`}><div className="min-w-0 flex-1 pl-2"><div className="flex items-center gap-2 text-[9px] font-mono text-zinc-500"><span className={`${i===0?'text-indigo-400':'text-zinc-400'} font-bold uppercase`}>Option {i+1}</span></div><h4 className={`font-display font-bold text-sm mt-1 ${i===0?'text-white':'text-zinc-300'}`}>{title}</h4></div></div>)}</div></section><section className="grid grid-cols-1 md:grid-cols-2 gap-8"><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4"><h3 className="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">Thumbnail Layout Design Brief</h3><textarea rows={4} className="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-zinc-200">Deep dark void background, high-contrast matrix elements floating. A glowing lock symbol with visible cracks leaking purple/rose neon code flows.</textarea></div><div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4"><h3 className="font-display font-bold text-sm text-indigo-400 pb-3 border-b border-zinc-800/80">AI Prompt (Copy for Midjourney/Flux)</h3><div className="p-3 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-300">A dark computer screen featuring broken cyber-security modules...</div></div></section></div></>;
 }
