@@ -1,5 +1,10 @@
 import { AppShell } from '@/components/app-shell';
+import { AppStateProvider } from '@/components/app-state-provider';
 
 export default function ProductLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell>{children}</AppShell>;
+  return (
+    <AppStateProvider>
+      <AppShell>{children}</AppShell>
+    </AppStateProvider>
+  );
 }

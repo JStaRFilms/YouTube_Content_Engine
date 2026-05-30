@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ReactNode } from 'react';
+import { useAppState } from '@/components/app-state-provider';
 import { appCopy, primaryNav } from '@/lib/mock-data';
 
 function navActive(pathname: string, href: string) {
@@ -12,6 +13,14 @@ function navActive(pathname: string, href: string) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const { activeIdea, state } = useAppState();
+  const channelName = state.channel.name || appCopy.channelName;
+  const channelInitial = channelName.slice(0, 1).toUpperCase() || appCopy.channelInitial;
+  const navItems = primaryNav.map((item) =>
+    item.label === 'Idea Workspace'
+      ? { ...item, href: activeIdea ? `/ideas/${activeIdea.id}` : '/dashboard', disabled: !activeIdea }
+      : { ...item, disabled: false },
+  );
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-zinc-950 text-zinc-100">
@@ -26,20 +35,20 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="p-4 border-b border-zinc-800/60 bg-zinc-900/30">
           <Link href="/profile" className="flex items-center gap-3 p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
-            <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400">{appCopy.channelInitial}</div>
+            <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400">{channelInitial}</div>
             <div className="min-w-0 flex-1">
-              <h4 className="font-medium text-xs text-zinc-200 truncate">{appCopy.channelName}</h4>
+              <h4 className="font-medium text-xs text-zinc-200 truncate">{channelName}</h4>
               <p className="font-mono text-[10px] text-zinc-500 truncate">{appCopy.subscribers}</p>
             </div>
           </Link>
         </div>
 
         <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
-          {primaryNav.map((item) => {
+          {navItems.map((item) => {
             const active = navActive(pathname, item.href);
             return (
               <Link
-                key={item.href}
+                key={`${item.label}-${item.href}`}
                 href={item.href}
                 className={active ? 'flex items-center gap-3 px-3 py-2 rounded-md bg-zinc-900 text-zinc-100 font-medium text-xs transition border border-zinc-800' : 'flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition'}
               >

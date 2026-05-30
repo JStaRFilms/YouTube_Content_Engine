@@ -1,0 +1,369 @@
+'use client';
+
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { runMockPhase } from '@/lib/domain/mock-phase-runner';
+import { buildPhaseDocumentReferences } from '@/lib/domain/mock-fixtures';
+import {
+  type AiRunLog,
+  type Artifact,
+  type Channel,
+  type Evidence,
+  type EvidenceKind,
+  type Idea,
+  type PhaseRun,
+  type SkipReasonCode,
+  type YouTubePipelinePhase,
+  evaluatePhaseReadiness,
+  getNextPhase,
+  markPhaseApproved,
+  phaseContracts,
+  phaseSequence,
+} from '@/lib/domain/workflow';
+
+const STORAGE_KEY = 'takomi-build-005-state';
+
+type AppState = {
+  channel: Channel;
+  ideas: Idea[];
+  evidences: Evidence[];
+  artifacts: Artifact[];
+  phaseRuns: PhaseRun[];
+  aiRuns: AiRunLog[];
+  selectedIdeaId: string | null;
+};
+
+type CreateIdeaInput = {
+  title: string;
+  summary: string;
+  hypothesis: string;
+};
+
+type AddEvidenceInput = {
+  ideaId: string;
+  kind: EvidenceKind;
+  title: string;
+  sourceLabel: string;
+  sourceUrl?: string;
+  summary: string;
+};
+
+type ChannelInput = Pick<Channel, 'name' | 'niche' | 'audience' | 'tone' | 'offer' | 'publishingCadence'> & {
+  goals: string[];
+  constraints: string[];
+  competitors: string[];
+};
+
+type AppStateContextValue = {
+  state: AppState;
+  activeIdea: Idea | null;
+  isHydrated: boolean;
+  setSelectedIdeaId: (ideaId: string) => void;
+  updateChannel: (input: ChannelInput) => void;
+  createIdea: (input: CreateIdeaInput) => Idea;
+  updateIdea: (ideaId: string, patch: Partial<Pick<Idea, 'title' | 'summary' | 'hypothesis'>>) => void;
+  addEvidence: (input: AddEvidenceInput) => void;
+  runPhase: (ideaId: string, phase: YouTubePipelinePhase) => void;
+  approvePhase: (ideaId: string, phase: YouTubePipelinePhase) => void;
+  skipPhase: (ideaId: string, phase: YouTubePipelinePhase, reason: { code: SkipReasonCode; detail: string }) => void;
+  getIdeaEvidence: (ideaId: string) => Evidence[];
+  getIdeaArtifacts: (ideaId: string) => Artifact[];
+  getIdeaPhaseRuns: (ideaId: string) => PhaseRun[];
+  getIdeaAiRuns: (ideaId: string) => AiRunLog[];
+};
+
+const AppStateContext = createContext<AppStateContextValue | null>(null);
+
+function now() {
+  return new Date().toISOString();
+}
+
+function slugId(prefix: string) {
+  return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function splitLines(value: string) {
+  return value
+    .split(/\n|,/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function seedState(): AppState {
+  const timestamp = '2026-05-30T12:00:00.000Z';
+  const channel: Channel = {
+    id: 'channel-1',
+    name: 'JStaRFilms Dev',
+    niche: 'Technical software breakdowns, AI coding workflows, and architecture critiques.',
+    audience: 'Solo product builders and TypeScript developers who want high-density practical guidance.',
+    goals: ['Grow channel authority', 'Convert viewers to newsletter and templates'],
+    constraints: ['No filler', 'Proof-first explanations'],
+    tone: 'Structured, blunt, high density, evidence-first.',
+    offer: 'https://jstar.films/blueprint -> Free VibeCode CLI template setup',
+    competitors: ['Theo - t3.gg', 'ByteByteGo'],
+    publishingCadence: '1 Deep Dive / week',
+    createdAt: timestamp,
+    updatedAt: timestamp,
+  };
+
+  return {
+    channel,
+    ideas: [],
+    evidences: [],
+    artifacts: [],
+    phaseRuns: [],
+    aiRuns: [],
+    selectedIdeaId: null,
+  };
+}
+
+export function AppStateProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<AppState>(seedState);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        setState(JSON.parse(raw) as AppState);
+      } catch {
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [hydrated, state]);
+
+  const value = useMemo<AppStateContextValue>(() => {
+    const activeIdea = state.ideas.find((idea) => idea.id === state.selectedIdeaId) ?? state.ideas[0] ?? null;
+
+    const getIdeaEvidence = (ideaId: string) => state.evidences.filter((item) => item.ideaId === ideaId);
+    const getIdeaArtifacts = (ideaId: string) => state.artifacts.filter((item) => item.ideaId === ideaId).sort((a, b) => a.createdAt < b.createdAt ? 1 : -1);
+    const getIdeaPhaseRuns = (ideaId: string) => state.phaseRuns.filter((item) => item.ideaId === ideaId);
+    const getIdeaAiRuns = (ideaId: string) => state.aiRuns.filter((item) => item.ideaId === ideaId).sort((a, b) => a.startedAt < b.startedAt ? 1 : -1);
+
+    return {
+      state,
+      activeIdea,
+      isHydrated: hydrated,
+      setSelectedIdeaId: (ideaId) =>
+        setState((current) => (current.selectedIdeaId === ideaId ? current : { ...current, selectedIdeaId: ideaId })),
+      updateChannel: (input) =>
+        setState((current) => ({
+          ...current,
+          channel: {
+            ...current.channel,
+            ...input,
+            updatedAt: now(),
+          },
+        })),
+      createIdea: (input) => {
+        const createdAt = now();
+        const idea: Idea = {
+          id: slugId('idea'),
+          channelId: state.channel.id,
+          title: input.title,
+          summary: input.summary,
+          hypothesis: input.hypothesis,
+          currentPhase: 'strategy',
+          jobStatus: 'queued',
+          createdAt,
+          updatedAt: createdAt,
+        };
+        const phaseRuns: PhaseRun[] = phaseSequence.map((phase, index) => ({
+          id: slugId(`phase-${phase}`),
+          ideaId: idea.id,
+          phase,
+          status: index === 0 ? 'draft' : 'blocked',
+          attempt: 0,
+          requiredInputKeys: [...phaseContracts[phase].requiredInputs],
+          optionalInputKeys: [...phaseContracts[phase].optionalInputs],
+          outputKeys: [...phaseContracts[phase].outputs],
+          evidenceIds: [],
+          artifactIds: [],
+          missingEvidenceWarnings: [],
+        }));
+        setState((current) => ({
+          ...current,
+          ideas: [idea, ...current.ideas],
+          phaseRuns: [...current.phaseRuns, ...phaseRuns],
+          selectedIdeaId: idea.id,
+        }));
+        return idea;
+      },
+      updateIdea: (ideaId, patch) =>
+        setState((current) => ({
+          ...current,
+          ideas: current.ideas.map((idea) => (idea.id === ideaId ? { ...idea, ...patch, updatedAt: now() } : idea)),
+        })),
+      addEvidence: (input) =>
+        setState((current) => {
+          const item: Evidence = {
+            id: slugId('evidence'),
+            ideaId: input.ideaId,
+            phase: 'strategy',
+            kind: input.kind,
+            title: input.title,
+            sourceLabel: input.sourceLabel,
+            sourceUrl: input.sourceUrl,
+            summary: input.summary,
+            capturedAt: now(),
+            metadata: {},
+          };
+          return { ...current, evidences: [item, ...current.evidences] };
+        }),
+      runPhase: (ideaId, phase) =>
+        setState((current) => {
+          const idea = current.ideas.find((item) => item.id === ideaId);
+          if (!idea) return current;
+          const ideaEvidence = current.evidences.filter((item) => item.ideaId === ideaId);
+          const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
+          if (!phaseRun) return current;
+          const requestedAt = now();
+          const readiness = evaluatePhaseReadiness(phase, ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief'], ideaEvidence);
+          const response = runMockPhase({
+            id: slugId(`ai-${phase}`),
+            ideaId,
+            phase,
+            promptVersion: 'build-005-mock-v1',
+            provider: 'mocked-local-runner',
+            model: 'mock-phase-runner',
+            documentReferences: buildPhaseDocumentReferences(phase),
+            evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
+            toolRuns: [{ id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' }],
+            approvalStatus: 'pending',
+            requestedAt,
+          });
+          const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
+          const artifact: Artifact = {
+            ...response.artifact,
+            id: slugId(`artifact-${phase}`),
+            version,
+            title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : `Phase 2 Packaging Brief v${version}`,
+            content:
+              phase === 'strategy'
+                ? [
+                    `Strategic Angle`,
+                    '',
+                    `Build the topic around ${idea.title} with explicit channel fit, clear audience stakes, and proof from attached evidence.`,
+                    '',
+                    `Hook Angle`,
+                    '',
+                    `Lead with the cost of ignoring the topic, then show the mechanism and promise a practical fix or framework.`,
+                    '',
+                    `Viewer Stakes`,
+                    '',
+                    `Without acting on this insight, viewers risk staying behind faster-moving creators in the niche.`,
+                    '',
+                    `Provenance`,
+                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                  ].join('\n')
+                : [
+                    `Winning Title`,
+                    '',
+                    `${idea.title}`,
+                    '',
+                    `Alternate Titles`,
+                    '- Why this topic matters right now',
+                    '- The hidden cost of ignoring this shift',
+                    '- The practical creator playbook for this topic',
+                    '',
+                    `Thumbnail Brief`,
+                    '',
+                    'Dark, high-contrast composition with one sharp promise and one visual tension point.',
+                    '',
+                    `Provenance`,
+                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                  ].join('\n'),
+            createdAt: requestedAt,
+          };
+          const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };
+          const updatedPhaseRun: PhaseRun = {
+            ...phaseRun,
+            attempt: phaseRun.attempt + 1,
+            status: readiness.missingEvidenceKinds.length > 0 ? 'gaps_warn' : 'completed',
+            evidenceIds: ideaEvidence.map((item) => item.id),
+            artifactIds: [...phaseRun.artifactIds, artifact.id],
+            missingEvidenceWarnings: readiness.warnings,
+            startedAt: requestedAt,
+            completedAt: requestedAt,
+          };
+          return {
+            ...current,
+            ideas: current.ideas.map((item) => (item.id === ideaId ? { ...item, currentPhase: phase, jobStatus: 'succeeded', updatedAt: requestedAt } : item)),
+            artifacts: [artifact, ...current.artifacts],
+            aiRuns: [aiRun, ...current.aiRuns],
+            phaseRuns: current.phaseRuns.map((item) => (item.id === phaseRun.id ? updatedPhaseRun : item)),
+          };
+        }),
+      approvePhase: (ideaId, phase) =>
+        setState((current) => {
+          const completedAt = now();
+          const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
+          const nextPhase = getNextPhase(phase);
+          if (!phaseRun) return current;
+          return {
+            ...current,
+            ideas: current.ideas.map((idea) =>
+              idea.id === ideaId ? { ...idea, currentPhase: nextPhase ?? phase, updatedAt: completedAt } : idea,
+            ),
+            aiRuns: current.aiRuns.map((run) =>
+              run.ideaId === ideaId && run.phase === phase ? { ...run, approvalStatus: 'approved' } : run,
+            ),
+            phaseRuns: current.phaseRuns.map((item) => {
+              if (item.id === phaseRun.id) return markPhaseApproved({ ...item, status: item.status === 'gaps_warn' ? 'completed' : item.status }, completedAt);
+              if (item.ideaId === ideaId && item.phase === nextPhase) return { ...item, status: 'ready' };
+              return item;
+            }),
+          };
+        }),
+      skipPhase: (ideaId, phase, reason) =>
+        setState((current) => {
+          const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
+          const nextPhase = getNextPhase(phase);
+          const evidence = current.evidences.filter((item) => item.ideaId === ideaId);
+          if (!phaseRun) return current;
+          return {
+            ...current,
+            ideas: current.ideas.map((idea) =>
+              idea.id === ideaId ? { ...idea, currentPhase: nextPhase ?? phase, updatedAt: now() } : idea,
+            ),
+            phaseRuns: current.phaseRuns.map((item) => {
+              if (item.id === phaseRun.id) {
+                return {
+                  ...item,
+                  status: 'skipped',
+                  skipReason: {
+                    code: reason.code,
+                    detail: reason.detail,
+                    missingEvidenceKinds: evaluatePhaseReadiness(phase, [], evidence).missingEvidenceKinds,
+                    warning: evaluatePhaseReadiness(phase, [], evidence).warnings.join('; ') || `Phase ${phase} skipped by user.`,
+                    createdAt: now(),
+                  },
+                };
+              }
+              if (item.ideaId === ideaId && item.phase === nextPhase) return { ...item, status: 'ready' };
+              return item;
+            }),
+          };
+        }),
+      getIdeaEvidence,
+      getIdeaArtifacts,
+      getIdeaPhaseRuns,
+      getIdeaAiRuns,
+    };
+  }, [state, hydrated]);
+
+  return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
+}
+
+export function useAppState() {
+  const context = useContext(AppStateContext);
+  if (!context) throw new Error('useAppState must be used within AppStateProvider');
+  return context;
+}
+
+export { splitLines };

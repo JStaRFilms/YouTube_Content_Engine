@@ -46,3 +46,8 @@ Deliver the first working end-to-end product slice using mock data and mocked AI
 - BUILD-002
 - BUILD-003
 - BUILD-004
+
+## Completion Notes
+- BUILD-005 implemented with localStorage-backed app state for channel, ideas, evidence, phase runs, artifacts, and AI logs.
+- UI now supports channel editing, idea creation, manual evidence attachment, mocked Phase 1 run + provenance + approval/advance, mocked Phase 2 run, and visible evidence gap/skip controls.
+- Verification completed with `pnpm typecheck`, `pnpm test`, and `pnpm build`.
