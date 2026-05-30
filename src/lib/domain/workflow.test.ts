@@ -57,9 +57,12 @@ test('phase status transitions allow happy path and reject invalid jumps', () =>
   const runningRun = transitionPhaseRunStatus(readyRun, 'running');
   const completedRun = transitionPhaseRunStatus(runningRun, 'completed');
   const approvedRun = markPhaseApproved(completedRun, '2026-05-30T00:00:00.000Z');
+  const approvedAgainRun = markPhaseApproved(approvedRun, '2026-05-30T00:01:00.000Z');
 
   assert.equal(approvedRun.status, 'approved');
   assert.equal(approvedRun.completedAt, '2026-05-30T00:00:00.000Z');
+  assert.equal(approvedAgainRun.status, 'approved');
+  assert.equal(approvedAgainRun.completedAt, '2026-05-30T00:01:00.000Z');
   assert.throws(() => transitionPhaseRunStatus(basePhaseRun, 'approved'), /Invalid phase status transition/);
 });
 

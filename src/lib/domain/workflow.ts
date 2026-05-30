@@ -125,7 +125,7 @@ export const phaseRunSchema = z.object({
   ideaId: idSchema,
   phase: z.enum(youtubePipelinePhases),
   status: z.enum(phaseStatusValues),
-  attempt: z.number().int().positive(),
+  attempt: z.number().int().nonnegative(),
   requiredInputKeys: stringListSchema,
   optionalInputKeys: stringListSchema,
   outputKeys: stringListSchema,
@@ -250,6 +250,7 @@ export function transitionPhaseRunStatus(phaseRun: PhaseRun, nextStatus: PhaseSt
 }
 
 export function markPhaseApproved(phaseRun: PhaseRun, completedAt: string): PhaseRun {
+  if (phaseRun.status === 'approved') return { ...phaseRun, completedAt };
   const completed = phaseRun.status === 'completed' ? phaseRun : transitionPhaseRunStatus(phaseRun, 'completed');
   return { ...transitionPhaseRunStatus(completed, 'approved'), completedAt };
 }

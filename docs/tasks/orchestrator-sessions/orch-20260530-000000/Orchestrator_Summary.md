@@ -14,4 +14,4 @@ Takomi session validation: WARNINGS
 - [WARNING] json-prose-field (BUILD-003): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.
 - [WARNING] json-prose-field (BUILD-004): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.
 - [WARNING] json-prose-field (BUILD-005): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.
-- [WARNING] stage-in-progress-without-task: Stage build is in-progress but has no in-progress task.
+- [WARNING] json-prose-field (REVIEW-001): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.

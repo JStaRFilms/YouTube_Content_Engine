@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span className="font-mono text-[10px] text-zinc-400">Grounding Database Active</span>
+          <span className="font-mono text-[10px] text-zinc-400">Local Grounding Store Active</span>
         </div>
       </aside>
 

@@ -223,7 +223,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
           if (!phaseRun) return current;
           const requestedAt = now();
-          const readiness = evaluatePhaseReadiness(phase, ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief'], ideaEvidence);
+          const strategyRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'strategy');
+          if (phase === 'packaging' && !['approved', 'skipped'].includes(strategyRun?.status ?? '')) return current;
+          const readinessInputs = phase === 'strategy' ? ['channelProfile', 'ideaHypothesis'] : ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief'];
+          const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
           const response = runMockPhase({
             id: slugId(`ai-${phase}`),
             ideaId,
@@ -305,6 +308,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
           const nextPhase = getNextPhase(phase);
           if (!phaseRun) return current;
+          const alreadyApproved = phaseRun.status === 'approved';
+          const wasSkipped = phaseRun.status === 'skipped';
+          const hasArtifact = current.artifacts.some((item) => item.ideaId === ideaId && item.phase === phase);
+          if (!alreadyApproved && !wasSkipped && !hasArtifact) return current;
           return {
             ...current,
             ideas: current.ideas.map((idea) =>
@@ -314,7 +321,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
               run.ideaId === ideaId && run.phase === phase ? { ...run, approvalStatus: 'approved' } : run,
             ),
             phaseRuns: current.phaseRuns.map((item) => {
-              if (item.id === phaseRun.id) return markPhaseApproved({ ...item, status: item.status === 'gaps_warn' ? 'completed' : item.status }, completedAt);
+              if (item.id === phaseRun.id) {
+                if (item.status === 'skipped') return item;
+                return markPhaseApproved({ ...item, status: item.status === 'gaps_warn' ? 'completed' : item.status }, completedAt);
+              }
               if (item.ideaId === ideaId && item.phase === nextPhase) return { ...item, status: 'ready' };
               return item;
             }),
