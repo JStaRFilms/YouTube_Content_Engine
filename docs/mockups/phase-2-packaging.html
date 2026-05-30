@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-zinc-950 text-zinc-100 font-sans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Creator Console - Phase 2 Packaging</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Desktop Grid & Sidebar Layout Wrapper -->
+  <div class="flex h-screen w-full overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="hidden md:flex md:flex-col md:w-64 bg-zinc-950 border-r border-zinc-800 flex-shrink-0">
+      <div class="h-16 flex items-center px-6 border-b border-zinc-800 justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-xs tracking-wider shadow-[0_0_10px_rgba(99,102,241,0.5)]">YT</div>
+          <span class="font-display font-bold text-sm tracking-wide bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">CONTENT ENGINE</span>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-zinc-800/60 bg-zinc-900/30">
+        <a href="channel-profile.html" class="flex items-center gap-3 p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400">J</div>
+          <div class="min-w-0 flex-1">
+            <h4 class="font-medium text-xs text-zinc-200 truncate">JStaRFilms Dev</h4>
+            <p class="font-mono text-[10px] text-zinc-500 truncate">12.4k subscribers</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="idea-workspace.html" class="flex items-center gap-3 px-3 py-2 rounded-md bg-zinc-900 text-zinc-100 font-medium text-xs transition border border-zinc-800">
+          <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+          Idea Workspace
+        </a>
+        <a href="evidence-intake.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+          Evidence Intake
+        </a>
+        <a href="jobs-status.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          Ingestion Jobs
+        </a>
+        <div class="h-px bg-zinc-800/80 my-4"></div>
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-zinc-800 mt-auto bg-zinc-950 flex items-center gap-2.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-mono text-[10px] text-zinc-400">Grounding Database Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-zinc-950">
+      
+      <!-- Top header -->
+      <header class="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+          <a href="idea-workspace.html" class="p-1.5 rounded-md border border-zinc-800 text-zinc-400 hover:text-zinc-200 bg-zinc-900">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          </a>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 02 Packaging</span>
+            <span class="text-zinc-700">/</span>
+            <span class="font-display font-semibold text-xs text-zinc-200">A/B Click Promise</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 bg-zinc-900 px-3.5 py-1.5 rounded text-xs transition duration-150 font-semibold font-mono">
+            Skip Phase
+          </button>
+          <a href="phase-3-scripting.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs transition duration-150 flex items-center gap-1 shadow-md">
+            Approve & Proceed
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Scrollable Inner View -->
+      <div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar">
+
+        <!-- Topic strategy grounding badge summary -->
+        <div class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-5 py-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-semibold uppercase">Strategy Grounded</span>
+            <p class="text-xs text-zinc-300 font-light truncate max-w-xl">Angle: Expose server context clashes inside Next.js RSCs to secure JWT extractions.</p>
+          </div>
+          <span class="font-mono text-[10px] text-zinc-500">P1 confidence: 9.4/10</span>
+        </div>
+
+        <!-- Title Draft Matrix -->
+        <section class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-display font-bold text-sm text-zinc-300">Generated Title Options Matrix</h3>
+            <span class="font-mono text-[9px] bg-zinc-900 text-zinc-500 border border-zinc-800 px-2 py-0.5 rounded">PSYCHOLOGY TRIGGERS ACTIVE</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            
+            <!-- Title Card 1 -->
+            <div class="p-4 bg-zinc-900 border border-indigo-500/30 rounded flex items-center justify-between group relative overflow-hidden">
+              <div class="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500"></div>
+              <div class="min-w-0 flex-1 pl-2">
+                <div class="flex items-center gap-2 text-[9px] font-mono text-zinc-500">
+                  <span class="text-indigo-400 font-bold uppercase">Option 1 / Stake-driven</span>
+                  <span>- Selected as Winner</span>
+                </div>
+                <h4 id="title-opt-1" class="font-display font-bold text-sm text-white mt-1">This Simple Next.js Loopholes Exposes Your Secure JWTs</h4>
+              </div>
+              <button class="font-mono text-[10px] text-indigo-400 font-semibold pl-4">A/B TEST PREVIEW</button>
+            </div>
+
+            <!-- Title Card 2 -->
+            <div class="p-4 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition rounded flex items-center justify-between group relative overflow-hidden cursor-pointer">
+              <div class="min-w-0 flex-1 pl-2">
+                <div class="flex items-center gap-2 text-[9px] font-mono text-zinc-500">
+                  <span class="text-zinc-400 font-bold uppercase">Option 2 / Curiosity</span>
+                </div>
+                <h4 id="title-opt-2" class="font-display font-bold text-sm text-zinc-300 group-hover:text-white transition mt-1">Why junior developers are leaving RSC context wide open</h4>
+              </div>
+              <button class="font-mono text-[10px] text-zinc-500 hover:text-zinc-300 pl-4 transition">CHOOSE AS WINNER</button>
+            </div>
+
+            <!-- Title Card 3 -->
+            <div class="p-4 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition rounded flex items-center justify-between group relative overflow-hidden cursor-pointer">
+              <div class="min-w-0 flex-1 pl-2">
+                <div class="flex items-center gap-2 text-[9px] font-mono text-zinc-500">
+                  <span class="text-zinc-400 font-bold uppercase">Option 3 / Outlier Mimicry</span>
+                </div>
+                <h4 id="title-opt-3" class="font-display font-bold text-sm text-zinc-300 group-hover:text-white transition mt-1">Next.js RSC Context Clashes: The Blunt Security Guide</h4>
+              </div>
+              <button class="font-mono text-[10px] text-zinc-500 hover:text-zinc-300 pl-4 transition">CHOOSE AS WINNER</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Dynamic A/B YouTube Layout Simulator -->
+        <section class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-display font-bold text-sm text-zinc-300">YouTube Feed A/B Rendering Simulator</h3>
+            <span class="font-mono text-[9px] text-zinc-500">Pre-visualize user cognitive load</span>
+          </div>
+
+          <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 flex flex-col md:flex-row gap-8 items-center justify-center bg-gradient-to-br from-zinc-900 to-zinc-950">
+            
+            <!-- YouTube Card Mock -->
+            <div class="w-full max-w-[340px] bg-zinc-950 rounded-xl overflow-hidden border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
+              <!-- Thumbnail simulator element -->
+              <div class="aspect-video bg-zinc-900 relative overflow-hidden border-b border-zinc-800/80 flex items-center justify-center select-none group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-rose-950/40 via-transparent to-indigo-950/40 opacity-70"></div>
+                <!-- Simulated outline artwork elements -->
+                <div class="absolute left-4 top-4 bg-zinc-950/80 backdrop-blur border border-zinc-800 rounded px-2 py-1 text-xs font-mono font-bold text-indigo-400 shadow">
+                  JWT LEAKED!
+                </div>
+                <div class="font-display font-extrabold text-2xl text-white tracking-tighter text-center uppercase z-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                  RSC <span class="bg-gradient-to-r from-rose-400 to-amber-500 bg-clip-text text-transparent">CONTEXT</span>
+                </div>
+                <!-- YouTube video length badge -->
+                <span class="absolute bottom-2 right-2 bg-black/80 font-mono text-[9px] px-1.5 py-0.5 rounded text-white z-20">12:40</span>
+              </div>
+              
+              <!-- Video info under thumbnail -->
+              <div class="p-3.5 flex gap-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400 text-sm flex-shrink-0">J</div>
+                <div class="space-y-1.5 min-w-0">
+                  <h4 id="feed-title-simulator" class="font-display font-bold text-xs text-white leading-snug line-clamp-2">This Simple Next.js Loopholes Exposes Your Secure JWTs</h4>
+                  <div class="font-mono text-[9px] text-zinc-500 flex items-center gap-1.5">
+                    <span>JStaRFilms Dev</span>
+                    <span class="text-zinc-700">•</span>
+                    <span>1.2k views</span>
+                    <span class="text-zinc-700">•</span>
+                    <span>2 hours ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulator control notes -->
+            <div class="max-w-xs space-y-3.5">
+              <h4 class="font-display font-bold text-xs text-white">Click Promise Diagnostics</h4>
+              <p class="text-[11px] text-zinc-400 leading-normal font-light">
+                This preview simulated layout matches actual client display ratios. The thumbnail uses contrasting colors (rose red token text against indigo void background) to pull attention.
+              </p>
+              <div class="space-y-2">
+                <div class="flex justify-between items-center text-[10px] font-mono border-b border-zinc-800 pb-1">
+                  <span class="text-zinc-500">Cognitive Tension Score</span>
+                  <span class="text-emerald-400 font-semibold">92% (High)</span>
+                </div>
+                <div class="flex justify-between items-center text-[10px] font-mono border-b border-zinc-800 pb-1">
+                  <span class="text-zinc-500">Readability speed</span>
+                  <span class="text-emerald-400 font-semibold">1.4 seconds</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Art Brief and prompt generators -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Thumbnail Brief -->
+          <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+            <h3 class="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">Thumbnail Layout Design Brief</h3>
+            
+            <div class="space-y-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-semibold text-zinc-400 font-mono">Backdrop / Main Scene Guidance</label>
+                <textarea rows="2" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500 resize-none">Deep dark void background, high-contrast matrix elements floating. A glowing lock symbol with visible cracks leaking purple/rose neon code flows.</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-semibold text-zinc-400 font-mono">On-Screen Copy text</label>
+                  <input type="text" value="RSC CONTEXT" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-zinc-200 focus:outline-none">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-semibold text-zinc-400 font-mono">Color Accents focus</label>
+                  <input type="text" value="Deep Purple, Neon Pink, Toxic Emerald" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-zinc-200 focus:outline-none">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Image prompt generator -->
+          <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-sm text-indigo-400 pb-3 border-b border-zinc-800/80 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                AI Prompt (Copy for Midjourney/Flux)
+              </h3>
+              
+              <div class="p-3 bg-zinc-950 border border-zinc-800 rounded font-mono text-xs text-zinc-300 leading-normal mt-4 select-all cursor-pointer hover:border-zinc-700 transition">
+                A dark computer screen featuring broken cyber-security modules. Cracked digital key glows in neon rose violet colors. Extreme contrast, dark ambient void background, high-density server room overlay, sci-fi premium rendering engine, cinematic lighting --ar 16:9 --v 6.0
+              </div>
+            </div>
+
+            <button class="w-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 py-2.5 text-center text-xs font-semibold text-zinc-300 rounded flex items-center justify-center gap-1.5 mt-6 transition">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+              Copy Prompt to Clipboard
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

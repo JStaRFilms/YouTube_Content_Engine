@@ -39,3 +39,9 @@ Build an end-to-end vertical slice for one idea:
 - advance to Phase 2
 
 After this works, expand phases and replace mocked AI/tool adapters with real integrations.
+
+## Mandatory Mockup-Driven Implementation
+The `/docs/mockups` folder is the **UNQUESTIONABLE source of truth** for all front-end UI/UX.
+You must NOT deviate from the layout, color palette, typography, or component structure defined in the mockups.
+Before implementing any page, open the corresponding mockup file and replicate it exactly.
+

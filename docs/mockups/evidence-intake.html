@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-zinc-950 text-zinc-100 font-sans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Creator Console - Evidence Ingestion</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Desktop Grid & Sidebar Layout Wrapper -->
+  <div class="flex h-screen w-full overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="hidden md:flex md:flex-col md:w-64 bg-zinc-950 border-r border-zinc-800 flex-shrink-0">
+      <div class="h-16 flex items-center px-6 border-b border-zinc-800 justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-xs tracking-wider shadow-[0_0_10px_rgba(99,102,241,0.5)]">YT</div>
+          <span class="font-display font-bold text-sm tracking-wide bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">CONTENT ENGINE</span>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-zinc-800/60 bg-zinc-900/30">
+        <a href="channel-profile.html" class="flex items-center gap-3 p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400">J</div>
+          <div class="min-w-0 flex-1">
+            <h4 class="font-medium text-xs text-zinc-200 truncate">JStaRFilms Dev</h4>
+            <p class="font-mono text-[10px] text-zinc-500 truncate">12.4k subscribers</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="idea-workspace.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+          Idea Workspace
+        </a>
+        <a href="evidence-intake.html" class="flex items-center gap-3 px-3 py-2 rounded-md bg-zinc-900 text-zinc-100 font-medium text-xs transition border border-zinc-800">
+          <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+          Evidence Intake
+        </a>
+        <a href="jobs-status.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          Ingestion Jobs
+        </a>
+        <div class="h-px bg-zinc-800/80 my-4"></div>
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-zinc-800 mt-auto bg-zinc-950 flex items-center gap-2.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-mono text-[10px] text-zinc-400">Grounding Database Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-zinc-950">
+      
+      <!-- Top header -->
+      <header class="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs text-zinc-500 tracking-wider uppercase">Ingestion Panel</span>
+          <span class="text-zinc-700">/</span>
+          <span class="font-display font-semibold text-xs text-zinc-200">Unified Grounding Intake</span>
+        </div>
+        
+        <button class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-1.5 rounded text-xs transition flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+          Trigger Scraper Adapter
+        </button>
+      </header>
+
+      <!-- Scrollable Inner View -->
+      <div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar">
+
+        <section class="max-w-3xl space-y-1">
+          <h1 class="font-display font-extrabold text-2xl text-white tracking-tight">Research & Evidence Intake Desk</h1>
+          <p class="text-zinc-400 text-xs font-light">Supply the structured grounding inlets required to satisfy the **3-Source Evidence Model**. Match evidence nodes directly to your active idea briefs.</p>
+        </section>
+
+        <!-- Main Form structure -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Ingestion Form (Left columns 1 & 2) -->
+          <div class="md:col-span-2 space-y-6">
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+              
+              <!-- Target Selection -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-zinc-300">Map Ingested Evidence to Project Idea</label>
+                <select class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500">
+                  <option>Next.js 16 Security Leaks: Explaining RSC Context Clashes (Active)</option>
+                  <option>Vibe Coding with Agent CLI (Strategy draft)</option>
+                  <option>Prisma vs Drizzle Benchmarks (Script approved)</option>
+                </select>
+              </div>
+
+              <!-- Evidence Type Selection -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-zinc-300">Evidence Category Type</label>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 font-mono text-[10px]">
+                  <label class="p-2 border border-indigo-500 rounded bg-indigo-500/10 flex items-center gap-1.5 justify-center cursor-pointer text-indigo-300">
+                    <input type="radio" name="evidence-type" checked class="accent-indigo-500"> YT_DEMAND
+                  </label>
+                  <label class="p-2 border border-zinc-800 rounded hover:border-zinc-700 bg-zinc-950/40 flex items-center gap-1.5 justify-center cursor-pointer text-zinc-400">
+                    <input type="radio" name="evidence-type" class="accent-indigo-500"> OUTLIER_PROOF
+                  </label>
+                  <label class="p-2 border border-zinc-800 rounded hover:border-zinc-700 bg-zinc-950/40 flex items-center gap-1.5 justify-center cursor-pointer text-zinc-400">
+                    <input type="radio" name="evidence-type" class="accent-indigo-500"> TREND_SEARCH
+                  </label>
+                  <label class="p-2 border border-zinc-800 rounded hover:border-zinc-700 bg-zinc-950/40 flex items-center gap-1.5 justify-center cursor-pointer text-zinc-400">
+                    <input type="radio" name="evidence-type" class="accent-indigo-500"> MANUAL_TXT
+                  </label>
+                </div>
+              </div>
+
+              <hr class="border-zinc-800/80">
+
+              <!-- URLs and pastes forms -->
+              <div class="space-y-4">
+                <div class="space-y-2">
+                  <label class="block text-xs font-semibold text-zinc-300">Competitor URL / Search Query link</label>
+                  <input type="text" placeholder="e.g. https://www.youtube.com/watch?v=theo-video-id" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="space-y-2">
+                  <label class="block text-xs font-semibold text-zinc-300">Paste raw Text Notes or Transcript copy (Optional)</label>
+                  <textarea rows="4" placeholder="If scrapers are blocked, paste transcripts or search details directly to enforce data grounding..." class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-indigo-500 resize-none font-mono"></textarea>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Drag and drop zone -->
+            <div class="border-2 border-dashed border-zinc-800 hover:border-zinc-700 bg-zinc-900/10 hover:bg-zinc-900/20 rounded-lg p-10 text-center flex flex-col items-center justify-center gap-2 cursor-pointer transition">
+              <svg class="w-8 h-8 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+              <div class="space-y-1">
+                <span class="block text-xs text-zinc-300 font-semibold">Drop strategic reference PDFs or raw data logs here</span>
+                <span class="block font-mono text-[10px] text-zinc-500">Max size: 10MB (.pdf, .txt, .json)</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Grounding Prov status guidelines (Right Column) -->
+          <div class="space-y-6">
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+              <h3 class="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">3-Source Grounding Rules</h3>
+              
+              <div class="space-y-3 font-sans text-xs text-zinc-400 font-light leading-relaxed">
+                <p>
+                  The YouTube Content Engine forces every video concept into a strict strategic grid before launching AI strategists:
+                </p>
+                <ol class="list-decimal pl-4 space-y-2 font-mono text-[10px] text-zinc-500">
+                  <li>
+                    <strong class="text-zinc-300">YT_DEMAND:</strong> Prove people are search-querying the topic already.
+                  </li>
+                  <li>
+                    <strong class="text-zinc-300">OUTLIER_PROOF:</strong> Supply a competitor video outperforming the channel baseline.
+                  </li>
+                  <li>
+                    <strong class="text-zinc-300">TREND_SEARCH:</strong> Verify rising topic velocities via Google Trends or indices.
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

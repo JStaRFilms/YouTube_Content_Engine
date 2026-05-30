@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-zinc-950 text-zinc-100 font-sans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Creator Console - Onboarding</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full flex items-center justify-center p-4 md:p-8 bg-zinc-950 overflow-y-auto selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Glowing background elements for visual wow factor -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-indigo-500/5 blur-[100px]"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-emerald-500/5 blur-[100px]"></div>
+  </div>
+
+  <div class="w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl relative overflow-hidden z-10">
+    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div>
+    
+    <!-- Top onboarding header -->
+    <div class="p-6 md:p-8 border-b border-zinc-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded bg-indigo-600 flex items-center justify-center font-display font-extrabold text-xs shadow-md">YT</div>
+        <div>
+          <span class="font-display font-bold text-sm text-white tracking-wide">CONTENT ENGINE</span>
+          <p class="font-mono text-[9px] text-zinc-500 tracking-wider">GENESIS STAGE SETUP</p>
+        </div>
+      </div>
+      <div class="font-mono text-[10px] text-zinc-400 bg-zinc-950 border border-zinc-800 px-2 py-1 rounded">
+        STEP <span id="step-num-display">1</span> / 4
+      </div>
+    </div>
+
+    <!-- Wizard Stepper Indicator -->
+    <div class="px-6 md:px-8 py-3 bg-zinc-950/40 border-b border-zinc-800/60 flex items-center gap-2">
+      <div class="flex-1 h-1 rounded-full bg-indigo-500" id="step-bar-1"></div>
+      <div class="flex-1 h-1 rounded-full bg-zinc-800 transition-colors duration-300" id="step-bar-2"></div>
+      <div class="flex-1 h-1 rounded-full bg-zinc-800 transition-colors duration-300" id="step-bar-3"></div>
+      <div class="flex-1 h-1 rounded-full bg-zinc-800 transition-colors duration-300" id="step-bar-4"></div>
+    </div>
+
+    <!-- Form container -->
+    <form class="p-6 md:p-8 space-y-6">
+      
+      <!-- Step 1: Niche and Identity -->
+      <div id="step-1" class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="font-display font-bold text-xl text-white">Define Your Bedrock Niche</h2>
+          <p class="text-xs text-zinc-400 font-light">Describe the singular topic profile the channel represents to lock in strategic grounding.</p>
+        </div>
+        
+        <div class="space-y-4 pt-2">
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Channel Name</label>
+            <input type="text" placeholder="e.g. JStaRFilms Dev" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition duration-150">
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Niche Description</label>
+            <textarea rows="3" placeholder="Explain the exact technical scope, main topics, and target domains you explain..." class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Publishing Cadence</label>
+            <select class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500">
+              <option>1 Deep Dive / week</option>
+              <option>2 Videos / month</option>
+              <option>Daily short-form batch</option>
+              <option>Ad-hoc strategic launches</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Target Audience Profile -->
+      <div id="step-2" class="hidden space-y-4">
+        <div class="space-y-1">
+          <h2 class="font-display font-bold text-xl text-white">Target Audience Demographics & Pains</h2>
+          <p class="text-xs text-zinc-400 font-light">Ground the AI's scripting hooks in real human frustrations and needs.</p>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Target Persona Description</label>
+            <input type="text" placeholder="e.g. Self-taught dev or junior architect wanting to scale" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Core Pain Point / Frustration</label>
+            <textarea rows="2" placeholder="What are they struggling with right now? What keeps them stuck?" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Tone Constraints</label>
+            <input type="text" placeholder="e.g. Structured, professional, high density, no filler, blunt expert" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Competitor & Outlier Trackers -->
+      <div id="step-3" class="hidden space-y-4">
+        <div class="space-y-1">
+          <h2 class="font-display font-bold text-xl text-white">Competitor & Outlier References</h2>
+          <p class="text-xs text-zinc-400 font-light">Input similar channels or outlier creators to copy format benchmarks safely.</p>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Competitor Channel Link / Name</label>
+            <input type="text" placeholder="e.g. ByteByteGo, Fireship, Theo-t3" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Why are you modeling them?</label>
+            <textarea rows="2" placeholder="e.g. Their visual retention pace, topic outliers, high technical CTR..." class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+          </div>
+          <div class="border border-dashed border-zinc-800 hover:border-zinc-700 transition cursor-pointer p-4 rounded bg-zinc-950/20 text-center flex flex-col items-center justify-center gap-1">
+            <svg class="w-5 h-5 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+            <span class="text-[10px] text-zinc-400 font-mono">ADD ADDITIONAL COMPETITOR NODE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: High-Value Core Offers -->
+      <div id="step-4" class="hidden space-y-4">
+        <div class="space-y-1">
+          <h2 class="font-display font-bold text-xl text-white">High-Value Monetization Offers</h2>
+          <p class="text-xs text-zinc-400 font-light">Anchor script call-to-actions in your actual business or growth models.</p>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Monetization Type</label>
+            <select class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500">
+              <option>Newsletter Subscription (Main CTA)</option>
+              <option>SaaS product signup</option>
+              <option>Paid Community / Course</option>
+              <option>Consulting / Freelance services</option>
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-zinc-300">Offer CTA Link / Landing Page Hook</label>
+            <input type="text" placeholder="e.g. signup.creatorhub.com/dev -> Free SaaS architecture roadmap checklist" class="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition">
+          </div>
+          
+          <div class="p-3 bg-indigo-950/20 border border-indigo-900/40 rounded flex items-start gap-3">
+            <svg class="w-4 h-4 text-indigo-400 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <p class="text-[10px] text-indigo-300 leading-relaxed font-light font-sans">
+              <strong>Grounding Guardrail active</strong>: The engine will lock these parameters, and enforce strict checks at each scripting phase to prevent generic AI prompt deviations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Bottom Actions Controls footer -->
+    <div class="p-6 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between">
+      <button type="button" id="prev-btn" class="px-4 py-2 border border-zinc-800 text-zinc-400 hover:text-zinc-200 bg-zinc-900 hover:border-zinc-700 rounded text-xs transition duration-150 invisible">
+        Back
+      </button>
+      
+      <button type="button" id="next-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2 rounded text-xs transition duration-150 flex items-center gap-1.5 shadow-[0_0_15px_rgba(99,102,241,0.3)]">
+        Next Step
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+    
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const stepNumDisplay = document.getElementById('step-num-display');
+    
+    function updateStep() {
+      // Toggle steps views
+      for (let i = 1; i <= totalSteps; i++) {
+        const stepEl = document.getElementById(`step-${i}`);
+        const stepBarEl = document.getElementById(`step-bar-${i}`);
+        
+        if (i === currentStep) {
+          stepEl.classList.remove('hidden');
+          stepBarEl.classList.add('bg-indigo-500');
+          stepBarEl.classList.remove('bg-zinc-800');
+        } else {
+          stepEl.classList.add('hidden');
+          if (i > currentStep) {
+            stepBarEl.classList.add('bg-zinc-800');
+            stepBarEl.classList.remove('bg-indigo-500');
+          } else {
+            stepBarEl.classList.add('bg-indigo-500');
+            stepBarEl.classList.remove('bg-zinc-800');
+          }
+        }
+      }
+
+      stepNumDisplay.textContent = currentStep;
+      
+      // Toggle prev button visibility
+      if (currentStep === 1) {
+        prevBtn.classList.add('invisible');
+      } else {
+        prevBtn.classList.remove('invisible');
+      }
+
+      // Toggle next button text
+      if (currentStep === totalSteps) {
+        nextBtn.innerHTML = `Complete Setup <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+      } else {
+        nextBtn.innerHTML = `Next Step <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStep();
+      } else {
+        // Complete mock action -> go to dashboard
+        window.location.href = 'dashboard.html';
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStep();
+      }
+    });
+  </script>
+
+</body>
+</html>

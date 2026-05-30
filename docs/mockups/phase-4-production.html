@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-zinc-950 text-zinc-100 font-sans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Creator Console - Phase 4 Production</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Desktop Grid & Sidebar Layout Wrapper -->
+  <div class="flex h-screen w-full overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="hidden md:flex md:flex-col md:w-64 bg-zinc-950 border-r border-zinc-800 flex-shrink-0">
+      <div class="h-16 flex items-center px-6 border-b border-zinc-800 justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-xs tracking-wider shadow-[0_0_10px_rgba(99,102,241,0.5)]">YT</div>
+          <span class="font-display font-bold text-sm tracking-wide bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">CONTENT ENGINE</span>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-zinc-800/60 bg-zinc-900/30">
+        <a href="channel-profile.html" class="flex items-center gap-3 p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400">J</div>
+          <div class="min-w-0 flex-1">
+            <h4 class="font-medium text-xs text-zinc-200 truncate">JStaRFilms Dev</h4>
+            <p class="font-mono text-[10px] text-zinc-500 truncate">12.4k subscribers</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="idea-workspace.html" class="flex items-center gap-3 px-3 py-2 rounded-md bg-zinc-900 text-zinc-100 font-medium text-xs transition border border-zinc-800">
+          <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+          Idea Workspace
+        </a>
+        <a href="evidence-intake.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+          Evidence Intake
+        </a>
+        <a href="jobs-status.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          Ingestion Jobs
+        </a>
+        <div class="h-px bg-zinc-800/80 my-4"></div>
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-zinc-800 mt-auto bg-zinc-950 flex items-center gap-2.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-mono text-[10px] text-zinc-400">Grounding Database Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-zinc-950">
+      
+      <!-- Top header -->
+      <header class="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+          <a href="idea-workspace.html" class="p-1.5 rounded-md border border-zinc-800 text-zinc-400 hover:text-zinc-200 bg-zinc-900">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          </a>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 04 Production</span>
+            <span class="text-zinc-700">/</span>
+            <span class="font-display font-semibold text-xs text-zinc-200">Shoot checklist</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 bg-zinc-900 px-3.5 py-1.5 rounded text-xs transition duration-150 font-semibold font-mono">
+            Skip Phase
+          </button>
+          <a href="phase-5-repurposing.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs transition duration-150 flex items-center gap-1 shadow-md">
+            Complete Filming & Proceed
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Scrollable Inner View -->
+      <div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar">
+
+        <!-- Gear Configurations & Checklists -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Filming checklists (Left Column) -->
+          <div class="md:col-span-2 space-y-6">
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+              <h3 class="font-display font-bold text-sm text-white pb-2 border-b border-zinc-800/80 flex justify-between items-center">
+                <span>Filming & Shooting Checklist</span>
+                <span class="font-mono text-[9px] bg-zinc-950 text-zinc-500 border border-zinc-800 px-2 py-0.5 rounded font-semibold uppercase">CAMERA READY</span>
+              </h3>
+
+              <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded">
+                  <input type="checkbox" class="mt-0.5 accent-emerald-500">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-mono text-[8px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-1 py-0.2 rounded font-semibold uppercase">01 / A-ROLL SEC 1</span>
+                    <h4 class="font-display font-semibold text-xs text-zinc-200 mt-1">Shoot hook transition (first 45 seconds)</h4>
+                    <p class="font-mono text-[9px] text-zinc-500 mt-0.5">Focus: High vocal intensity, blunt posture. Confirm screen network sweep is running live.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded">
+                  <input type="checkbox" class="mt-0.5 accent-emerald-500">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-mono text-[8px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-1 py-0.2 rounded font-semibold uppercase">02 / A-ROLL SEC 2</span>
+                    <h4 class="font-display font-semibold text-xs text-zinc-200 mt-1">Record RSC context loop explanations</h4>
+                    <p class="font-mono text-[9px] text-zinc-500 mt-0.5">Focus: Use tablet draw diagrams or whiteboards to visually maps context boundaries.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded">
+                  <input type="checkbox" class="mt-0.5 accent-emerald-500">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-mono text-[8px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-1 py-0.2 rounded font-semibold uppercase">03 / B-ROLL CHECKS</span>
+                    <h4 class="font-display font-semibold text-xs text-zinc-200 mt-1">Collect code screenshots and CLI command outputs</h4>
+                    <p class="font-mono text-[9px] text-zinc-500 mt-0.5">Ensure exact folder paths are visible. Ground the code evidence.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- B-Roll & Visual Assets list -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+              <h3 class="font-display font-bold text-sm text-white pb-2 border-b border-zinc-800/80">Filming Asset Matrix (B-Roll Desk)</h3>
+              
+              <div class="grid grid-cols-1 gap-2.5 font-mono text-[10px]">
+                <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded flex justify-between items-center">
+                  <span class="text-zinc-300">broll_01_chrome_network_logs.mp4</span>
+                  <span class="text-zinc-500 uppercase">UNFILMED</span>
+                </div>
+                <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded flex justify-between items-center">
+                  <span class="text-zinc-300">broll_02_tablet_rsc_drawing.mov</span>
+                  <span class="text-zinc-500 uppercase">UNFILMED</span>
+                </div>
+                <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded flex justify-between items-center">
+                  <span class="text-zinc-300">broll_03_code_middleware_typing.mov</span>
+                  <span class="text-zinc-500 uppercase">UNFILMED</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Gear & naming setups (Right Column) -->
+          <div class="space-y-6">
+            
+            <!-- Gear configurations -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+              <h3 class="font-display font-bold text-sm text-white pb-3 border-b border-zinc-800/80">Active Camera Setup</h3>
+              
+              <div class="space-y-3 font-sans text-xs">
+                <div class="space-y-1">
+                  <span class="block font-mono text-[9px] text-zinc-500 uppercase">Camera Node</span>
+                  <span class="block text-zinc-200 font-semibold">Sony FX3 - 24mm f/1.8</span>
+                </div>
+                <div class="space-y-1">
+                  <span class="block font-mono text-[9px] text-zinc-500 uppercase">Color Profiles</span>
+                  <span class="block text-zinc-200 font-semibold">S-Log3 / CineEI - ISO 800</span>
+                </div>
+                <div class="space-y-1">
+                  <span class="block font-mono text-[9px] text-zinc-500 uppercase">Audio Capture</span>
+                  <span class="block text-zinc-200 font-semibold">Shure SM7B - Cloudlifter - Focusrite Scarlett Solo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- File naming generator helper -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-6 space-y-4">
+              <h3 class="font-display font-bold text-sm text-indigo-400 pb-3 border-b border-zinc-800/80">File Naming Generator</h3>
+              
+              <div class="space-y-3">
+                <p class="text-[10px] text-zinc-500 leading-normal font-sans font-light">
+                  Copy and use these folder and file naming structures to keep raw assets grounded in your local workspaces.
+                </p>
+                
+                <div class="space-y-2 font-mono text-[10px]">
+                  <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded">
+                    <span class="text-zinc-500 block uppercase text-[8px] font-semibold">Folder Root</span>
+                    <span class="text-zinc-300">/vault/production/2026-05-30_rsc-leaks</span>
+                  </div>
+                  <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded">
+                    <span class="text-zinc-500 block uppercase text-[8px] font-semibold">A-Roll File</span>
+                    <span class="text-zinc-300">2026-05-30_rsc-leaks_aroll_take_01.mov</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

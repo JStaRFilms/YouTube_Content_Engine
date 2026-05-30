@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-zinc-950 text-zinc-100 font-sans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Creator Console - Phase 3 Scripting</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Desktop Grid & Sidebar Layout Wrapper -->
+  <div class="flex h-screen w-full overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="hidden md:flex md:flex-col md:w-64 bg-zinc-950 border-r border-zinc-800 flex-shrink-0">
+      <div class="h-16 flex items-center px-6 border-b border-zinc-800 justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-xs tracking-wider shadow-[0_0_10px_rgba(99,102,241,0.5)]">YT</div>
+          <span class="font-display font-bold text-sm tracking-wide bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">CONTENT ENGINE</span>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-zinc-800/60 bg-zinc-900/30">
+        <a href="channel-profile.html" class="flex items-center gap-3 p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-display font-bold text-emerald-400">J</div>
+          <div class="min-w-0 flex-1">
+            <h4 class="font-medium text-xs text-zinc-200 truncate">JStaRFilms Dev</h4>
+            <p class="font-mono text-[10px] text-zinc-500 truncate">12.4k subscribers</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="idea-workspace.html" class="flex items-center gap-3 px-3 py-2 rounded-md bg-zinc-900 text-zinc-100 font-medium text-xs transition border border-zinc-800">
+          <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+          Idea Workspace
+        </a>
+        <a href="evidence-intake.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+          Evidence Intake
+        </a>
+        <a href="jobs-status.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          Ingestion Jobs
+        </a>
+        <div class="h-px bg-zinc-800/80 my-4"></div>
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 font-medium text-xs transition">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-zinc-800 mt-auto bg-zinc-950 flex items-center gap-2.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-mono text-[10px] text-zinc-400">Grounding Database Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-zinc-950">
+      
+      <!-- Top header -->
+      <header class="h-16 border-b border-zinc-800 px-6 flex items-center justify-between bg-zinc-900/10 backdrop-blur-md sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+          <a href="idea-workspace.html" class="p-1.5 rounded-md border border-zinc-800 text-zinc-400 hover:text-zinc-200 bg-zinc-900">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          </a>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs text-zinc-500 tracking-wider uppercase">Stage 03 Scripting</span>
+            <span class="text-zinc-700">/</span>
+            <span class="font-display font-semibold text-xs text-zinc-200">Retention Script Studio</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 bg-zinc-900 px-3.5 py-1.5 rounded text-xs transition duration-150 font-semibold font-mono">
+            Skip Phase
+          </button>
+          <a href="phase-3-5-shorts.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-1.5 rounded text-xs transition duration-150 flex items-center gap-1 shadow-md">
+            Approve Script & Proceed
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Dual Pane Body Workspace (Flex 1) -->
+      <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Left Pane: Grounding Strategic references -->
+        <div class="hidden lg:block w-80 border-r border-zinc-800/80 bg-zinc-950 p-5 overflow-y-auto space-y-6 custom-scrollbar flex-shrink-0">
+          <div class="pb-3 border-b border-zinc-800">
+            <h3 class="font-display font-bold text-xs text-zinc-300">Grounding Reference Desk</h3>
+            <p class="text-[9px] font-mono text-zinc-500 mt-1">LOCKED PARAMETERS FOR SCRIPT COMPLIANCE</p>
+          </div>
+
+          <!-- Click Promise brief -->
+          <div class="space-y-2">
+            <span class="font-mono text-[9px] text-zinc-500 uppercase tracking-widest font-semibold">01 / Click Promise</span>
+            <div class="p-3 bg-zinc-900 border border-zinc-800 rounded space-y-1">
+              <h4 class="font-display font-bold text-xs text-white">Winner Title</h4>
+              <p class="text-[11px] text-zinc-400 leading-normal font-light">"This Simple Next.js Loopholes Exposes Your Secure JWTs"</p>
+            </div>
+          </div>
+
+          <!-- Strategy Angle -->
+          <div class="space-y-2">
+            <span class="font-mono text-[9px] text-zinc-500 uppercase tracking-widest font-semibold">02 / Strategic Angle</span>
+            <div class="p-3 bg-zinc-900 border border-zinc-800 rounded space-y-1.5">
+              <p class="text-[11px] text-zinc-400 leading-normal font-light">Demonstrate RSC client context leak loopholes in standard code configurations, perform visual cookie extraction attacks, and block with dynamic security middleware proxy patterns.</p>
+            </div>
+          </div>
+
+          <!-- Conversion Target CTA -->
+          <div class="space-y-2">
+            <span class="font-mono text-[9px] text-zinc-500 uppercase tracking-widest font-semibold">03 / Core Offer CTA Target</span>
+            <div class="p-3 bg-zinc-900 border border-zinc-800 rounded space-y-1">
+              <p class="text-[11px] text-emerald-400 font-mono text-[10px]">Newsletter Conversion: signup.jstarfilms.dev/security</p>
+            </div>
+          </div>
+
+          <!-- Outlier competitors references -->
+          <div class="space-y-2">
+            <span class="font-mono text-[9px] text-zinc-500 uppercase tracking-widest font-semibold">04 / Outlier Video Structure</span>
+            <div class="p-3 bg-zinc-900 border border-zinc-800 rounded space-y-1.5 font-mono text-[10px]">
+              <p class="text-zinc-300 font-semibold truncate">Theo-t3 "RSC Context Clashes"</p>
+              <ul class="space-y-1 text-zinc-500 list-disc pl-3">
+                <li>00:00 - Attack simulation</li>
+                <li>01:40 - The RSC loop</li>
+                <li>04:20 - Code exposure</li>
+                <li>09:40 - Mitigations</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pane: Script Editor & Retention structure -->
+        <div class="flex-1 flex flex-col bg-zinc-900/10 overflow-hidden">
+          
+          <!-- Speech metrics banner -->
+          <div class="h-10 border-b border-zinc-800 bg-zinc-950/80 px-6 flex items-center justify-between">
+            <div class="flex items-center gap-4 font-mono text-[10px] text-zinc-400">
+              <div>Word count: <span class="text-zinc-200 font-bold" id="word-count">1,842</span></div>
+              <span class="text-zinc-800">|</span>
+              <div>Estimated Speech length: <span class="text-emerald-400 font-bold" id="est-duration">12:16</span></div>
+              <span class="text-zinc-800">|</span>
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Retention guidelines compliant
+              </div>
+            </div>
+            
+            <button class="text-indigo-400 hover:text-indigo-300 font-mono text-[10px] font-semibold flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              AI DRAFT NEXT PARAGRAPH
+            </button>
+          </div>
+
+          <!-- Main Writing Area -->
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-3 overflow-hidden">
+            
+            <!-- Dual pane: Columns 1 & 2 - Main Script Editor (Markdown focus) -->
+            <div class="md:col-span-2 flex flex-col h-full border-r border-zinc-800/80 overflow-hidden">
+              <div class="bg-zinc-950 px-4 py-2 border-b border-zinc-800 flex items-center justify-between flex-shrink-0">
+                <span class="font-mono text-[10px] text-zinc-500 font-bold uppercase">Main Script Markdown Editor</span>
+                <span class="font-mono text-[9px] bg-zinc-900 text-zinc-500 px-1 py-0.2 border border-zinc-800 rounded">MD SUPPORTED</span>
+              </div>
+              <textarea class="flex-1 w-full bg-zinc-950 p-6 font-mono text-xs text-zinc-200 focus:outline-none resize-none leading-relaxed select-all custom-scrollbar overflow-y-auto">
+# Title: This Simple Next.js Loopholes Exposes Your Secure JWTs
+
+## SECTION 1: THE HOOK (00:00 - 00:45)
+*(Visual: Chrome browser showing network console logs sweeping values rapidly. Extreme focus zoom on a variable named "JWT_SECRET")*
+
+**[VO]**:
+This is a standard Next.js 15 application. It’s fully typed, it compiles perfectly, and it's deploying to production in less than five minutes. But look at this specific browser network request.
+
+*(Visual: Red flashing border overlays the network log)*
+
+**[VO]**:
+That token right there? That is your primary secure customer session JWT. And it was just extracted by a third-party analytics script without throwing a single CORS block. If you are using standard React Server Components context passing right now, this exact exploit is open in your codebase. Today, I'm going to prove how it happens, hijack the token live, and write the custom security proxy middleware to fix it forever.
+
+---
+
+## SECTION 2: THE RSC CONTEXT LOOP (00:45 - 04:30)
+*(Visual: High density visual schema mapping Server boundary vs Client boundary)*
+
+**[VO]**:
+To understand why this breaks, we have to look at how Next.js handles server component transitions. When you wrap a client node with a context provider...
+              </textarea>
+            </div>
+
+            <!-- Column 3 - Hook / Loop Planner assistant -->
+            <div class="h-full bg-zinc-950 p-4 space-y-4 overflow-y-auto custom-scrollbar">
+              
+              <!-- First 30s Hook builder gate -->
+              <div class="bg-zinc-900 border border-zinc-800 rounded p-4 space-y-3">
+                <h4 class="font-display font-bold text-xs text-white pb-2 border-b border-zinc-800/80">30-Second Hook Audit</h4>
+                
+                <div class="space-y-2">
+                  <div class="flex items-start gap-2 text-xs">
+                    <input type="checkbox" checked disabled class="mt-0.5 accent-emerald-500">
+                    <span class="text-zinc-300 font-sans font-light">Stakes established in first 10s</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs">
+                    <input type="checkbox" checked disabled class="mt-0.5 accent-emerald-500">
+                    <span class="text-zinc-300 font-sans font-light">Promise explicitly stated</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs">
+                    <input type="checkbox" checked disabled class="mt-0.5 accent-emerald-500">
+                    <span class="text-zinc-300 font-sans font-light">Frame visual action described</span>
+                  </div>
+                </div>
+                
+                <p class="font-mono text-[9px] text-emerald-400">-> Hook strength: 10/10. Visual stakes approved.</p>
+              </div>
+
+              <!-- Core loops planner block -->
+              <div class="bg-zinc-900 border border-zinc-800 rounded p-4 space-y-3">
+                <h4 class="font-display font-bold text-xs text-white pb-2 border-b border-zinc-800/80">Core Loops & Pattern Resets</h4>
+                
+                <div class="space-y-3 pt-1">
+                  <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded">
+                    <div class="flex justify-between items-center text-[10px] font-mono">
+                      <span class="text-zinc-300 font-bold">Loop 1: The exploit</span>
+                      <span class="text-zinc-500">00:45 - 04:30</span>
+                    </div>
+                    <p class="text-[10px] text-zinc-400 mt-1 font-sans font-light">Showing the context passing clash.</p>
+                  </div>
+
+                  <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded">
+                    <div class="flex justify-between items-center text-[10px] font-mono">
+                      <span class="text-zinc-300 font-bold">Loop 2: Hijacking JWT</span>
+                      <span class="text-zinc-500">04:30 - 08:10</span>
+                    </div>
+                    <p class="text-[10px] text-zinc-400 mt-1 font-sans font-light">Simulating script sweep attack.</p>
+                  </div>
+
+                  <div class="p-2.5 bg-zinc-950 border border-zinc-800 rounded">
+                    <div class="flex justify-between items-center text-[10px] font-mono">
+                      <span class="text-zinc-300 font-bold">Loop 3: Mitigation</span>
+                      <span class="text-zinc-500">08:10 - 12:40</span>
+                    </div>
+                    <p class="text-[10px] text-zinc-400 mt-1 font-sans font-light">Writing proxy middleware script.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>
