@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/lib/domain/*.test.ts",
     "lint": "next lint"
   },
   "dependencies": {

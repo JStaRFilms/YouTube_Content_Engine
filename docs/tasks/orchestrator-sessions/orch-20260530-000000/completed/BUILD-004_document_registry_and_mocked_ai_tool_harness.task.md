@@ -30,6 +30,11 @@ Implement the foundation that guarantees each phase knows which docs/evidence/to
 - Run logs can be displayed in the UI later.
 - `pnpm typecheck` and `pnpm build` pass.
 
+## Completion Notes
+- Added phase document registry and document assertion helpers.
+- Added AI run request/response types plus mocked phase runner with provenance logging.
+- Added mocked research/manual intake adapters and domain tests/fixtures.
+
 ## Constraints
 - Use `pnpm`, not `npm`.
 - Do not add authentication/OAuth.
