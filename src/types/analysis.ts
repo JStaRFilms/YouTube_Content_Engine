@@ -7,13 +7,18 @@ export const CompetitorVideoSchema = z.object({
   views: z.number(),
   daysAgo: z.number(),
   vph: z.number().optional(), // Views Per Hour
-  url: z.string().url(),
+  isHot: z.boolean().optional(),
+  url: z.string().url().optional(), // Optional because bulk paste might not have URLs
 });
 
 export type CompetitorVideo = z.infer<typeof CompetitorVideoSchema>;
 
 export const CompetitorInputSchema = z.object({
-  url: z.string().url('Must be a valid YouTube URL'),
+  url: z.string().optional(),
+  bulkData: z.string().optional(),
+}).refine(data => data.url || data.bulkData, {
+  message: "Either URL or Bulk Data is required",
+  path: ["url"],
 });
 
 export type CompetitorInputValues = z.infer<typeof CompetitorInputSchema>;

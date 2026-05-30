@@ -42,15 +42,26 @@ export function CompetitorTable({ videos, onRemove }: Props) {
             <TableRow key={video.id}>
               <TableCell>
                 <div className="flex flex-col">
-                  <a href={video.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline flex items-center gap-1">
-                    {video.title} <ExternalLink className="w-3 h-3" />
-                  </a>
+                  {video.url ? (
+                    <a href={video.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline flex items-center gap-1">
+                      {video.title} <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <span className="font-medium">{video.title}</span>
+                  )}
                   <span className="text-xs text-muted-foreground">{video.channel} • {video.daysAgo} days ago</span>
                 </div>
               </TableCell>
               <TableCell>{video.views.toLocaleString()}</TableCell>
-              <TableCell className="font-mono text-green-600 font-bold">
-                {video.vph ? video.vph.toFixed(0) : '-'}
+              <TableCell>
+                <div className="flex items-center gap-2">
+                  <span className={`font-mono font-bold ${video.vph && video.vph > 100 ? 'text-red-600' : 'text-green-600'}`}>
+                    {video.vph ? video.vph.toFixed(0) : '-'}
+                  </span>
+                  {video.vph && video.vph > 100 && (
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700">HOT</span>
+                  )}
+                </div>
               </TableCell>
               <TableCell>
                 <Button variant="ghost" size="icon" onClick={() => onRemove(video.id)}>

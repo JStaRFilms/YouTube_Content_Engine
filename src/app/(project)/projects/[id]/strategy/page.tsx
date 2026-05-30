@@ -3,26 +3,63 @@
 import Link from 'next/link';
 import { Target, Check, Minus, ArrowRight, Video, TrendingUp, BarChart2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { use, useState } from 'react';
+import { use, useState, useEffect } from 'react';
 import { StudioUpload } from '@/components/features/analysis/StudioUpload';
 import { CrossValidationView } from '@/components/features/analysis/CrossValidationView';
+import { CompetitorInputForm } from '@/components/features/analysis/CompetitorInputForm';
+import { CompetitorTable } from '@/components/features/analysis/CompetitorTable';
 import { CompetitorVideo, StudioTopic, TrendTopic } from '@/types/analysis';
+import { getStrategy, saveStrategy } from '@/lib/actions/strategy';
+import { Loader2, Save } from 'lucide-react';
 
 type Tab = 'overview' | 'competitors' | 'trends' | 'studio';
 
 export default function StrategyPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [activeTab, setActiveTab] = useState<Tab>('overview');
+  const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [lastSaved, setLastSaved] = useState<string | null>(null);
 
   // State for the 3 sources
   const [studioTopics, setStudioTopics] = useState<StudioTopic[]>([]);
-  const [competitors, setCompetitors] = useState<CompetitorVideo[]>([
-     // Mock initial data for visualization if empty
-  ]);
+  const [competitors, setCompetitors] = useState<CompetitorVideo[]>([]);
   const [trends, setTrends] = useState<TrendTopic[]>([
      { query: 'React Compiler', volume: 100000, status: 'Breakout' },
      { query: 'Next.js 15', volume: 50000, status: 'Rising' }
   ]);
+
+  useEffect(() => {
+    const loadData = async () => {
+      setIsLoading(true);
+      const data = await getStrategy(id);
+      if (data) {
+        setCompetitors(data.competitors || []);
+        setStudioTopics(data.studioTopics || []);
+        setTrends(data.trends || []);
+        setLastSaved(data.lastUpdated);
+      }
+      setIsLoading(false);
+    };
+    loadData();
+  }, [id]);
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    const result = await saveStrategy(id, {
+        competitors,
+        studioTopics,
+        trends
+    });
+    
+    if (result.success) {
+        setLastSaved(new Date().toISOString());
+        // Optional: show toast
+    } else {
+        alert('Failed to save progress. Please try again.');
+    }
+    setIsSaving(false);
+  };
 
   const handleStudioTopics = (newTopics: StudioTopic[]) => {
     setStudioTopics(prev => {
@@ -35,6 +72,18 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
         );
         return unique;
     });
+  };
+
+  const handleCompetitorAdd = (video: CompetitorVideo) => {
+    setCompetitors(prev => [...prev, video]);
+  };
+
+  const handleBulkCompetitorAdd = (videos: CompetitorVideo[]) => {
+    setCompetitors(prev => [...prev, ...videos]);
+  };
+
+  const handleCompetitorRemove = (id: string) => {
+    setCompetitors(prev => prev.filter(c => c.id !== id));
   };
 
   const clearTopics = () => {
@@ -54,10 +103,23 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
         <div className="flex items-center gap-3">
           <span className="text-sm font-medium text-slate-500">Validation Score:</span>
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-            {studioTopics.length > 0 ? 'Data Loaded' : 'Waiting for Data'}
+            {isLoading ? 'Loading...' : (studioTopics.length > 0 ? 'Data Loaded' : 'Waiting for Data')}
           </span>
-          <Button variant="outline" className="ml-4 bg-slate-900 hover:bg-slate-800 text-white border-none shadow-sm hover:scale-105 transition-all">
-            Save Progress
+          <Button 
+            variant="outline" 
+            onClick={handleSave}
+            disabled={isSaving || isLoading}
+            className="ml-4 bg-slate-900 hover:bg-slate-800 text-white border-none shadow-sm hover:scale-105 transition-all min-w-[140px]"
+          >
+            {isSaving ? (
+                <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Saving...
+                </>
+            ) : (
+                <>
+                    <Save className="w-4 h-4 mr-2" /> Save Progress
+                </>
+            )}
           </Button>
         </div>
       </header>
@@ -150,15 +212,14 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
 
             {activeTab === 'competitors' && (
               <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                 <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <Video className="w-5 h-5 text-red-600" />
-                    Competitor Analysis
+                 <h3 className="font-bold text-slate-900 mb-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                        <Video className="w-5 h-5 text-red-600" />
+                        Competitor Analysis
+                    </div>
+                    <span className="text-sm font-normal text-slate-500">{competitors.length} videos</span>
                  </h3>
-                 <p className="text-slate-500 mb-4">Competitor analysis tools coming soon. For now, add data manually.</p>
-                 {/* Placeholder for Competitor components */}
-                 <div className="text-center p-8 border-2 border-dashed border-slate-200 rounded-xl">
-                    <p className="text-slate-400">List of competitor videos will appear here.</p>
-                 </div>
+                 <CompetitorTable videos={[...competitors].sort((a, b) => (b.vph || 0) - (a.vph || 0))} onRemove={handleCompetitorRemove} />
               </div>
             )}
 
@@ -185,21 +246,7 @@ export default function StrategyPage({ params }: { params: Promise<{ id: string 
           <div className="space-y-6">
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
               <h3 className="font-bold text-slate-900 mb-4">Quick Add Data</h3>
-              <div className="space-y-3">
-                <input
-                  type="text"
-                  placeholder="Paste Video URL or Title"
-                  className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
-                />
-                <input
-                  type="text"
-                  placeholder="Views (e.g., 10k)"
-                  className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
-                />
-                <button className="w-full bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium py-2 rounded-lg text-sm transition-colors">
-                  + Add Competitor Data
-                </button>
-              </div>
+              <CompetitorInputForm onAdd={handleCompetitorAdd} onBulkAdd={handleBulkCompetitorAdd} />
             </div>
 
             <div className="bg-primary-50 rounded-2xl p-6 border border-primary-100">
