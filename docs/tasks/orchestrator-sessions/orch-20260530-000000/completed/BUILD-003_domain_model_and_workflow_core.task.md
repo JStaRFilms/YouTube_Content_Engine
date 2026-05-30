@@ -23,11 +23,17 @@ Create the typed domain model and workflow phase core that the UI and future per
 - Persistence may be PostgreSQL later, but this task should not require a live DB unless explicitly approved.
 
 ## Definition Of Done
-- Strict TypeScript domain types exist.
-- Runtime validation schemas exist at boundaries.
-- Workflow transition helpers are covered by tests or fixtures.
-- Skip behavior records reason and missing evidence warnings.
-- `pnpm typecheck` and `pnpm build` pass.
+- [x] Strict TypeScript domain types exist.
+- [x] Runtime validation schemas exist at boundaries.
+- [x] Workflow transition helpers are covered by tests or fixtures.
+- [x] Skip behavior records reason and missing evidence warnings.
+- [x] `pnpm typecheck` and `pnpm build` pass.
+
+## Completion Notes
+- Implemented workflow/domain core in `src/lib/domain/workflow.ts` using strict TypeScript plus Zod runtime schemas.
+- Added per-phase contracts for Strategy, Packaging, Scripting, Shorts, Production, and Repurposing.
+- Added status transition helpers, readiness evaluation, and skip handling with missing-evidence warnings.
+- Added transition/skip tests in `src/lib/domain/workflow.test.ts` and verified them with `pnpm tsx --test`.
 
 ## Constraints
 - Use `pnpm`, not `npm`.
