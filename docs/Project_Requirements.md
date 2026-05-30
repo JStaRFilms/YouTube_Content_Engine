@@ -97,9 +97,9 @@ YouTube Content Engine reduces this to **30-60 minutes** of guided AI interactio
 │  ├── /api/research/* (Google Trends, externals)        │
 │  └── /api/export (markdown, PDF)                        │
 ├─────────────────────────────────────────────────────────┤
-│  [AI Engine - Vercel AI SDK + OpenRouter]               │
-│  ├── OpenRouter Provider (multi-model access)           │
-│  ├── Vercel AI SDK (generateText, streamText, tools)    │
+│  [AI Engine - OpenRouter + Vercel AI SDK]               │
+│  ├── Universal provider.ts (model configuration)        │
+│  ├── Default model: openai/gpt-oss-120b                 │
 │  ├── Prompt templates (per phase)                       │
 │  └── Output structured as JSON → UI                     │
 ├─────────────────────────────────────────────────────────┤
@@ -182,7 +182,7 @@ YouTube Content Engine reduces this to **30-60 minutes** of guided AI interactio
 | FR-104 | AI Generation Loading States | As a user, I want to see progress while AI generates, so I know it's working. | Skeleton loaders, streaming text, progress indicators. | MUS |
 | FR-105 | Option Selection UI | As a user, I want to pick from generated options, so I have control over output. | For titles/hooks/CTAs: Radio button selection, "Regenerate" button. | MUS |
 | FR-106 | Edit Generated Content | As a user, I want to edit AI output inline, so I can customize. | Rich text editor for scripts. Save button. | MUS |
-| FR-107 | Subscription Management | As a user, I want to manage my subscription, so I can upgrade/downgrade. | Stripe integration. Plans: Free (1 project), Pro (10/mo), Agency (unlimited). | MUS |
+| FR-107 | Subscription Management | As a user, I want to manage my subscription, so I can upgrade/downgrade. | Paystack integration. Plans: Free (1 project), Pro (10/mo), Agency (unlimited). | MUS |
 | FR-108 | Usage Limits | As a user, I want to know my remaining projects this month, so I don't hit limits unexpectedly. | Dashboard shows: "3/10 projects used this month." | MUS |
 | FR-109 | Export to Google Docs | As a user, I want to export directly to Google Docs, so I can share with my team. | Google Docs API integration. One-click export. | Future |
 | FR-110 | Team Collaboration | As an agency, I want to invite team members, so multiple people can work on projects. | Team invites, role permissions (Admin, Editor, Viewer). | Future |
@@ -232,7 +232,10 @@ YouTube Content Engine reduces this to **30-60 minutes** of guided AI interactio
 - **ORM:** Prisma
 - **Auth:** Better Auth
 - **Payments:** Paystack
-- **AI:** Vercel AI SDK + OpenRouter (multi-model access: Claude, GPT-4, Gemini, etc.)
+- **AI:** OpenRouter via Vercel AI SDK
+  - Universal `provider.ts` for model configuration
+  - Default model: `openai/gpt-oss-120b`
+  - Easily swap models per feature
 - **Hosting:** Vercel
 
 ### Skill Pack Stack

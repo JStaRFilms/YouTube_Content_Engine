@@ -3,422 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Content Engine - Dashboard</title>
+    <title>YCE - Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f1', 100: '#ffdfdf', 200: '#ffc5c5', 300: '#ff9d9d', 400: '#ff6464',
+                            500: '#ff0000', 600: '#dd0000', 700: '#b90000', 800: '#990909', 900: '#7f0e0e',
+                        },
+                        slate: { 850: '#1e293b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
+                    },
+                    animation: { 'bounce-short': 'bounce 0.5s infinite' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
-        
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --secondary: #ec4899;
-            --accent: #06b6d4;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --error: #ef4444;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-
-        .creative-font {
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hover-lift {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .hover-lift:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-
-        .pulse-animation {
-            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: .5;
-            }
-        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Roboto', sans-serif; }
+        .hover-bounce { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-bounce:hover { transform: scale(1.02); }
     </style>
 </head>
-<body class="bg-neutral-50">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center space-x-8">
-                    <div class="text-2xl font-bold gradient-text creative-font">YCE</div>
-                    <nav class="hidden md:flex space-x-6">
-                        <a href="#" class="text-indigo-600 font-medium">Dashboard</a>
-                        <a href="#" class="text-neutral-600 hover:text-indigo-500 transition-colors">Projects</a>
-                        <a href="#" class="text-neutral-600 hover:text-indigo-500 transition-colors">Analytics</a>
-                        <a href="#" class="text-neutral-600 hover:text-indigo-500 transition-colors">Settings</a>
-                    </nav>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white fixed h-full hidden md:flex flex-col">
+        <div class="h-16 flex items-center px-6 border-b border-slate-800">
+            <div class="flex items-center gap-2 font-bold text-lg">
+                <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <button class="p-2 text-neutral-600 hover:text-indigo-500 transition-colors relative">
-                        <i class="fas fa-bell"></i>
-                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                    </button>
-                    <div class="flex items-center space-x-3">
-                        <div class="text-right">
-                            <p class="text-sm font-medium">John Doe</p>
-                            <p class="text-xs text-neutral-500">Pro Plan</p>
-                        </div>
-                        <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center">
-                            <span class="text-white text-sm font-medium">JD</span>
-                        </div>
-                    </div>
+                <span>Content<span class="text-primary-500">Engine</span></span>
+            </div>
+        </div>
+
+        <div class="p-4 space-y-2 flex-1 overflow-y-auto">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-primary-600 text-white rounded-xl shadow-lg shadow-primary-900/20 font-medium">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors font-medium">
+                <i data-lucide="folder-open" class="w-5 h-5"></i> All Projects
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors font-medium">
+                <i data-lucide="bookmark" class="w-5 h-5"></i> Saved Templates
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors font-medium">
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i> Analytics
+            </a>
+        </div>
+
+        <div class="p-4 border-t border-slate-800">
+            <a href="settings.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors font-medium">
+                <i data-lucide="settings" class="w-5 h-5"></i> Settings
+            </a>
+            <div class="mt-4 flex items-center gap-3 px-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 border border-slate-700"></div>
+                <div class="flex-1 overflow-hidden">
+                    <p class="text-sm font-medium text-white truncate">Alex Creator</p>
+                    <p class="text-xs text-slate-500 truncate">Free Plan</p>
                 </div>
             </div>
         </div>
-    </nav>
+    </aside>
 
     <!-- Main Content -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <!-- Welcome Header -->
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold mb-2">Welcome back, John!</h1>
-            <p class="text-neutral-600">Here's what's happening with your content projects.</p>
+    <main class="md:ml-64 flex-1">
+        <!-- Topbar -->
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8 sticky top-0 z-10">
+            <h1 class="text-xl font-bold text-slate-800">Dashboard</h1>
+            <div class="flex items-center gap-4">
+                <button class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-lg shadow-sm hover-bounce transition-colors flex items-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i> New Project
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-8 max-w-7xl mx-auto">
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                            <i data-lucide="video" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total</span>
+                    </div>
+                    <p class="text-3xl font-black text-slate-900">12</p>
+                    <p class="text-sm text-slate-500">Videos Created</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Active</span>
+                    </div>
+                    <p class="text-3xl font-black text-slate-900">3</p>
+                    <p class="text-sm text-slate-500">In Progress</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Growth</span>
+                    </div>
+                    <p class="text-3xl font-black text-slate-900">+24%</p>
+                    <p class="text-sm text-slate-500">Efficiency Rate</p>
+                </div>
+            </div>
+
+            <!-- Recent Projects -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-slate-800">Recent Projects</h2>
+                    <a href="#" class="text-sm text-primary-600 font-medium hover:underline">View All</a>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 border-b border-slate-100">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Project Name</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Phase</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Last Updated</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- Item 1 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="font-bold text-slate-900">AI Coding Assistant Workflow</div>
+                                    <div class="text-xs text-slate-500">Niche: Tech/Coding</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Packaging
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-500">2 hours ago</td>
+                                <td class="px-6 py-4 text-right">
+                                    <a href="packaging-view.html" class="text-slate-400 hover:text-primary-600 font-medium text-sm">Continue &rarr;</a>
+                                </td>
+                            </tr>
+                            <!-- Item 2 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="font-bold text-slate-900">Top 10 Productivity Hacks 2026</div>
+                                    <div class="text-xs text-slate-500">Niche: Productivity</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        Scripting
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-500">Yesterday</td>
+                                <td class="px-6 py-4 text-right">
+                                    <a href="scripting-view.html" class="text-slate-400 hover:text-primary-600 font-medium text-sm">Continue &rarr;</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
+    </main>
 
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="bg-white rounded-xl p-6 hover-lift">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-play text-indigo-500 text-xl"></i>
-                    </div>
-                    <span class="text-sm text-emerald-600 font-medium">+12%</span>
-                </div>
-                <div class="text-2xl font-bold mb-1">24</div>
-                <p class="text-sm text-neutral-600">Videos Created</p>
-            </div>
-
-            <div class="bg-white rounded-xl p-6 hover-lift">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-clock text-emerald-500 text-xl"></i>
-                    </div>
-                    <span class="text-sm text-emerald-600 font-medium">+8h</span>
-                </div>
-                <div class="text-2xl font-bold mb-1">186</div>
-                <p class="text-sm text-neutral-600">Hours Saved</p>
-            </div>
-
-            <div class="bg-white rounded-xl p-6 hover-lift">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-eye text-pink-500 text-xl"></i>
-                    </div>
-                    <span class="text-sm text-emerald-600 font-medium">+24%</span>
-                </div>
-                <div class="text-2xl font-bold mb-1">2.4M</div>
-                <p class="text-sm text-neutral-600">Total Views</p>
-            </div>
-
-            <div class="bg-white rounded-xl p-6 hover-lift">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-fire text-amber-500 text-xl"></i>
-                    </div>
-                    <span class="text-sm text-emerald-600 font-medium">+5%</span>
-                </div>
-                <div class="text-2xl font-bold mb-1">68%</div>
-                <p class="text-sm text-neutral-600">Avg. Retention</p>
-            </div>
-        </div>
-
-        <!-- Quick Actions -->
-        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-8 mb-8 text-white">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold mb-2 creative-font">Create Your Next Video</h2>
-                    <p class="opacity-90 mb-4">Start with a new project or continue where you left off</p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <button class="px-6 py-3 bg-white text-indigo-600 rounded-lg font-medium hover:bg-neutral-50 transition-colors hover-lift">
-                            <i class="fas fa-plus mr-2"></i>
-                            New Project
-                        </button>
-                        <button class="px-6 py-3 bg-white/20 glass-effect text-white rounded-lg font-medium hover:bg-white/30 transition-colors hover-lift">
-                            <i class="fas fa-folder-open mr-2"></i>
-                            Browse Templates
-                        </button>
-                    </div>
-                </div>
-                <div class="hidden lg:block">
-                    <i class="fas fa-rocket text-6xl opacity-50"></i>
-                </div>
-            </div>
-        </div>
-
-        <!-- Recent Projects -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Projects List -->
-            <div class="lg:col-span-2">
-                <div class="bg-white rounded-xl p-6">
-                    <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-xl font-semibold">Recent Projects</h2>
-                        <a href="#" class="text-indigo-600 hover:text-indigo-700 transition-colors">View All</a>
-                    </div>
-                    
-                    <div class="space-y-4">
-                        <!-- Project 1 -->
-                        <div class="border border-neutral-200 rounded-lg p-4 hover-lift cursor-pointer">
-                            <div class="flex items-center justify-between mb-3">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-check text-emerald-600"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-semibold">10 AI Tools for Content Creators</h3>
-                                        <p class="text-sm text-neutral-500">Completed 2 days ago</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-2">
-                                    <span class="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs rounded-full">Published</span>
-                                    <button class="p-1 text-neutral-400 hover:text-neutral-600">
-                                        <i class="fas fa-ellipsis-h"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-sm text-neutral-600">
-                                <div class="flex items-center space-x-4">
-                                    <span><i class="fas fa-eye mr-1"></i> 45.2K</span>
-                                    <span><i class="fas fa-clock mr-1"></i> 12:34</span>
-                                    <span><i class="fas fa-chart-line mr-1"></i> 72%</span>
-                                </div>
-                                <div class="flex items-center space-x-1">
-                                    <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                    <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                    <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                    <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                    <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                    <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
-                                    <div class="w-2 h-2 bg-neutral-300 rounded-full"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Project 2 -->
-                        <div class="border border-neutral-200 rounded-lg p-4 hover-lift cursor-pointer">
-                            <div class="flex items-center justify-between mb-3">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-pen text-amber-600"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-semibold">YouTube Algorithm 2025 Explained</h3>
-                                        <p class="text-sm text-neutral-500">Scripting Phase</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-2">
-                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full">In Progress</span>
-                                    <button class="p-1 text-neutral-400 hover:text-neutral-600">
-                                        <i class="fas fa-ellipsis-h"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-sm text-neutral-600">
-                                <div class="flex items-center space-x-4">
-                                    <span><i class="fas fa-tasks mr-1"></i> 60% Complete</span>
-                                    <span><i class="fas fa-clock mr-1"></i> Est. 15 min</span>
-                                </div>
-                                <button class="text-indigo-600 hover:text-indigo-700 font-medium">
-                                    Continue <i class="fas fa-arrow-right ml-1"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Project 3 -->
-                        <div class="border border-neutral-200 rounded-lg p-4 hover-lift cursor-pointer">
-                            <div class="flex items-center justify-between mb-3">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-lightbulb text-indigo-600"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-semibold">How to Grow Your Channel to 100K</h3>
-                                        <p class="text-sm text-neutral-500">Strategy Phase</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-2">
-                                    <span class="px-2 py-1 bg-indigo-100 text-indigo-700 text-xs rounded-full">Research</span>
-                                    <button class="p-1 text-neutral-400 hover:text-neutral-600">
-                                        <i class="fas fa-ellipsis-h"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-sm text-neutral-600">
-                                <div class="flex items-center space-x-4">
-                                    <span><i class="fas fa-tasks mr-1"></i> 25% Complete</span>
-                                    <span><i class="fas fa-clock mr-1"></i> Est. 30 min</span>
-                                </div>
-                                <button class="text-indigo-600 hover:text-indigo-700 font-medium">
-                                    Continue <i class="fas fa-arrow-right ml-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Activity Feed -->
-            <div>
-                <div class="bg-white rounded-xl p-6">
-                    <h2 class="text-xl font-semibold mb-6">Recent Activity</h2>
-                    
-                    <div class="space-y-4">
-                        <!-- Activity 1 -->
-                        <div class="flex items-start space-x-3">
-                            <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-check text-emerald-600 text-sm"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium">Project completed</p>
-                                <p class="text-xs text-neutral-500">10 AI Tools for Content Creators</p>
-                                <p class="text-xs text-neutral-400 mt-1">2 hours ago</p>
-                            </div>
-                        </div>
-
-                        <!-- Activity 2 -->
-                        <div class="flex items-start space-x-3">
-                            <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-download text-indigo-600 text-sm"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium">Script exported</p>
-                                <p class="text-xs text-neutral-500">YouTube Algorithm 2025</p>
-                                <p class="text-xs text-neutral-400 mt-1">5 hours ago</p>
-                            </div>
-                        </div>
-
-                        <!-- Activity 3 -->
-                        <div class="flex items-start space-x-3">
-                            <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-magic text-pink-600 text-sm"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium">Titles generated</p>
-                                <p class="text-xs text-neutral-500">10 variants for Channel Growth</p>
-                                <p class="text-xs text-neutral-400 mt-1">1 day ago</p>
-                            </div>
-                        </div>
-
-                        <!-- Activity 4 -->
-                        <div class="flex items-start space-x-3">
-                            <div class="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-plus text-amber-600 text-sm"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium">New project created</p>
-                                <p class="text-xs text-neutral-500">How to Grow Your Channel</p>
-                                <p class="text-xs text-neutral-400 mt-1">2 days ago</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-6 border-t border-neutral-200">
-                        <button class="w-full text-center text-sm text-indigo-600 hover:text-indigo-700 font-medium">
-                            View All Activity <i class="fas fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Usage Stats -->
-                <div class="bg-white rounded-xl p-6 mt-6">
-                    <h2 class="text-xl font-semibold mb-6">Monthly Usage</h2>
-                    
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-sm text-neutral-600">Projects</span>
-                                <span class="text-sm font-medium">7/10</span>
-                            </div>
-                            <div class="w-full bg-neutral-200 rounded-full h-2">
-                                <div class="bg-indigo-500 h-2 rounded-full" style="width: 70%"></div>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-sm text-neutral-600">AI Generations</span>
-                                <span class="text-sm font-medium">234/500</span>
-                            </div>
-                            <div class="w-full bg-neutral-200 rounded-full h-2">
-                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 47%"></div>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-sm text-neutral-600">Storage</span>
-                                <span class="text-sm font-medium">2.3GB/5GB</span>
-                            </div>
-                            <div class="w-full bg-neutral-200 rounded-full h-2">
-                                <div class="bg-amber-500 h-2 rounded-full" style="width: 46%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 p-4 bg-indigo-50 rounded-lg">
-                        <div class="flex items-center space-x-2 mb-2">
-                            <i class="fas fa-info-circle text-indigo-600"></i>
-                            <span class="text-sm font-medium text-indigo-900">Upgrade Available</span>
-                        </div>
-                        <p class="text-xs text-indigo-700">
-                            Get unlimited projects and priority support with our Agency plan.
-                        </p>
-                        <button class="mt-3 text-sm text-indigo-600 hover:text-indigo-700 font-medium">
-                            Upgrade Plan <i class="fas fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Bottom Navigation -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50">
-        <div class="flex justify-around py-2">
-            <button class="flex flex-col items-center p-2 text-indigo-600">
-                <i class="fas fa-home text-xl mb-1"></i>
-                <span class="text-xs">Home</span>
-            </button>
-            <button class="flex flex-col items-center p-2 text-neutral-600">
-                <i class="fas fa-folder text-xl mb-1"></i>
-                <span class="text-xs">Projects</span>
-            </button>
-            <button class="flex flex-col items-center p-2 text-neutral-600">
-                <i class="fas fa-plus-circle text-xl mb-1"></i>
-                <span class="text-xs">Create</span>
-            </button>
-            <button class="flex flex-col items-center p-2 text-neutral-600">
-                <i class="fas fa-chart-bar text-xl mb-1"></i>
-                <span class="text-xs">Analytics</span>
-            </button>
-            <button class="flex flex-col items-center p-2 text-neutral-600">
-                <i class="fas fa-user text-xl mb-1"></i>
-                <span class="text-xs">Profile</span>
-            </button>
-        </div>
-    </div>
+    <script>lucide.createIcons();</script>
 </body>
 </html>

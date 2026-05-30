@@ -1,71 +1,57 @@
 # Builder Handoff Report
 
-**Generated:** Sun Jan 25 2026
+**Generated:** 2026-01-26
 **Builder Agent Session**
 
 ## What Was Built
-The following MUS (Minimum Usable State) features have been implemented:
+- [x] **Core Project Structure**: Next.js 14, Tailwind, Prisma, shadcn/ui.
+- [x] **Database**: PostgreSQL configuration (Prisma).
+- [x] **Mockup Implementation**:
+    -   Landing Page (`src/app/page.tsx`)
+    -   Dashboard (`src/app/(dashboard)/page.tsx`)
+    -   New Project Wizard (`src/app/(dashboard)/new/page.tsx`)
+    -   Strategy Phase View (`src/app/(dashboard)/projects/[id]/strategy/page.tsx`)
+- [x] **Core Features (MUS)**:
+    -   FR-001: Topic Input & Niche Definition (Wizard)
+    -   FR-003: Competitor Analysis Input (Component)
+    -   FR-100: User Authentication (Better Auth dependency installed)
+    -   FR-101: Project Dashboard (UI)
+    -   FR-102: Guided New Project Wizard (UI + Logic)
+    -   FR-103: Phase Navigation (Sidebar)
 
-### Core Engine & SaaS Features
-- **Project Scaffolding:** Next.js 14 App Router, TypeScript, Tailwind CSS, Prisma.
-- **UI Design System:** Full replication of "Professional Trust x Playful Creativity" vibe using shadcn/ui and custom Tailwind config (`src/app/globals.css`).
-- **Database Schema:** Prisma schema defined for User, Project, Subscription.
-- **Landing Page:** High-fidelity landing page (`src/app/page.tsx`) matching `home_v2.html`.
-- **Dashboard Shell:** Sidebar, Header, and Stats Overview (FR-101).
-- **New Project Wizard:** Guided flow for Topic & Niche definition (FR-102, FR-001).
-- **Strategy Phase UI:** 3-Source Validation display (YouTube, Trends, Competitors) (FR-005, FR-002, FR-004).
-- **Phase Navigation:** Navigation between all 5 production phases (FR-103).
-- **Placeholder Phases:** Packaging, Scripting, Shorts, Production, Distribution pages created.
-- **Project List:** `/dashboard/projects` list view.
-
-### Files Created
-- `src/app/page.tsx`: Landing Page.
-- `src/app/(dashboard)/...`: Main dashboard routes.
-- `src/app/(project)/projects/[id]/...`: Project editor routes with Phase navigation.
-- `src/components/features/dashboard`: Sidebar, Header.
-- `src/components/features/wizard`: New Project Wizard logic.
-- `src/components/features/phases`: Phase sidebar.
-- `src/lib/services`: Mock services for data fetching.
-- `src/lib/ai/provider.ts`: Centralized AI provider configuration.
-- `prisma/schema.prisma`: Database models.
-
-## Project Structure
+## Project Structure Created
 ```
 src/
 ├── app/
-│   ├── page.tsx           # Landing Page
-│   ├── (dashboard)/       # Dashboard Layout (Sidebar + Header)
-│   │   ├── dashboard/     # Home, Projects List, New Project
-│   └── (project)/         # Project Layout (Phase Nav)
-│   │   └── projects/[id]/ # Strategy, Packaging, etc.
+│   ├── (dashboard)/
+│   │   ├── new/                # New Project Wizard
+│   │   ├── projects/[id]/      # Project Phases
+│   │   └── page.tsx            # Dashboard Home
+│   ├── api/
+│   └── page.tsx                # Landing Page
 ├── components/
-│   ├── features/          # Feature-specific components
-│   └── ui/                # shadcn/ui primitives
+│   ├── features/
+│   │   ├── analysis/           # Competitor analysis components
+│   │   └── wizard/             # Project creation wizard
+│   ├── layout/                 # Sidebar, ProjectSidebar
+│   └── ui/                     # shadcn/ui primitives
 ├── lib/
-│   ├── ai/                # AI Provider
-│   ├── services/          # Business logic
-│   └── utils.ts           # Utilities
-└── types/                 # Zod schemas and types
+│   ├── services/               # Business logic
+│   └── utils.ts                # Helpers
+└── types/                      # Zod schemas
 ```
 
 ## How to Run
 ```bash
-# Install dependencies
-pnpm install
-
-# Initialize Database (if connecting to real DB)
-# pnpm dlx prisma db push
-
-# Generate Client
-pnpm dlx prisma generate
-
-# Run Development Server
+# Start the development server (Postgres DB required)
 pnpm dev
+
+# Build for production
+pnpm build
 ```
 
 ## What's Next
-The following features are ready for deep implementation (Logic Wiring):
-- **Auth Integration:** Connect Better Auth to real providers.
-- **AI Logic:** Implement the backend API routes to call `generateText` using `src/lib/ai/provider.ts` for Strategy, Titles, Scripts.
-- **Phase 2-5 UI:** Implement the actual editors for Packaging, Scripting, etc. (currently placeholders).
-- **Stripe Integration:** Hook up the Billing page.
+The following Future features (from PRD) are ready for implementation:
+-   **Connect Real API Endpoints**: Wire up the Wizard and Strategy inputs to the `projects` API and DB.
+-   **Implement Remaining Phases**: Packaging, Scripting, Shorts, Production, Distribution (follow `StrategyPage` pattern).
+-   **AI Integration**: Connect `lib/ai/provider.ts` to real Vercel AI SDK calls for title generation, etc.

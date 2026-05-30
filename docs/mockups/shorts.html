@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE - Shorts Phase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f1', 100: '#ffdfdf', 200: '#ffc5c5', 300: '#ff9d9d', 400: '#ff6464',
+                            500: '#ff0000', 600: '#dd0000', 700: '#b90000', 800: '#990909', 900: '#7f0e0e',
+                        },
+                        slate: { 850: '#1e293b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
+                    },
+                    animation: { 'bounce-short': 'bounce 0.5s infinite' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Roboto', sans-serif; }
+        .hover-bounce { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-bounce:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-20 lg:w-64 bg-slate-900 text-white fixed h-full flex flex-col transition-all z-20">
+        <div class="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-800">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white shrink-0">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </div>
+            <span class="ml-3 font-bold text-lg hidden lg:block">Content<span class="text-primary-500">Engine</span></span>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <a href="strategy.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="brain-circuit" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">1. Strategy</span>
+            </a>
+            <a href="packaging.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">2. Packaging</span>
+            </a>
+            <a href="scripting.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="file-text" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3. Scripting</span>
+            </a>
+            <a href="shorts.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 bg-primary-600 text-white border-l-4 border-white lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="smartphone" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3.5 Shorts</span>
+            </a>
+            <a href="production.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="camera" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">4. Production</span>
+            </a>
+            <a href="distribution.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="share-2" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">5. Distribution</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-20 lg:ml-64 flex-1">
+        
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8 sticky top-0 z-10">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Shorts Bridge</h1>
+                <p class="text-xs text-slate-500">React Performance Guide 2026</p>
+            </div>
+            <div class="flex items-center gap-3">
+                 <button class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2 px-4 rounded-lg shadow-sm hover-bounce transition-colors">
+                    Save All Scripts
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                
+                <!-- Topic Shorts (Fresh Content) -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i> Topic Shorts
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded ml-auto">Fresh Content</span>
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Short 1 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 hover:border-primary-300 transition-colors">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-slate-900">#1: The Hot Take</h3>
+                                <span class="text-xs font-mono bg-amber-100 text-amber-700 px-2 py-0.5 rounded">60s</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-4 italic">"Stop using useEffect. It's hurting your app."</p>
+                            <button class="w-full text-center py-2 text-sm font-medium text-primary-600 border border-primary-100 rounded-lg hover:bg-primary-50 transition-colors">
+                                View Script
+                            </button>
+                        </div>
+
+                         <!-- Short 2 -->
+                         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 hover:border-primary-300 transition-colors">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-slate-900">#2: Quick Win</h3>
+                                <span class="text-xs font-mono bg-amber-100 text-amber-700 px-2 py-0.5 rounded">45s</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-4 italic">"One line of code to fix your re-renders."</p>
+                            <button class="w-full text-center py-2 text-sm font-medium text-primary-600 border border-primary-100 rounded-lg hover:bg-primary-50 transition-colors">
+                                View Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extract Shorts (From Main Video) -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="scissors" class="w-5 h-5 text-blue-500"></i> Extract Shorts
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded ml-auto">Clips</span>
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Short 3 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 hover:border-primary-300 transition-colors">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-slate-900">#1: The Compiler Reveal</h3>
+                                <span class="text-xs font-mono bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Clip</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-4">Clip from <span class="font-mono text-xs bg-slate-100 px-1">04:20</span> to <span class="font-mono text-xs bg-slate-100 px-1">05:10</span>.</p>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4">
+                                <p class="text-xs font-bold text-slate-500 mb-1">Generated Hook:</p>
+                                <p class="text-xs text-slate-800">"This is why React 19 changes everything..."</p>
+                            </div>
+                             <button class="w-full text-center py-2 text-sm font-medium text-primary-600 border border-primary-100 rounded-lg hover:bg-primary-50 transition-colors">
+                                View Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex justify-end pt-8 border-t border-slate-200">
+                <a href="production.html" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-primary-200 hover-bounce transition-all flex items-center gap-2">
+                    Next: Production Phase <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

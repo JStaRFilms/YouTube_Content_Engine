@@ -1,105 +1,115 @@
-import Link from "next/link";
-import { Zap, BarChart3, PenTool, Share2 } from "lucide-react";
+import Link from 'next/link';
+import { Play, ArrowRight, PlayCircle, LayoutDashboard, BrainCircuit, Package, FileText } from 'lucide-react';
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="antialiased min-h-screen bg-background text-foreground font-sans">
+    <div className="bg-white text-slate-900 min-h-screen font-sans">
       {/* Navbar */}
-      <nav className="fixed w-full z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
-                <span className="font-heading font-bold text-xl text-primary-foreground">Y</span>
-              </div>
-              <span className="text-xl font-bold font-heading">Content Engine</span>
+      <nav className="border-b sticky top-0 bg-white/80 backdrop-blur-md z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2 font-bold text-xl">
+            <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center text-white">
+              <Play className="w-4 h-4 fill-current" />
             </div>
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">Docs</a>
-              <Link href="/dashboard" className="bg-gradient-to-br from-primary to-primary-dark text-white px-5 py-2 rounded-lg font-medium hover:shadow-lg hover:shadow-primary/25 transition-all">
-                Dashboard
-              </Link>
-            </div>
+            <span>Content<span className="text-red-600">Engine</span></span>
+          </div>
+          <div className="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+            <Link href="#features" className="hover:text-red-600 transition-colors">Features</Link>
+            <Link href="#pricing" className="hover:text-red-600 transition-colors">Pricing</Link>
+            <Link href="#about" className="hover:text-red-600 transition-colors">About</Link>
+          </div>
+          <div className="flex gap-4">
+            <Link href="/login" className="text-slate-600 font-medium hover:text-red-600 px-3 py-2 flex items-center">Log in</Link>
+            <Link href="/dashboard" className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-transform hover:scale-105">Get Started</Link>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <div className="relative pt-32 pb-20 overflow-hidden">
-        {/* Background Glows */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl -z-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <span className="w-2 h-2 rounded-full bg-green-500"></span>
-            <span className="text-sm font-medium text-muted-foreground">VibeCode Protocol Active</span>
+      <section className="py-20 text-center px-4">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-700 text-sm font-medium border border-red-100">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            v1.0 Now Available
           </div>
-
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-6 animate-in fade-in slide-in-from-bottom-6 duration-700 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-black text-slate-900 leading-tight">
             Automate Your <br />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">YouTube Empire</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500">YouTube Empire</span>
           </h1>
-
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
-            From 3-source validation to perfectly engineered scripts.
-            Stop guessing. Start dominating.
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            From ideation to distribution in minutes. The only AI-powered pipeline designed for serious creators and agencies.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
-            <Link
-              href="/dashboard"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl text-lg font-bold flex items-center justify-center gap-2 bg-gradient-to-br from-primary to-primary-dark text-white hover:shadow-lg hover:shadow-primary/30 transition-all"
-            >
-              <Zap className="w-5 h-5" />
-              Start Creating
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            <Link href="/dashboard" className="bg-red-600 hover:bg-red-700 text-white text-lg font-bold py-4 px-8 rounded-xl shadow-lg transition-all hover:scale-105 flex items-center justify-center gap-2">
+              Start Creating <ArrowRight className="w-5 h-5" />
             </Link>
-            <button className="w-full sm:w-auto px-8 py-4 rounded-xl text-lg font-medium text-foreground border border-border hover:bg-muted transition-colors">
-              View Workflow
-            </button>
+            <Link href="#" className="bg-white border border-slate-200 hover:border-slate-400 text-slate-700 text-lg font-bold py-4 px-8 rounded-xl shadow-sm transition-all hover:scale-105 flex items-center justify-center gap-2">
+              <PlayCircle className="w-5 h-5" /> Watch Demo
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Feature Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Card 1 */}
-          <div className="bg-card/80 backdrop-blur-md p-8 rounded-2xl border border-border hover:border-primary/30 transition-colors group">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-              <BarChart3 className="w-6 h-6" />
+      {/* UI Preview / Social Proof */}
+      <section className="max-w-6xl mx-auto px-4 pb-20">
+        <div className="bg-slate-900 rounded-2xl p-2 shadow-2xl ring-1 ring-slate-900/10">
+          <div className="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 aspect-video flex items-center justify-center relative">
+            {/* Placeholder for Dashboard Screenshot */}
+            <div className="text-center space-y-4">
+              <div className="w-20 h-20 bg-slate-700 rounded-full mx-auto flex items-center justify-center animate-bounce">
+                <LayoutDashboard className="w-10 h-10 text-slate-400" />
+              </div>
+              <p className="text-slate-400 font-medium">Dashboard Interface Preview</p>
             </div>
-            <h3 className="text-xl font-bold mb-3">Strategy Engine</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Validate topics using data from YouTube, Google Trends, and Competitors. Never make a flop again.
-            </p>
-          </div>
-
-          {/* Card 2 */}
-          <div className="bg-card/80 backdrop-blur-md p-8 rounded-2xl border border-border hover:border-secondary/30 transition-colors group">
-            <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform">
-              <PenTool className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold mb-3">Script Forge</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Generate retention-engineered scripts with hook/loop architecture and visual cues.
-            </p>
-          </div>
-
-          {/* Card 3 */}
-          <div className="bg-card/80 backdrop-blur-md p-8 rounded-2xl border border-border hover:border-accent/30 transition-colors group">
-            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
-              <Share2 className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold mb-3">Distribution</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Auto-generate 6 Shorts, LinkedIn posts, and a 2-week content calendar instantly.
-            </p>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Features Grid */}
+      <section id="features" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Everything You Need to Scale</h2>
+            <p className="text-lg text-slate-600">Stop wasting 15 hours planning one video. Let AI handle the strategy, packaging, and scripting.</p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Feature 1 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-red-100 hover:shadow-md transition-all group">
+              <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center text-red-600 mb-6 group-hover:scale-110 transition-transform">
+                <BrainCircuit className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">Strategy & Validation</h3>
+              <p className="text-slate-600">Validate topics against 3 data sources (YouTube, Trends, Competitors) before you hit record.</p>
+            </div>
+            
+            {/* Feature 2 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-red-100 hover:shadow-md transition-all group">
+              <div className="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center text-orange-600 mb-6 group-hover:scale-110 transition-transform">
+                <Package className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">Killer Packaging</h3>
+              <p className="text-slate-600">Generate 10 viral-ready titles and thumbnail concepts that work together perfectly.</p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-red-100 hover:shadow-md transition-all group">
+              <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600 mb-6 group-hover:scale-110 transition-transform">
+                <FileText className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">Scripting Architecture</h3>
+              <p className="text-slate-600">Full scripts with open loops, retention hooks, and visual cues for your editor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-white border-t py-12">
+        <div className="max-w-7xl mx-auto px-4 text-center text-slate-500">
+          <p>&copy; 2026 YouTube Content Engine. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }

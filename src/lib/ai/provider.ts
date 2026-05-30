@@ -1,25 +1,26 @@
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
 
+// Check if API key exists
+const apiKey = process.env.OPENROUTER_API_KEY;
+
+if (!apiKey) {
+  console.warn('[AI Provider] OPENROUTER_API_KEY is not set');
+}
+
 export const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
+  apiKey: apiKey || '',
 });
 
-// ============================================
-// MODEL CONFIGURATION - CHANGE HERE ONLY
-// ============================================
-export const DEFAULT_MODEL = 'openai/gpt-oss-120b:free';
+// Valid OpenRouter model IDs - see https://openrouter.ai/models
+export const models = {
+  // Default model for most generation (cheap and fast)
+  default: openrouter('z-ai/glm-4.5-air:free'),
 
-// Available models (switch DEFAULT_MODEL to any of these)
-export const MODELS = {
-  free: 'openai/gpt-oss-120b:free',        // Default - Free tier
-  claude: 'anthropic/claude-sonnet-4-20250514', // Placeholder for latest sonnet
-  gpt4: 'openai/gpt-4o',
-  gemini: 'google/gemini-2.0-flash-001',
+  // Specific models for specific tasks (future flexibility)
+  titles: openrouter('z-ai/glm-4.5-air:free'),
+  scripts: openrouter('z-ai/glm-4.5-air:free'),
+  thumbnails: openrouter('z-ai/glm-4.5-air:free'),
+
+  // Fast model for simple tasks
+  fast: openrouter('z-ai/glm-4.5-air:free'),
 } as const;
-
-// Helper to get model instance
-export const getModel = (modelId?: string) => 
-  openrouter(modelId ?? DEFAULT_MODEL);
-
-// Default model instance (use this everywhere)
-export const model = openrouter(DEFAULT_MODEL);

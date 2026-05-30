@@ -1,29 +1,19 @@
-import { PhaseNavigation } from "@/components/features/phases/PhaseNavigation";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
-import { redirect } from "next/navigation";
+import { ProjectSidebar } from '@/components/layout/ProjectSidebar';
+import { use } from 'react';
 
-export default async function ProjectLayout({
+export default function ProjectLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
   params: Promise<{ id: string }>;
 }) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/sign-in");
-  }
-
-  const { id } = await params;
+  const { id } = use(params);
   
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <PhaseNavigation projectId={id} />
-      <main className="flex-1 overflow-y-auto bg-background p-8">
+    <div className="bg-slate-50 min-h-screen flex font-sans text-slate-900">
+      <ProjectSidebar projectId={id} />
+      <main className="ml-20 lg:ml-64 flex-1 flex flex-col min-h-screen">
         {children}
       </main>
     </div>

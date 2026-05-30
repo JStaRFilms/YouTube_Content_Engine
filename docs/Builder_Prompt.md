@@ -28,6 +28,11 @@ Before writing ANY code:
 
 ---
 
+## Mandatory Mockup-Driven Implementation
+The `/docs/mockups` folder is the **UNQUESTIONABLE source of truth** for all front-end UI/UX.
+You must NOT deviate from the layout, color palette, typography, or component structure defined in the mockups.
+Before implementing any page, open the corresponding mockup file and replicate it exactly.
+
 ## Project Context
 
 ### What This Is
@@ -40,7 +45,7 @@ A YouTube content creation pipeline that automates:
 - **Phase 5 (Distribution):** 2-week cross-platform calendar
 
 ### Two Products
-1. **SaaS Web App:** Next.js, Tailwind, Prisma, Neon, Better Auth, Paystack
+1. **SaaS Web App:** Next.js, Tailwind, Prisma, Neon, Better Auth, Stripe
 2. **Skill Pack:** Installable Antigravity/Cursor skills + workflows
 
 ---
@@ -56,7 +61,9 @@ Database:        Neon (PostgreSQL)
 ORM:             Prisma
 Auth:            Better Auth
 Payments:        Paystack
-AI:              Vercel AI SDK + OpenRouter (multi-model: Claude, GPT-4, Gemini)
+AI:              OpenRouter via Vercel AI SDK
+                 - Universal provider.ts
+                 - Default model: openai/gpt-oss-120b
 Hosting:         Vercel
 ```
 
@@ -107,80 +114,37 @@ Implement these features FIRST:
 
 ---
 
-## Mandatory Mockup-Driven Implementation
-
-The `/docs/mockups` folder is the **UNQUESTIONABLE source of truth** for all front-end UI/UX.
-You must NOT deviate from the layout, color palette, typography, or component structure defined in the **v2 mockups**.
-
-**Before implementing any page, open the corresponding _v2.html mockup file and replicate it exactly.**
-
-Available Mockups (Hybrid/Playful Vibe):
-- `docs/mockups/home_v2.html` - Landing page
-- `docs/mockups/dashboard_v2.html` - Main dashboard app shell
-- `docs/mockups/new-project_v2.html` - Wizard
-- `docs/mockups/strategy-phase_v2.html` - Research interface
-- `docs/mockups/packaging-phase_v2.html` - Title/Thumbnail lab
-- `docs/mockups/scripting-phase_v2.html` - Script editor
-- `docs/mockups/shorts-phase_v2.html` - Shorts repurposing
-- `docs/mockups/production-phase_v2.html` - Checklists
-- `docs/mockups/distribution-phase_v2.html` - Calendar
-- `docs/mockups/project-detail_v2.html` - Project overview
-- `docs/design/design-system_v2.html` - **Master Design System** (Tailwind + Variables)
-
-**Non-negotiable rules:**
-1.  **Exact Replication:** Copy colors, spacing, typography, and component structure from `_v2` files.
-2.  **Design System:** Use variables and classes from `design-system_v2.html`.
-3.  **Vibe Check:** Maintain the "Professional Trust x Playful Creativity" hybrid aesthetic.
-4.  **Responsive First:** Ensure all layouts work on mobile, tablet, desktop.
-5.  **Component Library:** Build reusable components that match mockup patterns.
-
 ## Key Documents
 
 Before starting any feature, read:
 - `docs/Project_Requirements.md` - Full PRD with all requirements
 - `docs/Coding_Guidelines.md` - Patterns and standards
 - `docs/features/[FeatureName].md` - Feature-specific blueprint (create if missing)
-- `docs/mockups/[pagename].html` - **EXACT UI reference (MANDATORY)**
 
 ---
 
-## AI Generation Pattern (Vercel AI SDK + OpenRouter)
+## AI Generation Pattern
 
-All AI generation should follow this pattern. **All model config lives in `provider.ts`.**
+All AI generation should follow this pattern:
 
 ```typescript
-// 1. Import from Vercel AI SDK + centralized provider
-import { generateText, streamText, generateObject } from 'ai';
-import { model, getModel } from '@/lib/ai/provider';  // <-- SINGLE SOURCE
-
-// 2. Define prompt template
+// 1. Define prompt template
 const PROMPT = `...{{placeholder}}...`;
 
-// 3. Create typed service function
+// 2. Create typed service function
 async function generateX(input: InputType): Promise<OutputType> {
   const prompt = PROMPT.replace('{{placeholder}}', input.value);
   
-  const { text } = await generateText({
-    model,  // Uses DEFAULT_MODEL from provider.ts
-    prompt,
-    maxTokens: 2000,
+  const response = await anthropic.messages.create({
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 2000,
+    messages: [{ role: 'user', content: prompt }],
   });
   
-  return parseResponse(text);
+  return parseResponse(response);
 }
 
-// 4. For streaming responses (scripts, long content)
-async function streamX(input: InputType) {
-  const result = streamText({
-    model,  // Uses DEFAULT_MODEL from provider.ts
-    prompt: buildPrompt(input),
-    maxTokens: 4000,
-  });
-  
-  return result.toDataStreamResponse();
-}
-
-// 5. Expose via API route
+// 3. Expose via API route
 export async function POST(req: Request) {
   const user = await getAuthUser();
   if (!user) return unauthorizedResponse();
@@ -192,38 +156,6 @@ export async function POST(req: Request) {
   return NextResponse.json(result);
 }
 ```
-
-### Provider Setup (lib/ai/provider.ts) - SINGLE SOURCE OF TRUTH
-
-```typescript
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
-
-export const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
-});
-
-// ============================================
-// MODEL CONFIGURATION - CHANGE HERE ONLY
-// ============================================
-export const DEFAULT_MODEL = 'openai/gpt-oss-120b:free';
-
-// Available models (switch DEFAULT_MODEL to any of these)
-export const MODELS = {
-  free: 'openai/gpt-oss-120b:free',        // Default - Free tier
-  claude: 'anthropic/claude-sonnet-4-20250514',
-  gpt4: 'openai/gpt-4o',
-  gemini: 'google/gemini-2.0-flash-001',
-};
-
-// Helper to get model instance
-export const getModel = (modelId?: string) => 
-  openrouter(modelId ?? DEFAULT_MODEL);
-
-// Default model instance (import this everywhere)
-export const model = openrouter(DEFAULT_MODEL);
-```
-
-**To switch models globally:** Just change `DEFAULT_MODEL` in `provider.ts`. All generation will use the new model.
 
 ---
 

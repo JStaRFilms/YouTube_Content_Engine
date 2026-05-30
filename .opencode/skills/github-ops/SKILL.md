@@ -29,165 +29,182 @@ gh auth status
 
 ---
 
-## 1. Quick Commands Reference
+## 1. Bulk Issue Sync (publish_issues.ps1)
+
+**Location:** `$env:USERPROFILE\.gemini\antigravity\skills\github-ops\scripts\publish_issues.ps1`
+
+> [!TIP]
+> The script auto-detects the repository from the current working directory. Just `cd` to your project folder before running.
+
+### Features
+| Feature | Description |
+|---------|-------------|
+| **Smart Sync** | Only processes files that changed since last run (uses `.issue-sync-state.json`) |
+| **Auto-Close** | Closes issue when all checkboxes (`- [x]`) are ticked |
+| **Auto-Archive** | Moves completed `.md` files to `closed/` subfolder |
+| **Natural Sort** | Processes Issue_1, Issue_2... Issue_10 (not 1, 10, 11) |
+| **Date Sync** | Sets Start/Target dates on GitHub Projects |
+
+### Required Flags
+
+| Flag | Required? | Description |
+|------|-----------|-------------|
+| (none) | - | Creates new issues only (skips existing) |
+| `-Update` | For sync | Updates existing issues |
+| `-AutoArchive` | Optional | Moves completed issues to `closed/` folder |
+| `-DryRun` | Optional | Preview mode - no changes made |
+| `-Force` | Optional | Bypass change detection, sync all files |
+
+### Project Date Sync Flags (ALL required with -SyncDates)
+
+| Flag | Description | How to Get |
+|------|-------------|------------|
+| `-SyncDates` | Enable date sync | Just add the flag |
+| `-ProjectNumber` | Project board number | `gh project list --owner USERNAME` |
+| `-ProjectId` | Project node ID | See below |
+| `-StartDateFieldId` | Start Date field ID | See below |
+| `-TargetDateFieldId` | Target Date field ID | See below |
+
+### How to Get Project IDs
+
+```powershell
+# 1. List projects to get project number
+gh project list --owner USERNAME
+
+# 2. Get field IDs (replace NUMBER with project number)
+gh project field-list NUMBER --owner USERNAME --format json
+```
+
+Look for "Start Date" and "Target Date" in the JSON output. If they don't exist:
+```bash
+gh project field-create NUMBER --owner USERNAME --name "Start Date" --data-type DATE
+gh project field-create NUMBER --owner USERNAME --name "Target Date" --data-type DATE
+```
+
+### Agent Protocol: Before Running This Script
+
+**ALWAYS ask the user:**
+
+1. "Do you want to sync to a GitHub Project with dates?" 
+   - If YES → Need all project IDs
+   - If NO → Skip `-SyncDates` flag
+
+2. "Should completed issues be archived to a `closed/` subfolder?"
+   - If YES → Add `-AutoArchive`
+
+3. "First run or update existing?"
+   - First run → No flags needed (or just `-AutoArchive`)
+   - Update → Add `-Update`
+
+**ALWAYS run with `-DryRun` first** to preview changes.
+
+### Example Commands
+
+```powershell
+# Basic: Create new issues only
+powershell -ExecutionPolicy Bypass -File ~/.gemini/antigravity/skills/github-ops/scripts/publish_issues.ps1
+
+# Dry run preview
+powershell -ExecutionPolicy Bypass -File ~/.gemini/antigravity/skills/github-ops/scripts/publish_issues.ps1 -Update -DryRun
+
+# Update + archive completed
+powershell -ExecutionPolicy Bypass -File ~/.gemini/antigravity/skills/github-ops/scripts/publish_issues.ps1 -Update -AutoArchive
+
+# Full sync with project dates
+powershell -ExecutionPolicy Bypass -File ~/.gemini/antigravity/skills/github-ops/scripts/publish_issues.ps1 `
+    -Update -AutoArchive -SyncDates `
+    -ProjectNumber 7 `
+    -ProjectId "PVT_xxx" `
+    -StartDateFieldId "PVTF_xxx" `
+    -TargetDateFieldId "PVTF_yyy"
+```
+
+---
+
+## 2. Bulk Add Issues to Project
+
+To quickly add all existing issues to a project (faster than using the sync script):
+
+```powershell
+# Get issue numbers first
+$issues = gh issue list --repo OWNER/REPO --state all --limit 500 --json number | ConvertFrom-Json
+
+# Add each to project
+$issues | ForEach-Object { 
+    gh project item-add PROJECT_NUMBER --owner OWNER --url "https://github.com/OWNER/REPO/issues/$($_.number)"
+}
+```
+
+---
+
+## 3. Quick Commands Reference
 
 | Task | Command |
 |------|---------|
 | List issues | `gh issue list` |
 | Create issue | `gh issue create --title "X" --body "Y" --label "bug"` |
 | Close issue | `gh issue close 42 --comment "Fixed"` |
+| Delete issue | `gh issue delete 42 --yes` |
 | List labels | `gh label list` |
 | Create label | `gh label create "priority:high" --color "FF0000"` |
 | List projects | `gh project list --owner OWNER` |
-| View repo | `gh repo view --json owner,name,url` |
+| Get project fields | `gh project field-list NUMBER --owner OWNER --format json` |
+| Add to project | `gh project item-add NUMBER --owner OWNER --url ISSUE_URL` |
 
 ---
 
-## 2. Bulk Issue Sync (from Markdown)
+## 4. Supported Issue Markdown Formats
 
-When the user has a folder like `docs/issues/` with pre-written issue specs:
-
-### Supported Formats
-
-The script supports **two formats** for issue metadata:
-
-#### Format A: YAML Frontmatter (Recommended)
-
+### Format A: YAML Frontmatter (Recommended)
 ```markdown
 ---
 title: "[Feature] Clear Issue Title"
-labels: enhancement, priority:high, module-name
+labels: enhancement, priority-high, module-name
 ---
-
-## User Story
-As a [user], I want [feature], so that [benefit].
-
-## Proposed Solution
-Technical approach...
 
 ## Acceptance Criteria
 - [ ] AC1
 - [ ] AC2
 ```
 
-#### Format B: Markdown Headers (Legacy)
-
+### Format B: Bold Markdown
 ```markdown
-# GitHub Issue: FR-001 Feature Name
+**Title:** [Feature] Clear Issue Title
+**Labels:** `enhancement`, `priority-high`
 
+## Acceptance Criteria
+- [ ] AC1
+```
+
+### Format C: Markdown Headers
+```markdown
 ## Title
 [Feature] Clear Issue Title
 
 ## Labels
-`enhancement`, `priority:high`, `module-name`
-
-## User Story
-As a [user], I want [feature], so that [benefit].
+`enhancement`, `priority-high`
 ```
-
-### PowerShell Sync Script
-
-See: [publish_issues.ps1](file:///C:/Users/johno/.gemini/antigravity/skills/github-ops/scripts/publish_issues.ps1)
-
-**Modes:**
-| Flag | Behavior |
-|------|----------|
-| (default) | Skip if issue with same title exists |
-| `-Update` | Update existing issue body instead of skipping |
-| `-DryRun` | Preview without making changes |
-
-```powershell
-# Dry run (always do this first)
-powershell -ExecutionPolicy Bypass -File scripts/publish_issues.ps1 -DryRun
-
-# Create new issues only (skip existing)
-powershell -ExecutionPolicy Bypass -File scripts/publish_issues.ps1
-
-# Sync local changes back to GitHub
-powershell -ExecutionPolicy Bypass -File scripts/publish_issues.ps1 -Update
-```
-
-> [!TIP]
-> After ticking checkboxes in your local `.md` files, run with `-Update` to sync progress to GitHub.
 
 ---
 
-## 3. Smart Ops Scripts
-
-Full-featured automation scripts for daily GitHub workflow.
-
-### Features
-- `start` — Scan open issues and project items
-- `complete` — List issues ready for closure
-- `create` — Create issue with auto-dates (start/target)
-- `close` — Close issue with comment
-- `progress` — Move project item to "In Progress"
-- `done` — Move project item to "Done"
-
-### Templates
-
-| Script | Location |
-|--------|----------|
-| PowerShell | [smart-ops.ps1](file:///C:/Users/johno/.gemini/antigravity/skills/github-ops/scripts/smart-ops.ps1) |
-| Bash | [smart-ops.sh](file:///C:/Users/johno/.gemini/antigravity/skills/github-ops/scripts/smart-ops.sh) |
-
-### Configuration Variables
-
-When generating scripts, replace these placeholders:
-
-| Placeholder | Source |
-|-------------|--------|
-| `{{OWNER}}` | `gh repo view --json owner -q .owner.login` |
-| `{{REPO}}` | `gh repo view --json name -q .name` |
-| `{{PROJECT_NUMBER}}` | `gh project list --owner OWNER` |
-| `{{PROJECT_ID}}` | `gh project field-list NUM --owner OWNER --format json` |
-| `{{STATUS_FIELD_ID}}` | Parse from field-list JSON |
-| `{{TODO_OPTION_ID}}` | Parse Status field options |
-| `{{IN_PROGRESS_OPTION_ID}}` | Parse Status field options |
-| `{{DONE_OPTION_ID}}` | Parse Status field options |
-
----
-
-## 4. Label System Setup
-
-Recommended label taxonomy:
+## 5. Label System Setup
 
 ```bash
-# Type
-gh label create "type:feature" --color "0e8a16" --description "New feature"
-gh label create "type:bug" --color "d73a4a" --description "Bug fix"
-gh label create "type:refactor" --color "a2eeef" --description "Code improvement"
-
 # Priority
-gh label create "priority:critical" --color "b60205" --description "P0 - Drop everything"
-gh label create "priority:high" --color "d93f0b" --description "P1 - This sprint"
-gh label create "priority:medium" --color "fbca04" --description "P2 - Next sprint"
-gh label create "priority:low" --color "0e8a16" --description "P3 - Backlog"
+gh label create "priority-critical" --color "b60205"
+gh label create "priority-high" --color "d93f0b"
+gh label create "priority-medium" --color "fbca04"
+gh label create "priority-low" --color "0e8a16"
 
-# Status (if not using Projects)
-gh label create "status:blocked" --color "000000" --description "Waiting on external"
-gh label create "status:needs-review" --color "5319e7" --description "Ready for review"
+# Type
+gh label create "type-feature" --color "0e8a16"
+gh label create "type-bug" --color "d73a4a"
+gh label create "type-refactor" --color "a2eeef"
+
+# Scope
+gh label create "MUS" --color "5319e7" --description "Minimum Usable Scope"
+gh label create "future-scope" --color "bfdadc"
 ```
-
----
-
-## 5. AI Agent Protocol
-
-### For Bulk Issue Sync
-1. `gh auth status` — Verify authentication
-2. `ls docs/issues/` — Confirm files exist
-3. View one file to verify format
-4. Run with `-DryRun` first
-5. Execute for real
-6. `gh issue list` — Verify creation
-
-### For Smart Ops Setup
-1. Detect OS (PowerShell vs Bash)
-2. `gh repo view` — Get owner/repo
-3. Ask user: "Enable GitHub Projects integration? (y/N)"
-4. If yes, fetch project field IDs
-5. Generate script with replaced placeholders
-6. Test with `start` command
 
 ---
 
@@ -195,8 +212,9 @@ gh label create "status:needs-review" --color "5319e7" --description "Ready for 
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
-| `could not add label: 'X' not found` | Label doesn't exist | Use `Ensure-Label` function |
-| `gh: command not found` | CLI not installed | Install with `winget` or `brew` |
-| `no open issues` | Wrong repo context | Run `gh repo view` to verify |
-| `authentication required` | Not logged in | Run `gh auth login` |
-| Project commands fail | Wrong project number | Verify with `gh project list` |
+| `gh: command not found` | CLI not installed | `winget install GitHub.cli` |
+| `authentication required` | Not logged in | `gh auth login` |
+| Quote errors in titles | Special chars | Script auto-replaces `"` with `'` |
+| "No files changed" | Already synced | Use `-Force` flag |
+| Project commands fail | Wrong IDs | Run `gh project field-list` |
+| Rate limiting | Too many API calls | Wait or use `-DryRun` |

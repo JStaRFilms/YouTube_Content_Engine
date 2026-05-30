@@ -1,154 +1,77 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-generator client {
-  provider = "prisma-client-js"
-}
-
-// ============================================
-// BETTER AUTH MODELS (Required by the library)
-// ============================================
-
 model User {
   id            String    @id @default(cuid())
   email         String    @unique
-  emailVerified Boolean   @default(false)
   name          String?
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-
-  // Relations
-  sessions      Session[]
-  accounts      Account[]
+  avatar        String?
   subscription  Subscription?
   projects      Project[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 }
-
-model Session {
-  id        String   @id @default(cuid())
-  userId    String
-  token     String   @unique
-  expiresAt DateTime
-  ipAddress String?
-  userAgent String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model Account {
-  id                    String    @id @default(cuid())
-  userId                String
-  accountId             String
-  providerId            String
-  accessToken           String?
-  refreshToken          String?
-  accessTokenExpiresAt  DateTime?
-  refreshTokenExpiresAt DateTime?
-  scope                 String?
-  idToken               String?
-  password              String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([providerId, accountId])
-}
-
-model Verification {
-  id         String   @id @default(cuid())
-  identifier String
-  value      String
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  @@unique([identifier, value])
-}
-
-// ============================================
-// APPLICATION MODELS
-// ============================================
 
 model Subscription {
-  id                 String    @id @default(cuid())
-  userId             String    @unique
-  plan               Plan      @default(FREE)
-  
-  // Paystack fields (NOT Stripe - per PRD tech stack)
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+  plan            String   @default("FREE") // Changed enum to String for SQLite compatibility simplicity or keep enum if supported
   paystackCustomerId String?
-  paystackSubCode    String?   // Subscription code from Paystack
-  paystackEmailToken String?   // For managing subscription
-  
-  currentPeriodStart DateTime?
-  currentPeriodEnd   DateTime?
-  status             SubStatus @default(ACTIVE)
-  
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paystackSubCode    String?
+  currentPeriodEnd DateTime?
+  createdAt       DateTime @default(now())
 }
 
-enum Plan {
-  FREE      // 1 project/month
-  PRO       // 10 projects/month - $29/mo
-  AGENCY    // Unlimited - $99/mo
-}
-
-enum SubStatus {
-  ACTIVE
-  CANCELLED
-  PAST_DUE
-  TRIALING
-}
+// Emulating enums as Strings or managing them in code for SQLite
+// In a real Postgres setup, these would be enums
+// enum Plan {
+//   FREE
+//   PRO
+//   AGENCY
+// }
 
 model Project {
-  id           String        @id @default(cuid())
-  userId       String
-  title        String
-  niche        String?
-  status       ProjectStatus @default(DRAFT)
-  currentPhase Phase         @default(STRATEGY)
-
-  // ============================================
-  // PHASE OUTPUTS - Stored as JSON blobs
-  // Each phase has a specific schema (see below)
-  // ============================================
-  strategyData     Json?  // StrategyOutput type
-  packagingData    Json?  // PackagingOutput type
-  scriptingData    Json?  // ScriptingOutput type
-  shortsData       Json?  // ShortsOutput type
-  productionData   Json?  // ProductionOutput type
-  distributionData Json?  // DistributionOutput type
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-  @@index([userId, createdAt])
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  niche       String?
+  status      String @default("DRAFT") // ProjectStatus
+  currentPhase String    @default("STRATEGY") // Phase
+  
+  // Phase outputs stored as JSON
+  strategyOutput    String? // Json in Postgres, String in SQLite
+  packagingOutput   String?
+  scriptingOutput   String?
+  shortsOutput      String?
+  productionOutput  String?
+  distributionOutput String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
-enum ProjectStatus {
-  DRAFT       // Just created, no content yet
-  IN_PROGRESS // User is actively working on phases
-  COMPLETED   // All phases done
-  ARCHIVED    // User archived it
-}
+// enum ProjectStatus {
+//   DRAFT
+//   IN_PROGRESS
+//   COMPLETED
+//   ARCHIVED
+// }
 
-enum Phase {
-  STRATEGY     // Phase 1: Topic research & validation
-  PACKAGING    // Phase 2: Title & thumbnail
-  SCRIPTING    // Phase 3: Full script
-  SHORTS       // Phase 3.5: Shorts scripts
-  PRODUCTION   // Phase 4: Filming & editing plan
-  DISTRIBUTION // Phase 5: SEO & posting schedule
-}
+// enum Phase {
+//   STRATEGY
+//   PACKAGING
+//   SCRIPTING
+//   SHORTS
+//   PRODUCTION
+//   DISTRIBUTION
+// }

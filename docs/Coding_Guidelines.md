@@ -1,7 +1,7 @@
 # YouTube Content Engine - Coding Guidelines
 
 > **Project:** YouTube Content Engine (YCE)
-> **Tech Stack:** Next.js 14, TypeScript, Tailwind, Prisma, Neon, Better Auth, Paystack, Vercel AI SDK + OpenRouter
+> **Tech Stack:** Next.js 14, TypeScript, Tailwind, Prisma, Neon, Better Auth, Paystack, OpenRouter + Vercel AI SDK
 
 ---
 
@@ -52,9 +52,9 @@ youtube-content-engine/
 │   │       └── phases/
 │   ├── lib/
 │   │   ├── db.ts               # Prisma client
-│   │   ├── auth.ts             # Better Auth config
-│   │   ├── stripe.ts           # Stripe config
+│   │   ├── paystack.ts          # Paystack config
 │   │   └── ai/                 # AI generation logic
+│   │       ├── provider.ts     # Universal model config
 │   │       ├── prompts/        # Prompt templates
 │   │       ├── strategy.ts
 │   │       ├── packaging.ts
@@ -188,38 +188,32 @@ export async function createProject(userId: string, data: ProjectCreateInput) {
 
 ---
 
-## AI Generation Pattern (Vercel AI SDK + OpenRouter)
+## AI Generation Pattern
 
-### Provider Setup (SINGLE SOURCE OF TRUTH)
-All AI configuration lives in one file. **Never hardcode model strings elsewhere.**
+### Universal Provider Configuration
+Configure all AI models in a single file for easy swapping.
 
 ```tsx
 // src/lib/ai/provider.ts
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
 
 export const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
+  apiKey: process.env.OPENROUTER_API_KEY!,
 });
 
-// ============================================
-// MODEL CONFIGURATION - CHANGE HERE ONLY
-// ============================================
-export const DEFAULT_MODEL = 'openai/gpt-oss-120b:free';
-
-// Available models (switch DEFAULT_MODEL to any of these)
-export const MODELS = {
-  free: 'openai/gpt-oss-120b:free',        // Default - Free tier
-  claude: 'anthropic/claude-sonnet-4-20250514',
-  gpt4: 'openai/gpt-4o',
-  gemini: 'google/gemini-2.0-flash-001',
+// Model configuration - easy to swap
+export const models = {
+  // Default model for most generation
+  default: openrouter('openai/gpt-oss-120b'),
+  
+  // Specific models for specific tasks (future flexibility)
+  titles: openrouter('openai/gpt-oss-120b'),
+  scripts: openrouter('openai/gpt-oss-120b'),
+  thumbnails: openrouter('openai/gpt-oss-120b'),
+  
+  // Fast model for simple tasks
+  fast: openrouter('openai/gpt-4o-mini'),
 } as const;
-
-// Helper to get model instance
-export const getModel = (modelId?: string) => 
-  openrouter(modelId ?? DEFAULT_MODEL);
-
-// Default model instance (use this everywhere)
-export const model = openrouter(DEFAULT_MODEL);
 ```
 
 ### Prompt Templates
@@ -243,13 +237,13 @@ Output as JSON array:
 `;
 ```
 
-### Generation Service (generateText)
-Use `generateText` for single-response AI calls. **Always import `model` from provider.ts.**
+### Generation Service with Vercel AI SDK
+Use `generateText` or `streamText` from Vercel AI SDK.
 
 ```tsx
 // src/lib/ai/packaging.ts
 import { generateText } from 'ai';
-import { model } from './provider';  // <-- Single import point
+import { models } from './provider';
 import { TITLE_GENERATION_PROMPT } from './prompts/titles';
 
 interface TitleOption {
@@ -269,64 +263,31 @@ export async function generateTitles(
     .replace('{{avatar}}', JSON.stringify(avatar));
 
   const { text } = await generateText({
-    model,  // Uses DEFAULT_MODEL from provider.ts
+    model: models.titles,
     prompt,
-    maxTokens: 2000,
   });
 
   return JSON.parse(text) as TitleOption[];
 }
 ```
 
-### Streaming Generation (streamText)
-Use `streamText` for real-time streaming responses.
+### Streaming for Long Content
+Use streaming for script generation (better UX).
 
 ```tsx
-// src/app/api/generate/script/route.ts
+// src/lib/ai/scripting.ts
 import { streamText } from 'ai';
-import { model } from '@/lib/ai/provider';  // <-- Single import point
+import { models } from './provider';
 
-export async function POST(req: Request) {
-  const user = await getAuthUser();
-  if (!user) return unauthorizedResponse();
-
-  const { topic, avatar, structure } = await req.json();
-
-  const result = streamText({
-    model,  // Uses DEFAULT_MODEL from provider.ts
-    prompt: buildScriptPrompt(topic, avatar, structure),
-    maxTokens: 4000,
+export async function streamScript(prompt: string) {
+  const result = await streamText({
+    model: models.scripts,
+    prompt,
   });
 
-  return result.toDataStreamResponse();
+  return result.toTextStreamResponse();
 }
 ```
-
-### Structured Output (generateObject)
-Use `generateObject` with Zod schemas for typed responses.
-
-```tsx
-// src/lib/ai/strategy.ts
-import { generateObject } from 'ai';
-import { model } from './provider';  // <-- Single import point
-import { z } from 'zod';
-
-const TopicAnalysisSchema = z.object({
-  validatedTopic: z.string(),
-  demandScore: z.number().min(0).max(100),
-  competitionLevel: z.enum(['low', 'medium', 'high']),
-  recommendations: z.array(z.string()),
-});
-
-export async function analyzeTopicDemand(topic: string, niche: string) {
-  const { object } = await generateObject({
-    model,  // Uses DEFAULT_MODEL from provider.ts
-    schema: TopicAnalysisSchema,
-    prompt: `Analyze topic demand for "${topic}" in the ${niche} niche...`,
-  });
-
-  return object;
-}
 ```
 
 ---
@@ -352,8 +313,8 @@ model Subscription {
   userId          String   @unique
   user            User     @relation(fields: [userId], references: [id])
   plan            Plan     @default(FREE)
-  stripeCustomerId String?
-  stripeSubId     String?
+  paystackCustomerId String?
+  paystackSubCode    String?
   currentPeriodEnd DateTime?
   createdAt       DateTime @default(now())
 }
@@ -529,22 +490,11 @@ export function PhaseCard({ phase, status, onClick }: PhaseCardProps) {
 
 ```env
 # .env.local
-
-# Database
 DATABASE_URL=postgresql://...
-
-# AI Provider (OpenRouter - provides access to Claude, GPT-4, Gemini, etc.)
-OPENROUTER_API_KEY=sk-or-...
-
-# Payments (Paystack)
+OPENROUTER_API_KEY=sk-or-v1-...
 PAYSTACK_SECRET_KEY=sk_live_...
 PAYSTACK_PUBLIC_KEY=pk_live_...
-PAYSTACK_WEBHOOK_SECRET=...
-
-# Auth
 BETTER_AUTH_SECRET=...
-
-# App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 

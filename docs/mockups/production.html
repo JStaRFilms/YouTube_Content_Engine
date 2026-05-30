@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCE - Production Phase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f1', 100: '#ffdfdf', 200: '#ffc5c5', 300: '#ff9d9d', 400: '#ff6464',
+                            500: '#ff0000', 600: '#dd0000', 700: '#b90000', 800: '#990909', 900: '#7f0e0e',
+                        },
+                        slate: { 850: '#1e293b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
+                    },
+                    animation: { 'bounce-short': 'bounce 0.5s infinite' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Roboto', sans-serif; }
+        .hover-bounce { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-bounce:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-20 lg:w-64 bg-slate-900 text-white fixed h-full flex flex-col transition-all z-20">
+        <div class="h-16 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-800">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white shrink-0">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </div>
+            <span class="ml-3 font-bold text-lg hidden lg:block">Content<span class="text-primary-500">Engine</span></span>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <a href="strategy.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="brain-circuit" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">1. Strategy</span>
+            </a>
+            <a href="packaging.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">2. Packaging</span>
+            </a>
+            <a href="scripting.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="file-text" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3. Scripting</span>
+            </a>
+            <a href="shorts.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="smartphone" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">3.5 Shorts</span>
+            </a>
+            <a href="production.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 bg-primary-600 text-white border-l-4 border-white lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="camera" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">4. Production</span>
+            </a>
+            <a href="distribution.html" class="flex items-center gap-3 px-3 lg:px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-transparent lg:mx-2 rounded-r-xl transition-colors group">
+                <i data-lucide="share-2" class="w-5 h-5 shrink-0"></i>
+                <span class="font-medium hidden lg:block">5. Distribution</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-20 lg:ml-64 flex-1">
+        
+        <header class="h-16 bg-white border-b flex items-center justify-between px-8 sticky top-0 z-10">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Production Plan</h1>
+                <p class="text-xs text-slate-500">React Performance Guide 2026</p>
+            </div>
+            <div class="flex items-center gap-3">
+                 <button class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-bold py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Export PDF
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Pre-Filming Checklist -->
+                <div class="lg:col-span-1 space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="clipboard-check" class="w-5 h-5 text-primary-600"></i> Pre-Flight Check
+                    </h2>
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-slate-500 tracking-wide">Essential</span>
+                            <span class="text-xs font-medium text-slate-400">0/5 Checked</span>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            <label class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-primary-600 rounded border-slate-300 focus:ring-primary-500">
+                                <span class="text-sm font-medium text-slate-700">Audio Check (No Echo)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-primary-600 rounded border-slate-300 focus:ring-primary-500">
+                                <span class="text-sm font-medium text-slate-700">Key Light @ 45 Degrees</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-primary-600 rounded border-slate-300 focus:ring-primary-500">
+                                <span class="text-sm font-medium text-slate-700">Camera Focus Locked</span>
+                            </label>
+                             <label class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-primary-600 rounded border-slate-300 focus:ring-primary-500">
+                                <span class="text-sm font-medium text-slate-700">Batteries Charged</span>
+                            </label>
+                             <label class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-primary-600 rounded border-slate-300 focus:ring-primary-500">
+                                <span class="text-sm font-medium text-slate-700">SD Card Formatted</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Plan -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="scissors" class="w-5 h-5 text-primary-600"></i> Edit Rotation
+                    </h2>
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-100">
+                                <tr>
+                                    <th class="px-6 py-3 font-bold text-slate-500 uppercase tracking-wider">Time</th>
+                                    <th class="px-6 py-3 font-bold text-slate-500 uppercase tracking-wider">Section</th>
+                                    <th class="px-6 py-3 font-bold text-slate-500 uppercase tracking-wider">Visual</th>
+                                    <th class="px-6 py-3 font-bold text-slate-500 uppercase tracking-wider">Audio / SFX</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="px-6 py-4 font-mono text-slate-400">0:00</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">Hook</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">Talking Head</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">No Music. Silence.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-mono text-slate-400">0:15</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">Intro</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">B-Roll / Code</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Start Low-Fi Beat. <span class="font-bold text-slate-800">Whoosh SFX</span></td>
+                                </tr>
+                                 <tr>
+                                    <td class="px-6 py-4 font-mono text-slate-400">0:45</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">Problem</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800">Animation</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">Deep Impact SFX.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex justify-end pt-8 border-t border-slate-200">
+                <a href="distribution.html" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-primary-200 hover-bounce transition-all flex items-center gap-2">
+                    Next: Distribution Phase <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
