@@ -1,0 +1,27 @@
+{
+  "name": "youtube-content-engine-clean",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.33.2",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.4",
+    "tailwindcss": "3.4.13",
+    "typescript": "5.8.3"
+  }
+}
