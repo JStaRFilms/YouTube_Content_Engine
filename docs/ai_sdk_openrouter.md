@@ -23,9 +23,21 @@ OPENROUTER_APP_URL="https://local.youtube-content-engine"
 
 1. Add the env vars above to `.env.local`.
 2. Restart the Next.js dev server or any terminal running tests/builds.
-3. Run `pnpm test` to execute the keyless-safe OpenRouter smoke test.
-4. If `OPENROUTER_API_KEY` is present, the smoke test performs a tiny live generation.
+3. Run `pnpm ai:smoke` to load `.env.local` and perform a tiny live generation.
+4. `pnpm test` is intentionally keyless-safe and reads only the process environment, not `.env.local`; if you want the live test path through `pnpm test`, set `OPENROUTER_API_KEY` in the shell first.
 5. Keep the current mocked UI flow as-is; this foundation is for later phase-runner wiring.
+
+## Commands
+
+```bash
+pnpm ai:smoke
+```
+
+Expected live response includes:
+
+```text
+OPENROUTER_SMOKE_OK
+```
 
 ## Current boundary
 
