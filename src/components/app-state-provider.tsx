@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { runMockPhase } from '@/lib/domain/mock-phase-runner';
 import { buildPhaseDocumentReferences } from '@/lib/domain/mock-fixtures';
+import { livePhaseRunRequestSchema } from '@/lib/domain/live-phase-runner';
 import {
   type AiRunLog,
   type Artifact,
@@ -22,6 +23,7 @@ import {
 import { appStateSchema, buildSeedState, type AppState } from '@/lib/persistence/app-state';
 
 const STORAGE_KEY = 'takomi-build-005-state';
+const GENERATION_MODE_KEY = 'takomi-build-009-generation-mode';
 
 type CreateIdeaInput = {
   title: string;
@@ -44,16 +46,23 @@ type ChannelInput = Pick<Channel, 'name' | 'niche' | 'audience' | 'tone' | 'offe
   competitors: string[];
 };
 
+type GenerationMode = 'mocked' | 'live';
+
 type AppStateContextValue = {
   state: AppState;
   activeIdea: Idea | null;
   isHydrated: boolean;
+  generationMode: GenerationMode;
+  lastRunError: string | null;
+  runningPhase: { ideaId: string; phase: YouTubePipelinePhase; mode: GenerationMode } | null;
+  setGenerationMode: (mode: GenerationMode) => void;
+  clearRunError: () => void;
   setSelectedIdeaId: (ideaId: string) => void;
   updateChannel: (input: ChannelInput) => void;
   createIdea: (input: CreateIdeaInput) => Idea;
   updateIdea: (ideaId: string, patch: Partial<Pick<Idea, 'title' | 'summary' | 'hypothesis'>>) => void;
   addEvidence: (input: AddEvidenceInput) => void;
-  runPhase: (ideaId: string, phase: YouTubePipelinePhase) => void;
+  runPhase: (ideaId: string, phase: YouTubePipelinePhase) => Promise<void>;
   approvePhase: (ideaId: string, phase: YouTubePipelinePhase) => void;
   skipPhase: (ideaId: string, phase: YouTubePipelinePhase, reason: { code: SkipReasonCode; detail: string }) => void;
   getIdeaEvidence: (ideaId: string) => Evidence[];
@@ -119,6 +128,9 @@ async function saveRemoteState(state: AppState): Promise<boolean> {
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(buildSeedState);
   const [hydrated, setHydrated] = useState(false);
+  const [generationMode, setGenerationModeState] = useState<GenerationMode>('mocked');
+  const [lastRunError, setLastRunError] = useState<string | null>(null);
+  const [runningPhase, setRunningPhase] = useState<{ ideaId: string; phase: YouTubePipelinePhase; mode: GenerationMode } | null>(null);
   const hasLoadedInitialState = useRef(false);
 
   useEffect(() => {
@@ -141,6 +153,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         if (localState) setState(normalizeState(localState));
       } finally {
         if (!active) return;
+        const storedMode = window.localStorage.getItem(GENERATION_MODE_KEY);
+        if (storedMode === 'live' || storedMode === 'mocked') {
+          setGenerationModeState(storedMode);
+        }
         hasLoadedInitialState.current = true;
         setHydrated(true);
       }
@@ -156,9 +172,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(GENERATION_MODE_KEY, generationMode);
     if (!hasLoadedInitialState.current) return;
     void saveRemoteState(state);
-  }, [hydrated, state]);
+  }, [hydrated, state, generationMode]);
 
   const value = useMemo<AppStateContextValue>(() => {
     const activeIdea = state.ideas.find((idea) => idea.id === state.selectedIdeaId) ?? state.ideas[0] ?? null;
@@ -172,6 +189,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       state,
       activeIdea,
       isHydrated: hydrated,
+      generationMode,
+      lastRunError,
+      runningPhase,
+      setGenerationMode: (mode) => {
+        setLastRunError(null);
+        setGenerationModeState(mode);
+      },
+      clearRunError: () => setLastRunError(null),
       setSelectedIdeaId: (ideaId) =>
         setState((current) => (current.selectedIdeaId === ideaId ? current : { ...current, selectedIdeaId: ideaId })),
       updateChannel: (input) =>
@@ -238,75 +263,36 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           };
           return { ...current, evidences: [item, ...current.evidences] };
         }),
-      runPhase: (ideaId, phase) =>
-        setState((current) => {
-          const idea = current.ideas.find((item) => item.id === ideaId);
-          if (!idea) return current;
-          const ideaEvidence = current.evidences.filter((item) => item.ideaId === ideaId);
-          const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
-          if (!phaseRun) return current;
-          const requestedAt = now();
-          const strategyRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'strategy');
-          if (phase === 'packaging' && !['approved', 'skipped'].includes(strategyRun?.status ?? '')) return current;
-          const readinessInputs = phase === 'strategy' ? ['channelProfile', 'ideaHypothesis'] : ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief'];
-          const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
-          const response = runMockPhase({
-            id: slugId(`ai-${phase}`),
-            ideaId,
-            phase,
-            promptVersion: 'build-005-mock-v1',
-            provider: 'mocked-local-runner',
-            model: 'mock-phase-runner',
-            documentReferences: buildPhaseDocumentReferences(phase),
-            evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
-            toolRuns: [{ id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' }],
-            approvalStatus: 'pending',
-            requestedAt,
-          });
-          const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
-          const artifact: Artifact = {
-            ...response.artifact,
-            id: slugId(`artifact-${phase}`),
-            version,
-            title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : `Phase 2 Packaging Brief v${version}`,
-            content:
-              phase === 'strategy'
-                ? [
-                    `Strategic Angle`,
-                    '',
-                    `Build the topic around ${idea.title} with explicit channel fit, clear audience stakes, and proof from attached evidence.`,
-                    '',
-                    `Hook Angle`,
-                    '',
-                    `Lead with the cost of ignoring the topic, then show the mechanism and promise a practical fix or framework.`,
-                    '',
-                    `Viewer Stakes`,
-                    '',
-                    `Without acting on this insight, viewers risk staying behind faster-moving creators in the niche.`,
-                    '',
-                    `Provenance`,
-                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
-                  ].join('\n')
-                : [
-                    `Winning Title`,
-                    '',
-                    `${idea.title}`,
-                    '',
-                    `Alternate Titles`,
-                    '- Why this topic matters right now',
-                    '- The hidden cost of ignoring this shift',
-                    '- The practical creator playbook for this topic',
-                    '',
-                    `Thumbnail Brief`,
-                    '',
-                    'Dark, high-contrast composition with one sharp promise and one visual tension point.',
-                    '',
-                    `Provenance`,
-                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
-                  ].join('\n'),
-            createdAt: requestedAt,
-          };
-          const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };
+      runPhase: async (ideaId, phase) => {
+        if (runningPhase) return;
+        setLastRunError(null);
+        setRunningPhase({ ideaId, phase, mode: generationMode });
+
+        const current = state;
+        const idea = current.ideas.find((item) => item.id === ideaId);
+        if (!idea) {
+          setRunningPhase(null);
+          return;
+        }
+        const ideaEvidence = current.evidences.filter((item) => item.ideaId === ideaId);
+        const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
+        if (!phaseRun) {
+          setRunningPhase(null);
+          return;
+        }
+        const requestedAt = now();
+        const strategyRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'strategy');
+        if (phase === 'packaging' && !['approved', 'skipped'].includes(strategyRun?.status ?? '')) {
+          setRunningPhase(null);
+          return;
+        }
+        const readinessInputs = phase === 'strategy' ? ['channelProfile', 'ideaHypothesis'] : ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief'];
+        const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
+        const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
+        const toolRun = { id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' };
+        const documentReferences = buildPhaseDocumentReferences(phase);
+
+        const applyResult = (artifact: Artifact, aiRun: AiRunLog) => {
           const updatedPhaseRun: PhaseRun = {
             ...phaseRun,
             attempt: phaseRun.attempt + 1,
@@ -317,14 +303,115 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             startedAt: requestedAt,
             completedAt: requestedAt,
           };
-          return {
-            ...current,
-            ideas: current.ideas.map((item) => (item.id === ideaId ? { ...item, currentPhase: phase, jobStatus: 'succeeded', updatedAt: requestedAt } : item)),
-            artifacts: [artifact, ...current.artifacts],
-            aiRuns: [aiRun, ...current.aiRuns],
-            phaseRuns: current.phaseRuns.map((item) => (item.id === phaseRun.id ? updatedPhaseRun : item)),
-          };
-        }),
+
+          setState((snapshot) => ({
+            ...snapshot,
+            ideas: snapshot.ideas.map((item) => (item.id === ideaId ? { ...item, currentPhase: phase, jobStatus: 'succeeded', updatedAt: requestedAt } : item)),
+            artifacts: [artifact, ...snapshot.artifacts],
+            aiRuns: [aiRun, ...snapshot.aiRuns],
+            phaseRuns: snapshot.phaseRuns.map((item) => (item.id === phaseRun.id ? updatedPhaseRun : item)),
+          }));
+        };
+
+        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging')) {
+          try {
+            const payload = livePhaseRunRequestSchema.parse({
+              id: slugId(`ai-${phase}`),
+              idea: {
+                id: idea.id,
+                title: idea.title,
+                summary: idea.summary,
+                hypothesis: idea.hypothesis,
+              },
+              channel: current.channel,
+              phase,
+              promptVersion: 'build-009-live-v1',
+              documentReferences,
+              evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
+              requestedAt,
+              artifactId: slugId(`artifact-${phase}`),
+              artifactVersion: version,
+              toolRun,
+            });
+            const response = await fetch('/api/phase-runner/live', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+              throw new Error(result.error || 'Live AI phase run failed.');
+            }
+
+            applyResult(result.artifact as Artifact, result.aiRun as AiRunLog);
+            setRunningPhase(null);
+            return;
+          } catch (error) {
+            const message = error instanceof Error ? error.message : 'Live AI phase run failed.';
+            setLastRunError(`Live AI unavailable: ${message}. Falling back to mocked generation.`);
+          }
+        }
+
+        const response = runMockPhase({
+          id: slugId(`ai-${phase}`),
+          ideaId,
+          phase,
+          promptVersion: 'build-005-mock-v1',
+          provider: 'mocked-local-runner',
+          model: 'mock-phase-runner',
+          documentReferences,
+          evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
+          toolRuns: [toolRun],
+          approvalStatus: 'pending',
+          requestedAt,
+        });
+        const artifact: Artifact = {
+          ...response.artifact,
+          id: slugId(`artifact-${phase}`),
+          version,
+          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : `Phase 2 Packaging Brief v${version}`,
+          content:
+            phase === 'strategy'
+              ? [
+                  `Strategic Angle`,
+                  '',
+                  `Build the topic around ${idea.title} with explicit channel fit, clear audience stakes, and proof from attached evidence.`,
+                  '',
+                  `Hook Angle`,
+                  '',
+                  `Lead with the cost of ignoring the topic, then show the mechanism and promise a practical fix or framework.`,
+                  '',
+                  `Viewer Stakes`,
+                  '',
+                  `Without acting on this insight, viewers risk staying behind faster-moving creators in the niche.`,
+                  '',
+                  `Provenance`,
+                  ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                ].join('\n')
+              : [
+                  `Winning Title`,
+                  '',
+                  `${idea.title}`,
+                  '',
+                  `Alternate Titles`,
+                  '- Why this topic matters right now',
+                  '- The hidden cost of ignoring this shift',
+                  '- The practical creator playbook for this topic',
+                  '',
+                  `Thumbnail Brief`,
+                  '',
+                  'Dark, high-contrast composition with one sharp promise and one visual tension point.',
+                  '',
+                  `Provenance`,
+                  ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                ].join('\n'),
+          createdAt: requestedAt,
+        };
+        const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };
+        applyResult(artifact, aiRun);
+        setRunningPhase(null);
+      },
       approvePhase: (ideaId, phase) =>
         setState((current) => {
           const completedAt = now();
@@ -388,7 +475,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       getIdeaPhaseRuns,
       getIdeaAiRuns,
     };
-  }, [state, hydrated]);
+  }, [state, hydrated, generationMode, lastRunError, runningPhase]);
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
 }
