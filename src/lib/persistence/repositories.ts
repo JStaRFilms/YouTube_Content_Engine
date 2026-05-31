@@ -119,6 +119,26 @@ export async function createIdea(db: TakomiDb, idea: Idea): Promise<Idea> {
   return parseIdea(row);
 }
 
+export async function upsertIdea(db: TakomiDb, idea: Idea): Promise<Idea> {
+  const [row] = await db.insert(ideas).values({
+    ...idea,
+    createdAt: new Date(idea.createdAt),
+    updatedAt: new Date(idea.updatedAt),
+  }).onConflictDoUpdate({
+    target: ideas.id,
+    set: {
+      channelId: idea.channelId,
+      title: idea.title,
+      summary: idea.summary,
+      hypothesis: idea.hypothesis,
+      currentPhase: idea.currentPhase,
+      jobStatus: idea.jobStatus,
+      updatedAt: new Date(idea.updatedAt),
+    },
+  }).returning();
+  return parseIdea(row);
+}
+
 export async function listIdeasByChannelId(db: TakomiDb, channelId: string): Promise<Idea[]> {
   const rows = await db.query.ideas.findMany({ where: eq(ideas.channelId, channelId), orderBy: [desc(ideas.createdAt)] });
   return rows.map(parseIdea);
@@ -133,6 +153,28 @@ export async function addEvidence(db: TakomiDb, evidence: Evidence): Promise<Evi
   return parseEvidence(row);
 }
 
+export async function upsertEvidence(db: TakomiDb, evidence: Evidence): Promise<Evidence> {
+  const [row] = await db.insert(evidences).values({
+    ...evidence,
+    metadata: evidence.metadata,
+    capturedAt: new Date(evidence.capturedAt),
+  }).onConflictDoUpdate({
+    target: evidences.id,
+    set: {
+      ideaId: evidence.ideaId,
+      phase: evidence.phase,
+      kind: evidence.kind,
+      title: evidence.title,
+      sourceLabel: evidence.sourceLabel,
+      sourceUrl: evidence.sourceUrl,
+      summary: evidence.summary,
+      capturedAt: new Date(evidence.capturedAt),
+      metadata: evidence.metadata,
+    },
+  }).returning();
+  return parseEvidence(row);
+}
+
 export async function listEvidenceByIdeaId(db: TakomiDb, ideaId: string): Promise<Evidence[]> {
   const rows = await db.query.evidences.findMany({ where: eq(evidences.ideaId, ideaId), orderBy: [desc(evidences.capturedAt)] });
   return rows.map(parseEvidence);
@@ -143,6 +185,18 @@ export async function addArtifact(db: TakomiDb, artifact: Artifact): Promise<Art
     ...artifact,
     citations: artifact.citations,
     createdAt: new Date(artifact.createdAt),
+  }).onConflictDoUpdate({
+    target: artifacts.id,
+    set: {
+      ideaId: artifact.ideaId,
+      phase: artifact.phase,
+      kind: artifact.kind,
+      version: artifact.version,
+      title: artifact.title,
+      content: artifact.content,
+      citations: artifact.citations,
+      createdAt: new Date(artifact.createdAt),
+    },
   }).returning();
   return parseArtifact(row);
 }
@@ -196,6 +250,24 @@ export async function addAiRunLog(db: TakomiDb, aiRunLog: AiRunLog): Promise<AiR
     artifactIds: aiRunLog.artifactIds,
     startedAt: new Date(aiRunLog.startedAt),
     finishedAt: aiRunLog.finishedAt ? new Date(aiRunLog.finishedAt) : null,
+  }).onConflictDoUpdate({
+    target: aiRunLogs.id,
+    set: {
+      ideaId: aiRunLog.ideaId,
+      phase: aiRunLog.phase,
+      provider: aiRunLog.provider,
+      model: aiRunLog.model,
+      promptVersion: aiRunLog.promptVersion,
+      docsRead: aiRunLog.docsRead,
+      evidenceIds: aiRunLog.evidenceIds,
+      toolRunIds: aiRunLog.toolRunIds,
+      artifactIds: aiRunLog.artifactIds,
+      approvalStatus: aiRunLog.approvalStatus,
+      inputSummary: aiRunLog.inputSummary,
+      outputSummary: aiRunLog.outputSummary,
+      startedAt: new Date(aiRunLog.startedAt),
+      finishedAt: aiRunLog.finishedAt ? new Date(aiRunLog.finishedAt) : null,
+    },
   }).returning();
   return parseAiRunLog(row);
 }

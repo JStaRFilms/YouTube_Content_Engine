@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { runMockPhase } from '@/lib/domain/mock-phase-runner';
 import { buildPhaseDocumentReferences } from '@/lib/domain/mock-fixtures';
 import {
@@ -19,18 +19,9 @@ import {
   phaseContracts,
   phaseSequence,
 } from '@/lib/domain/workflow';
+import { appStateSchema, buildSeedState, type AppState } from '@/lib/persistence/app-state';
 
 const STORAGE_KEY = 'takomi-build-005-state';
-
-type AppState = {
-  channel: Channel;
-  ideas: Idea[];
-  evidences: Evidence[];
-  artifacts: Artifact[];
-  phaseRuns: PhaseRun[];
-  aiRuns: AiRunLog[];
-  selectedIdeaId: string | null;
-};
 
 type CreateIdeaInput = {
   title: string;
@@ -81,60 +72,92 @@ function slugId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function splitLines(value: string) {
-  return value
-    .split(/\n|,/)
-    .map((item) => item.trim())
-    .filter(Boolean);
+function loadLocalState(): AppState | null {
+  const raw = window.localStorage.getItem(STORAGE_KEY);
+  if (!raw) return null;
+
+  try {
+    return normalizeState(appStateSchema.parse(JSON.parse(raw)));
+  } catch {
+    window.localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
 }
 
-function seedState(): AppState {
-  const timestamp = '2026-05-30T12:00:00.000Z';
-  const channel: Channel = {
-    id: 'channel-1',
-    name: 'JStaRFilms Dev',
-    niche: 'Technical software breakdowns, AI coding workflows, and architecture critiques.',
-    audience: 'Solo product builders and TypeScript developers who want high-density practical guidance.',
-    goals: ['Grow channel authority', 'Convert viewers to newsletter and templates'],
-    constraints: ['No filler', 'Proof-first explanations'],
-    tone: 'Structured, blunt, high density, evidence-first.',
-    offer: 'https://jstar.films/blueprint -> Free VibeCode CLI template setup',
-    competitors: ['Theo - t3.gg', 'ByteByteGo'],
-    publishingCadence: '1 Deep Dive / week',
-    createdAt: timestamp,
-    updatedAt: timestamp,
-  };
+async function loadRemoteState(): Promise<AppState | null> {
+  const response = await fetch('/api/app-state', { cache: 'no-store' });
+  if (!response.ok) return null;
+  const payload = await response.json();
+  return normalizeState(appStateSchema.parse(payload.state));
+}
 
+function sortPhaseRuns(runs: PhaseRun[]) {
+  return [...runs].sort((a, b) => {
+    const ideaCompare = a.ideaId.localeCompare(b.ideaId);
+    if (ideaCompare !== 0) return ideaCompare;
+    return phaseSequence.indexOf(a.phase) - phaseSequence.indexOf(b.phase);
+  });
+}
+
+function normalizeState(input: AppState): AppState {
   return {
-    channel,
-    ideas: [],
-    evidences: [],
-    artifacts: [],
-    phaseRuns: [],
-    aiRuns: [],
-    selectedIdeaId: null,
+    ...input,
+    phaseRuns: sortPhaseRuns(input.phaseRuns),
   };
+}
+
+async function saveRemoteState(state: AppState): Promise<boolean> {
+  const response = await fetch('/api/app-state', {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(normalizeState(state)),
+  });
+
+  return response.ok;
 }
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AppState>(seedState);
+  const [state, setState] = useState<AppState>(buildSeedState);
   const [hydrated, setHydrated] = useState(false);
+  const hasLoadedInitialState = useRef(false);
 
   useEffect(() => {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
+    let active = true;
+
+    async function hydrateState() {
+      const localState = loadLocalState();
+
       try {
-        setState(JSON.parse(raw) as AppState);
+        const remoteState = await loadRemoteState();
+        if (!active) return;
+        if (remoteState) {
+          setState(normalizeState(remoteState));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteState));
+        } else if (localState) {
+          setState(normalizeState(localState));
+        }
       } catch {
-        window.localStorage.removeItem(STORAGE_KEY);
+        if (!active) return;
+        if (localState) setState(normalizeState(localState));
+      } finally {
+        if (!active) return;
+        hasLoadedInitialState.current = true;
+        setHydrated(true);
       }
     }
-    setHydrated(true);
+
+    hydrateState();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (!hasLoadedInitialState.current) return;
+    void saveRemoteState(state);
   }, [hydrated, state]);
 
   const value = useMemo<AppStateContextValue>(() => {
@@ -376,4 +399,9 @@ export function useAppState() {
   return context;
 }
 
-export { splitLines };
+export function splitLines(value: string) {
+  return value
+    .split(/\n|,/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}

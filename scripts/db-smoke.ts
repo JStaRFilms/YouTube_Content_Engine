@@ -1,28 +1,42 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
-import { createDb } from '@/lib/persistence/client';
-import {
-  addAiRunLog,
-  addArtifact,
-  addEvidence,
-  createIdea,
-  getChannelById,
-  getPhaseRunByIdeaAndPhase,
-  listAiRunLogsByIdeaId,
-  listArtifactsByIdeaId,
-  listEvidenceByIdeaId,
-  listIdeasByChannelId,
-  listPhaseRunsByIdeaId,
-  upsertChannel,
-  upsertPhaseRun,
-} from '@/lib/persistence/repositories';
-import { phaseContracts, type AiRunLog, type Artifact, type Channel, type Evidence, type Idea, type PhaseRun } from '@/lib/domain/workflow';
+
+function loadEnvLocal() {
+  if (process.env.DATABASE_URL?.trim()) return;
+  const envPath = path.resolve(process.cwd(), '.env.local');
+  if (!fs.existsSync(envPath)) return;
+  const match = fs.readFileSync(envPath, 'utf8').match(/^DATABASE_URL=(.*)$/m);
+  if (match?.[1]) process.env.DATABASE_URL = match[1].trim().replace(/^['"]|['"]$/g, '');
+}
+
+loadEnvLocal();
+
+import type { AiRunLog, Artifact, Channel, Evidence, Idea, PhaseRun } from '@/lib/domain/workflow';
 
 function now() {
   return new Date().toISOString();
 }
 
 async function main() {
+  const { createDb } = await import('@/lib/persistence/client');
+  const {
+    addAiRunLog,
+    addArtifact,
+    addEvidence,
+    createIdea,
+    getChannelById,
+    getPhaseRunByIdeaAndPhase,
+    listAiRunLogsByIdeaId,
+    listArtifactsByIdeaId,
+    listEvidenceByIdeaId,
+    listIdeasByChannelId,
+    listPhaseRunsByIdeaId,
+    upsertChannel,
+    upsertPhaseRun,
+  } = await import('@/lib/persistence/repositories');
+  const { phaseContracts } = await import('@/lib/domain/workflow');
   const { db, client } = createDb();
   const suffix = randomUUID().slice(0, 8);
   const stamp = now();
@@ -82,7 +96,7 @@ async function main() {
       kind: 'strategy_brief',
       version: 1,
       title: 'Smoke strategy brief',
-      content: 'Non-destructive persistence smoke artifact',
+      content: 'Smoke artifact content',
       citations: [evidenceId],
       createdAt: stamp,
     };
@@ -103,20 +117,20 @@ async function main() {
       completedAt: stamp,
     };
 
-    const aiRunLog: AiRunLog = {
+    const aiRun: AiRunLog = {
       id: aiRunId,
       ideaId,
       phase: 'strategy',
-      provider: 'smoke-script',
-      model: 'none',
-      promptVersion: 'smoke-v1',
-      docsRead: ['docs/Project_Requirements.md'],
+      provider: 'mocked-local-runner',
+      model: 'mock-phase-runner',
+      promptVersion: 'db-smoke-v1',
+      docsRead: ['docs/mock-smoke.md'],
       evidenceIds: [evidenceId],
       toolRunIds: [],
       artifactIds: [artifactId],
       approvalStatus: 'pending',
-      inputSummary: 'Smoke test only',
-      outputSummary: 'Created verification records',
+      inputSummary: 'Smoke input',
+      outputSummary: 'Smoke output',
       startedAt: stamp,
       finishedAt: stamp,
     };
@@ -126,28 +140,37 @@ async function main() {
     await addEvidence(db, evidence);
     await addArtifact(db, artifact);
     await upsertPhaseRun(db, phaseRun);
-    await addAiRunLog(db, aiRunLog);
+    await addAiRunLog(db, aiRun);
 
-    const summary = {
+    const persistedChannel = await getChannelById(db, channelId);
+    const ideas = await listIdeasByChannelId(db, channelId);
+    const evidences = await listEvidenceByIdeaId(db, ideaId);
+    const artifacts = await listArtifactsByIdeaId(db, ideaId);
+    const savedPhaseRun = await getPhaseRunByIdeaAndPhase(db, ideaId, 'strategy');
+    const phaseRuns = await listPhaseRunsByIdeaId(db, ideaId);
+    const aiRuns = await listAiRunLogsByIdeaId(db, ideaId);
+
+    console.log(JSON.stringify({
       connection: connectionCheck[0],
-      channel: await getChannelById(db, channelId),
-      ideaCount: (await listIdeasByChannelId(db, channelId)).length,
-      evidenceCount: (await listEvidenceByIdeaId(db, ideaId)).length,
-      artifactCount: (await listArtifactsByIdeaId(db, ideaId)).length,
-      phaseRunStatus: (await getPhaseRunByIdeaAndPhase(db, ideaId, 'strategy'))?.status ?? null,
-      phaseRunCount: (await listPhaseRunsByIdeaId(db, ideaId)).length,
-      aiRunCount: (await listAiRunLogsByIdeaId(db, ideaId)).length,
+      channel: persistedChannel,
+      ideaCount: ideas.length,
+      evidenceCount: evidences.length,
+      artifactCount: artifacts.length,
+      phaseRunStatus: savedPhaseRun?.status,
+      phaseRunCount: phaseRuns.length,
+      aiRunCount: aiRuns.length,
       note: 'Smoke script inserts uniquely-prefixed verification rows and does not delete or truncate existing data.',
-    };
-
-    console.log(JSON.stringify(summary, null, 2));
+    }, null, 2));
+  } catch (error) {
+    console.error('DB smoke test failed. Verify DATABASE_URL credentials in .env.local or the current shell.');
+    console.error(error);
+    process.exitCode = 1;
   } finally {
     await client.end({ timeout: 5 });
   }
 }
 
 main().catch((error) => {
-  console.error('DB smoke test failed. Verify DATABASE_URL credentials in .env.local or the current shell.');
   console.error(error);
   process.exitCode = 1;
 });
