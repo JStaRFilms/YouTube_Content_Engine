@@ -95,6 +95,7 @@ test('live phase runner builds persisted artifact and ai run provenance for stra
       toolName: 'manual-evidence-intake',
       provenanceLabel: 'User-supplied local evidence',
     },
+    priorArtifacts: [],
   }, createPromptCapturingService(captured), async () => buildLoadedDocuments());
 
   assert.equal(result.artifact.id, 'artifact-1');
@@ -112,6 +113,84 @@ test('live phase runner builds persisted artifact and ai run provenance for stra
   assert.match(captured.request!.prompt, /Project Requirements excerpt: Document-grounded AI is required\./);
   assert.match(captured.request!.prompt, /Three-source validation excerpt: AI cannot run a phase without declared docs loaded\/logged\./);
   assert.match(captured.request!.prompt, /Warning: Document content exceeded 12000 characters and was truncated before prompt injection\./);
+});
+
+test('live phase runner injects prior artifacts for scripting', async () => {
+  const captured: { request?: AiTextRequest } = {};
+
+  const result = await runLivePhase({
+    id: 'ai-live-3',
+    idea: {
+      id: 'idea-1',
+      title: 'Why creators should use AI SDKs',
+      summary: 'A practical breakdown for builders.',
+      hypothesis: 'Grounded AI tooling will improve shipping speed.',
+    },
+    channel: {
+      id: 'channel-1',
+      name: 'JStaRFilms Dev',
+      niche: 'AI coding',
+      audience: 'Builders',
+      goals: ['Ship faster'],
+      constraints: ['No fluff'],
+      tone: 'Direct',
+      offer: 'https://example.com',
+      competitors: ['Theo'],
+      publishingCadence: 'Weekly',
+    },
+    phase: 'scripting',
+    promptVersion: 'build-011-live-v1',
+    documentReferences: buildPhaseDocumentReferences('scripting'),
+    evidence: [
+      { id: 'evidence-1', kind: 'manual_note', title: 'Research note', summary: 'Viewers drop when hooks are vague.' },
+    ],
+    requestedAt: '2026-05-31T00:00:00.000Z',
+    artifactId: 'artifact-3',
+    artifactVersion: 1,
+    toolRun: {
+      id: 'tool-3',
+      toolName: 'manual-evidence-intake',
+      provenanceLabel: 'User-supplied local evidence',
+    },
+    priorArtifacts: [
+      { phase: 'strategy', title: 'Phase 1 Strategy Brief v1', content: 'Strategic Angle\n\nFocus on proof-first AI workflows.' },
+      { phase: 'packaging', title: 'Phase 2 Packaging Brief v1', content: 'Winning Title\n\nWhy creators should use AI SDKs' },
+    ],
+  }, createPromptCapturingService(captured), async () => [
+    {
+      documentId: 'workflow-overview',
+      title: 'Workflow Overview',
+      uri: 'docs/workflows/youtube-pipeline/youtube-pipeline.md',
+      content: 'Workflow overview excerpt',
+      truncated: false,
+      warnings: [],
+    },
+    {
+      documentId: 'scripting-framework',
+      title: 'Scripting Framework',
+      uri: 'docs/workflows/youtube-pipeline/youtube-phase3-scripting.md',
+      content: 'Phase 3 hook and loop framework excerpt',
+      truncated: false,
+      warnings: [],
+    },
+    {
+      documentId: 'channel-context',
+      title: 'Channel Context',
+      uri: 'docs/Project_Requirements.md',
+      content: 'Channel context excerpt',
+      truncated: false,
+      warnings: [],
+    },
+  ]);
+
+  assert.equal(result.artifact.phase, 'scripting');
+  assert.equal(result.artifact.kind, 'script_draft');
+  assert.equal(result.artifact.title, 'Phase 3 Script Draft v1');
+  assert.ok(captured.request);
+  assert.match(captured.request!.prompt, /Approved prior phase artifacts/);
+  assert.match(captured.request!.prompt, /Phase 1 Strategy Brief v1/);
+  assert.match(captured.request!.prompt, /Phase 2 Packaging Brief v1/);
+  assert.match(captured.request!.prompt, /Phase 3 hook and loop framework excerpt/);
 });
 
 test('live phase runner surfaces document loading failures clearly', async () => {
@@ -148,6 +227,7 @@ test('live phase runner surfaces document loading failures clearly', async () =>
         toolName: 'manual-evidence-intake',
         provenanceLabel: 'User-supplied local evidence',
       },
+      priorArtifacts: [],
     }, createPromptCapturingService({}), async () => {
       throw new Error('Unable to load workflow document "Workflow Overview" from docs/Project_Requirements.md: ENOENT');
     }),

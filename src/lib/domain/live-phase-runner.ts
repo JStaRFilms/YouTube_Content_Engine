@@ -3,8 +3,14 @@ import { aiRunLogSchema, artifactSchema, type Artifact, type AiRunLog } from './
 import { documentReferenceSchema } from './document-registry';
 import type { LoadedWorkflowDocument } from './live-phase-documents';
 
-const supportedLivePhases = ['strategy', 'packaging'] as const;
+const supportedLivePhases = ['strategy', 'packaging', 'scripting'] as const;
 export type SupportedLivePhase = (typeof supportedLivePhases)[number];
+
+const priorArtifactContextSchema = z.object({
+  phase: z.enum(['strategy', 'packaging'] as const),
+  title: z.string().min(1),
+  content: z.string().min(1),
+});
 
 export const livePhaseRunRequestSchema = z.object({
   id: z.string().min(1),
@@ -43,6 +49,7 @@ export const livePhaseRunRequestSchema = z.object({
     toolName: z.string().min(1),
     provenanceLabel: z.string().min(1),
   }),
+  priorArtifacts: z.array(priorArtifactContextSchema).optional().default([]),
 });
 export type LivePhaseRunRequest = z.infer<typeof livePhaseRunRequestSchema>;
 
@@ -57,7 +64,11 @@ export function buildSystemPrompt(phase: SupportedLivePhase) {
     return 'You are a grounded YouTube strategist. Use only the supplied docs, channel context, and evidence. Be direct. Surface evidence gaps explicitly. Output clean markdown.';
   }
 
-  return 'You are a grounded YouTube packaging strategist. Use only the supplied docs, approved strategy context, and evidence. Output clean markdown with practical title and thumbnail guidance.';
+  if (phase === 'packaging') {
+    return 'You are a grounded YouTube packaging strategist. Use only the supplied docs, approved strategy context, and evidence. Output clean markdown with practical title and thumbnail guidance.';
+  }
+
+  return 'You are a grounded YouTube scriptwriter. Use only the supplied workflow docs, channel context, approved strategy and packaging artifacts, and evidence. Output clean markdown for a retention-first YouTube script.';
 }
 
 function formatLoadedDocuments(loadedDocuments: LoadedWorkflowDocument[]) {
@@ -76,6 +87,9 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
   const evidence = request.evidence.length > 0
     ? request.evidence.map((item) => `- [${item.kind}] ${item.title}: ${item.summary}`).join('\n')
     : '- No evidence provided.';
+  const priorArtifacts = request.priorArtifacts.length > 0
+    ? request.priorArtifacts.map((artifact) => [`### ${artifact.title}`, `- Phase: ${artifact.phase}`, '', artifact.content].join('\n')).join('\n\n---\n\n')
+    : 'No approved prior artifacts supplied.';
   const loadedDocsText = formatLoadedDocuments(loadedDocuments);
 
   if (request.phase === 'strategy') {
@@ -119,19 +133,60 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     ].join('\n');
   }
 
+  if (request.phase === 'packaging') {
+    return [
+      'Create a Phase 2 packaging brief for this YouTube idea.',
+      '',
+      'Channel Context',
+      `- Name: ${request.channel.name}`,
+      `- Niche: ${request.channel.niche}`,
+      `- Audience: ${request.channel.audience}`,
+      `- Tone: ${request.channel.tone}`,
+      '',
+      'Strategy Context',
+      `- Idea title: ${request.idea.title}`,
+      `- Summary: ${request.idea.summary}`,
+      `- Hypothesis: ${request.idea.hypothesis}`,
+      '',
+      'Declared workflow documents',
+      docs,
+      '',
+      'Loaded workflow document text',
+      loadedDocsText,
+      '',
+      'Evidence',
+      evidence,
+      '',
+      'Return markdown with these sections exactly:',
+      '1. Winning Title',
+      '2. Alternate Titles',
+      '3. Thumbnail Brief',
+      '4. Click Promise',
+      '5. Provenance',
+      '',
+      'Keep title options specific, clickable, and aligned to the supplied evidence and channel context.',
+      'In Provenance, include both docs and evidence bullets.',
+    ].join('\n');
+  }
+
   return [
-    'Create a Phase 2 packaging brief for this YouTube idea.',
+    'Create a Phase 3 scripting brief for this YouTube idea.',
     '',
     'Channel Context',
     `- Name: ${request.channel.name}`,
     `- Niche: ${request.channel.niche}`,
     `- Audience: ${request.channel.audience}`,
+    `- Goals: ${request.channel.goals.join('; ') || 'None supplied'}`,
+    `- Constraints: ${request.channel.constraints.join('; ') || 'None supplied'}`,
     `- Tone: ${request.channel.tone}`,
     '',
-    'Strategy Context',
-    `- Idea title: ${request.idea.title}`,
+    'Idea Context',
+    `- Title: ${request.idea.title}`,
     `- Summary: ${request.idea.summary}`,
     `- Hypothesis: ${request.idea.hypothesis}`,
+    '',
+    'Approved prior phase artifacts',
+    priorArtifacts,
     '',
     'Declared workflow documents',
     docs,
@@ -143,13 +198,16 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     evidence,
     '',
     'Return markdown with these sections exactly:',
-    '1. Winning Title',
-    '2. Alternate Titles',
-    '3. Thumbnail Brief',
-    '4. Click Promise',
-    '5. Provenance',
+    '1. Hook Options',
+    '2. Hook Draft (0:00-0:45)',
+    '3. Breaking Beliefs',
+    '4. Main Script',
+    '5. Outro & CTA',
+    '6. Provenance',
     '',
-    'Keep title options specific, clickable, and aligned to the supplied evidence and channel context.',
-    'In Provenance, include both docs and evidence bullets.',
+    'Follow the supplied Phase 3 scripting workflow closely.',
+    'Use the prior Strategy and Packaging artifacts when available.',
+    'In Main Script, include clear section labels, loop transitions, and visual cue notes.',
+    'In Provenance, include both docs, evidence, and prior artifact bullets.',
   ].join('\n');
 }

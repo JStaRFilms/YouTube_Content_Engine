@@ -6,6 +6,7 @@ import { buildPhaseDocumentReferences } from './mock-fixtures';
 test('every phase has required document registry entries', () => {
   assert.ok(phaseDocumentRegistry.strategy.length > 0);
   assert.ok(getRequiredDocumentsForPhase('packaging').some((doc) => doc.id === 'packaging-framework'));
+  assert.ok(getRequiredDocumentsForPhase('scripting').some((doc) => doc.id === 'scripting-framework'));
 });
 
 test('phase execution fails when required docs are missing', () => {

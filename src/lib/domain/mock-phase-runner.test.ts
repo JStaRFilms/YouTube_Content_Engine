@@ -4,12 +4,13 @@ import { runMockPhase } from './mock-phase-runner';
 import { buildMockAiRunRequest } from './mock-fixtures';
 
 test('mock phase runner returns schema-valid artifact and provenance log', () => {
-  const response = runMockPhase(buildMockAiRunRequest());
+  const response = runMockPhase(buildMockAiRunRequest({ phase: 'scripting', evidence: [] }));
 
-  assert.equal(response.artifact.phase, 'strategy');
+  assert.equal(response.artifact.phase, 'scripting');
+  assert.equal(response.artifact.kind, 'script_draft');
   assert.equal(response.runLog.provider, 'mock-provider');
-  assert.equal(response.runLog.docsRead.length >= 4, true);
-  assert.deepEqual(response.runLog.evidenceIds, ['evidence-1', 'evidence-2', 'evidence-3']);
+  assert.equal(response.runLog.docsRead.length >= 3, true);
+  assert.deepEqual(response.runLog.evidenceIds, []);
   assert.equal(response.approvalStatus, 'pending');
 });
 

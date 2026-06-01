@@ -15,11 +15,15 @@ import type { LoadedWorkflowDocument } from '@/lib/domain/live-phase-documents';
 import { loadWorkflowDocumentsForLivePhase } from './workflow-document-loader';
 
 function buildArtifactTitle(phase: SupportedLivePhase, version: number) {
-  return phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : `Phase 2 Packaging Brief v${version}`;
+  if (phase === 'strategy') return `Phase 1 Strategy Brief v${version}`;
+  if (phase === 'packaging') return `Phase 2 Packaging Brief v${version}`;
+  return `Phase 3 Script Draft v${version}`;
 }
 
 function buildArtifactKind(phase: SupportedLivePhase): Artifact['kind'] {
-  return phase === 'strategy' ? 'strategy_brief' : 'packaging_brief';
+  if (phase === 'strategy') return 'strategy_brief';
+  if (phase === 'packaging') return 'packaging_brief';
+  return 'script_draft';
 }
 
 export async function runLivePhase(

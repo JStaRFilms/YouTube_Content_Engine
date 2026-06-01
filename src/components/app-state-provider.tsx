@@ -282,15 +282,30 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         }
         const requestedAt = now();
         const strategyRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'strategy');
+        const packagingRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'packaging');
         if (phase === 'packaging' && !['approved', 'skipped'].includes(strategyRun?.status ?? '')) {
           setRunningPhase(null);
           return;
         }
-        const readinessInputs = phase === 'strategy' ? ['channelProfile', 'ideaHypothesis'] : ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief'];
+        if (phase === 'scripting' && (!['approved', 'skipped'].includes(strategyRun?.status ?? '') || !['approved', 'skipped'].includes(packagingRun?.status ?? ''))) {
+          setRunningPhase(null);
+          return;
+        }
+        const readinessInputs = phase === 'strategy'
+          ? ['channelProfile', 'ideaHypothesis']
+          : phase === 'packaging'
+            ? ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief']
+            : phase === 'scripting'
+              ? ['approvedStrategyBrief', 'approvedPackagingBrief']
+              : ['channelProfile', 'ideaHypothesis'];
         const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
         const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
         const toolRun = { id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' };
         const documentReferences = buildPhaseDocumentReferences(phase);
+        const priorArtifacts = current.artifacts
+          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging'))
+          .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1)
+          .map((item) => ({ phase: item.phase, title: item.title, content: item.content }));
 
         const applyResult = (artifact: Artifact, aiRun: AiRunLog) => {
           const updatedPhaseRun: PhaseRun = {
@@ -313,7 +328,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           }));
         };
 
-        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging')) {
+        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting')) {
           try {
             const payload = livePhaseRunRequestSchema.parse({
               id: slugId(`ai-${phase}`),
@@ -332,6 +347,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
               artifactId: slugId(`artifact-${phase}`),
               artifactVersion: version,
               toolRun,
+              priorArtifacts,
             });
             const response = await fetch('/api/phase-runner/live', {
               method: 'POST',
@@ -370,7 +386,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           ...response.artifact,
           id: slugId(`artifact-${phase}`),
           version,
-          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : `Phase 2 Packaging Brief v${version}`,
+          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : `Phase 3 Script Draft v${version}`,
           content:
             phase === 'strategy'
               ? [
@@ -389,23 +405,51 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                   `Provenance`,
                   ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
                 ].join('\n')
-              : [
-                  `Winning Title`,
-                  '',
-                  `${idea.title}`,
-                  '',
-                  `Alternate Titles`,
-                  '- Why this topic matters right now',
-                  '- The hidden cost of ignoring this shift',
-                  '- The practical creator playbook for this topic',
-                  '',
-                  `Thumbnail Brief`,
-                  '',
-                  'Dark, high-contrast composition with one sharp promise and one visual tension point.',
-                  '',
-                  `Provenance`,
-                  ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
-                ].join('\n'),
+              : phase === 'packaging'
+                ? [
+                    `Winning Title`,
+                    '',
+                    `${idea.title}`,
+                    '',
+                    `Alternate Titles`,
+                    '- Why this topic matters right now',
+                    '- The hidden cost of ignoring this shift',
+                    '- The practical creator playbook for this topic',
+                    '',
+                    `Thumbnail Brief`,
+                    '',
+                    'Dark, high-contrast composition with one sharp promise and one visual tension point.',
+                    '',
+                    `Provenance`,
+                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                  ].join('\n')
+                : [
+                    'Hook Options',
+                    '- Most creators script this the wrong way. Here is the retention-first version.',
+                    '- I rewrote this video structure so viewers stop dropping at 30 seconds.',
+                    '- Stop writing YouTube scripts like blog posts.',
+                    '',
+                    'Hook Draft (0:00-0:45)',
+                    'Open with the cost of weak scripting, prove why this topic matters now, establish earned credibility, and promise three practical fixes.',
+                    '',
+                    'Breaking Beliefs',
+                    'Most creators think more information wins. It does not. Tension, clarity, and pacing win.',
+                    '',
+                    'Main Script',
+                    '## Point 1 — Why viewers leave',
+                    '[Visual cue: retention graph + failed hook examples]',
+                    '## Point 2 — The new scripting mechanism',
+                    '[Visual cue: annotated script beats]',
+                    '## Point 3 — Apply it to this video idea',
+                    '[Visual cue: before/after script comparison]',
+                    '',
+                    'Outro & CTA',
+                    'Bridge naturally into the next video that solves the follow-up problem created by this topic.',
+                    '',
+                    'Provenance',
+                    ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
+                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                  ].join('\n'),
           createdAt: requestedAt,
         };
         const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };
