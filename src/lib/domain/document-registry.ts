@@ -35,65 +35,65 @@ export const workflowDocuments: Record<WorkflowDocumentId, WorkflowDocument> = {
   'workflow-overview': {
     id: 'workflow-overview',
     title: 'Workflow Overview',
-    path: 'docs/Project_Requirements.md',
+    path: 'docs/workflows/youtube-pipeline/youtube-pipeline.md',
     category: 'workflow',
-    description: 'Core product requirements and grounding rules.',
+    description: 'Copied youtube-pipeline skill master orchestrator workflow.'
   },
   'strategy-3-source-model': {
     id: 'strategy-3-source-model',
     title: 'Strategy 3-Source Validation',
-    path: 'docs/issues/FR-005.md',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase1-strategy.md',
     category: 'workflow',
-    description: 'Strategy grounding and document registry requirements.',
+    description: 'Copied youtube-pipeline skill Phase 1 strategy workflow.'
   },
   'packaging-framework': {
     id: 'packaging-framework',
     title: 'Packaging Framework',
-    path: 'docs/Builder_Prompt.md#phase-2-packaging',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase2-packaging.md',
     category: 'workflow',
-    description: 'Packaging phase guidance.',
+    description: 'Copied youtube-pipeline skill Phase 2 packaging workflow.'
   },
   'scripting-framework': {
     id: 'scripting-framework',
     title: 'Scripting Framework',
-    path: 'docs/Builder_Prompt.md#phase-3-scripting',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase3-scripting.md',
     category: 'workflow',
-    description: 'Scripting phase guidance.',
+    description: 'Copied youtube-pipeline skill Phase 3 scripting workflow.'
   },
   'shorts-framework': {
     id: 'shorts-framework',
     title: 'Shorts Framework',
-    path: 'docs/Builder_Prompt.md#phase-35-shorts',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase3.5-shorts.md',
     category: 'workflow',
-    description: 'Shorts planning guidance.',
+    description: 'Copied youtube-pipeline skill Phase 3.5 shorts workflow.'
   },
   'production-checklist-framework': {
     id: 'production-checklist-framework',
     title: 'Production Framework',
-    path: 'docs/Builder_Prompt.md#phase-4-production',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase4-production.md',
     category: 'workflow',
-    description: 'Production checklist guidance.',
+    description: 'Copied youtube-pipeline skill Phase 4 production workflow.'
   },
   'repurposing-framework': {
     id: 'repurposing-framework',
     title: 'Repurposing Framework',
-    path: 'docs/Builder_Prompt.md#phase-5-repurposing',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase5-repurposing.md',
     category: 'workflow',
-    description: 'Repurposing guidance.',
+    description: 'Copied youtube-pipeline skill Phase 5 repurposing workflow.'
   },
   'channel-context': {
     id: 'channel-context',
     title: 'Channel Context',
-    path: 'docs/issues/FR-014.md',
+    path: 'docs/Project_Requirements.md',
     category: 'channel',
-    description: 'Channel-specific context and approval traceability requirements.',
+    description: 'App-specific channel context, traceability, and product requirements.'
   },
   'research-intake-guide': {
     id: 'research-intake-guide',
     title: 'Research Intake Guide',
-    path: 'docs/issues/FR-006.md',
+    path: 'docs/workflows/youtube-pipeline/youtube-phase1-strategy.md',
     category: 'reference',
-    description: 'Research intake and evidence provenance requirements.',
+    description: 'Phase 1 research and 3-source evidence workflow from the copied youtube-pipeline skill.'
   },
 };
 

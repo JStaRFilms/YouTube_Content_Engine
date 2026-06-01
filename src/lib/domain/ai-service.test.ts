@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { MockLanguageModelV3 } from 'ai/test';
 import { createAiTextService } from './ai-service';
 import { loadAiProviderConfig } from './ai-provider';
+import { getConfiguredModelName } from './models';
 
 test('ai text service supports provider-swappable generation behind a single boundary', async () => {
   const service = createAiTextService({
-    config: loadAiProviderConfig({ AI_PROVIDER: 'openrouter', AI_MODEL: 'openai/gpt-4o-mini' }),
+    config: loadAiProviderConfig({ AI_PROVIDER: 'openrouter', AI_MODEL: 'test/openrouter-model' }),
     model: new MockLanguageModelV3({
       doGenerate: async () => ({
         content: [{ type: 'text', text: 'Grounded output.' }],
@@ -27,7 +28,7 @@ test('ai text service supports provider-swappable generation behind a single bou
   });
 
   assert.equal(result.provider, 'openrouter');
-  assert.equal(result.model, 'openai/gpt-4o-mini');
+  assert.equal(result.model, getConfiguredModelName({ AI_MODEL: 'test/openrouter-model' }));
   assert.equal(result.text, 'Grounded output.');
   assert.equal(result.finishReason, 'stop');
   assert.equal(result.usage.totalTokens, 16);

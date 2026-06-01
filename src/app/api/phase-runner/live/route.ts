@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { runLivePhase, livePhaseRunRequestSchema } from '@/lib/domain/live-phase-runner';
+import { livePhaseRunRequestSchema } from '@/lib/domain/live-phase-runner';
+import { runLivePhase } from '@/lib/server/live-phase-runner';
 
 export async function POST(request: Request) {
   try {

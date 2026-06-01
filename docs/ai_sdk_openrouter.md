@@ -12,7 +12,7 @@ Add these to `.env.local` when you want to enable live AI:
 
 ```env
 AI_PROVIDER=openrouter
-AI_MODEL=openai/gpt-4o-mini
+AI_MODEL=openrouter/owl-alpha
 OPENROUTER_API_KEY=your_openrouter_key_here
 # Optional attribution headers:
 OPENROUTER_APP_NAME="YouTube Content Engine"
@@ -38,6 +38,16 @@ Expected live response includes:
 ```text
 OPENROUTER_SMOKE_OK
 ```
+
+## Model configuration
+
+The default model is centralized in:
+
+```text
+src/lib/domain/models.ts
+```
+
+To change the default app model, update `DEFAULT_OPENROUTER_MODEL` there. To override locally without code changes, set `AI_MODEL` in `.env.local`.
 
 ## Current boundary
 

@@ -5,7 +5,7 @@
 - Machine state: C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-01-24_YouTube_Content_Engine_Clean\.pi\takomi\orchestrator\orch-20260530-000000.json
 - Runtime mode: hybrid
 - Session intent: full-project
-- Validation: PASS (0 errors, 9 warnings)
+- Validation: PASS (0 errors, 10 warnings)
 
 ## Validation
 
@@ -19,3 +19,4 @@ Takomi session validation: WARNINGS
 - [WARNING] json-prose-field (BUILD-007): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.
 - [WARNING] json-prose-field (BUILD-008): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.
 - [WARNING] json-prose-field (BUILD-009): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.
+- [WARNING] json-prose-field (BUILD-010): Task JSON contains substantial prose in notes; prefer authored markdown for long-form content.

@@ -1,12 +1,13 @@
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
 import { z } from 'zod';
+import { DEFAULT_OPENROUTER_MODEL, loadAiModelConfig } from './models';
 
 export const supportedAiProviders = ['openrouter'] as const;
 export type SupportedAiProvider = (typeof supportedAiProviders)[number];
 
 export const aiProviderConfigSchema = z.object({
   provider: z.enum(supportedAiProviders).default('openrouter'),
-  model: z.string().min(1).default('openai/gpt-4o-mini'),
+  model: z.string().min(1).default(DEFAULT_OPENROUTER_MODEL),
   openRouterApiKey: z.string().min(1).optional(),
   appName: z.string().min(1).default('YouTube Content Engine'),
   appUrl: z.string().min(1).default('https://local.youtube-content-engine'),
@@ -15,12 +16,13 @@ export const aiProviderConfigSchema = z.object({
 export type AiProviderConfig = z.infer<typeof aiProviderConfigSchema>;
 
 export function loadAiProviderConfig(env: Record<string, string | undefined> = process.env): AiProviderConfig {
+  const modelConfig = loadAiModelConfig(env);
   return aiProviderConfigSchema.parse({
-    provider: env.AI_PROVIDER,
-    model: env.AI_MODEL,
+    provider: modelConfig.provider,
+    model: modelConfig.model,
     openRouterApiKey: env.OPENROUTER_API_KEY,
-    appName: env.OPENROUTER_APP_NAME,
-    appUrl: env.OPENROUTER_APP_URL,
+    appName: modelConfig.appName,
+    appUrl: modelConfig.appUrl,
   });
 }
 

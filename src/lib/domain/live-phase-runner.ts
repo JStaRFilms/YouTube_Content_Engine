@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { buildAiRunLog } from './ai-harness';
-import { createAiTextService, type AiTextService } from './ai-service';
-import { aiRunLogSchema, artifactSchema, evidenceSchema, type Artifact, type AiRunLog, type ToolRun } from './workflow';
-import { assertPhaseDocumentsDeclared, documentReferenceSchema, type DocumentReference } from './document-registry';
+import { aiRunLogSchema, artifactSchema, type Artifact, type AiRunLog } from './workflow';
+import { documentReferenceSchema } from './document-registry';
+import type { LoadedWorkflowDocument } from './live-phase-documents';
 
 const supportedLivePhases = ['strategy', 'packaging'] as const;
 export type SupportedLivePhase = (typeof supportedLivePhases)[number];
@@ -53,7 +52,7 @@ export const livePhaseRunResponseSchema = z.object({
 });
 export type LivePhaseRunResponse = { artifact: Artifact; aiRun: AiRunLog };
 
-function buildSystemPrompt(phase: SupportedLivePhase) {
+export function buildSystemPrompt(phase: SupportedLivePhase) {
   if (phase === 'strategy') {
     return 'You are a grounded YouTube strategist. Use only the supplied docs, channel context, and evidence. Be direct. Surface evidence gaps explicitly. Output clean markdown.';
   }
@@ -61,11 +60,23 @@ function buildSystemPrompt(phase: SupportedLivePhase) {
   return 'You are a grounded YouTube packaging strategist. Use only the supplied docs, approved strategy context, and evidence. Output clean markdown with practical title and thumbnail guidance.';
 }
 
-function buildUserPrompt(request: LivePhaseRunRequest) {
+function formatLoadedDocuments(loadedDocuments: LoadedWorkflowDocument[]) {
+  return loadedDocuments.map((document) => [
+    `### ${document.title}`,
+    `- Source: ${document.uri}`,
+    `- Status: ${document.truncated ? 'truncated' : 'full document loaded'}`,
+    ...document.warnings.map((warning) => `- Warning: ${warning}`),
+    '',
+    document.content,
+  ].join('\n')).join('\n\n---\n\n');
+}
+
+export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: LoadedWorkflowDocument[]) {
   const docs = request.documentReferences.map((doc) => `- ${doc.title} (${doc.uri})`).join('\n');
   const evidence = request.evidence.length > 0
     ? request.evidence.map((item) => `- [${item.kind}] ${item.title}: ${item.summary}`).join('\n')
     : '- No evidence provided.';
+  const loadedDocsText = formatLoadedDocuments(loadedDocuments);
 
   if (request.phase === 'strategy') {
     return [
@@ -89,6 +100,9 @@ function buildUserPrompt(request: LivePhaseRunRequest) {
       '',
       'Declared workflow documents',
       docs,
+      '',
+      'Loaded workflow document text',
+      loadedDocsText,
       '',
       'Evidence',
       evidence,
@@ -122,6 +136,9 @@ function buildUserPrompt(request: LivePhaseRunRequest) {
     'Declared workflow documents',
     docs,
     '',
+    'Loaded workflow document text',
+    loadedDocsText,
+    '',
     'Evidence',
     evidence,
     '',
@@ -135,57 +152,4 @@ function buildUserPrompt(request: LivePhaseRunRequest) {
     'Keep title options specific, clickable, and aligned to the supplied evidence and channel context.',
     'In Provenance, include both docs and evidence bullets.',
   ].join('\n');
-}
-
-function buildArtifactTitle(phase: SupportedLivePhase, version: number) {
-  return phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : `Phase 2 Packaging Brief v${version}`;
-}
-
-function buildArtifactKind(phase: SupportedLivePhase): Artifact['kind'] {
-  return phase === 'strategy' ? 'strategy_brief' : 'packaging_brief';
-}
-
-export async function runLivePhase(request: LivePhaseRunRequest, service: AiTextService = createAiTextService()): Promise<LivePhaseRunResponse> {
-  const parsed = livePhaseRunRequestSchema.parse(request);
-  const documentReferences = assertPhaseDocumentsDeclared(parsed.phase, parsed.documentReferences as DocumentReference[]);
-  const generated = await service.generateText({
-    system: buildSystemPrompt(parsed.phase),
-    prompt: buildUserPrompt(parsed),
-    maxOutputTokens: 1200,
-    temperature: 0.4,
-  });
-
-  const artifact = artifactSchema.parse({
-    id: parsed.artifactId,
-    ideaId: parsed.idea.id,
-    phase: parsed.phase,
-    kind: buildArtifactKind(parsed.phase),
-    version: parsed.artifactVersion,
-    title: buildArtifactTitle(parsed.phase, parsed.artifactVersion),
-    content: generated.text.trim(),
-    citations: parsed.evidence.map((item) => evidenceSchema.shape.id.parse(item.id)),
-    createdAt: parsed.requestedAt,
-  });
-
-  const aiRun = buildAiRunLog({
-    request: {
-      id: parsed.id,
-      ideaId: parsed.idea.id,
-      phase: parsed.phase,
-      promptVersion: parsed.promptVersion,
-      provider: generated.provider,
-      model: generated.model,
-      documentReferences,
-      evidence: parsed.evidence,
-      toolRuns: [parsed.toolRun],
-      approvalStatus: 'pending',
-      requestedAt: parsed.requestedAt,
-    },
-    artifact,
-    evidence: parsed.evidence,
-    toolRuns: [parsed.toolRun as Pick<ToolRun, 'id'>],
-    finishedAt: parsed.requestedAt,
-  });
-
-  return livePhaseRunResponseSchema.parse({ artifact, aiRun });
 }
