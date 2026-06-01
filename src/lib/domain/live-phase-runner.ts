@@ -3,11 +3,11 @@ import { aiRunLogSchema, artifactSchema, type Artifact, type AiRunLog } from './
 import { documentReferenceSchema } from './document-registry';
 import type { LoadedWorkflowDocument } from './live-phase-documents';
 
-const supportedLivePhases = ['strategy', 'packaging', 'scripting', 'shorts', 'production'] as const;
+const supportedLivePhases = ['strategy', 'packaging', 'scripting', 'shorts', 'production', 'repurposing'] as const;
 export type SupportedLivePhase = (typeof supportedLivePhases)[number];
 
 const priorArtifactContextSchema = z.object({
-  phase: z.enum(['strategy', 'packaging', 'scripting', 'shorts'] as const),
+  phase: z.enum(['strategy', 'packaging', 'scripting', 'shorts', 'production'] as const),
   title: z.string().min(1),
   content: z.string().min(1),
 });
@@ -76,7 +76,11 @@ export function buildSystemPrompt(phase: SupportedLivePhase) {
     return 'You are a grounded YouTube Shorts strategist. Use only the supplied workflow docs, channel context, approved strategy, packaging, and scripting artifacts, plus evidence. Output clean markdown for a six-shorts bridge plan that protects main-video retention.';
   }
 
-  return 'You are a grounded YouTube producer and post-production lead. Use only the supplied workflow docs, channel context, approved strategy, packaging, scripting, and shorts artifacts, plus evidence. Output clean markdown for a production-ready filming, editing, QC, and metadata brief.';
+  if (phase === 'production') {
+    return 'You are a grounded YouTube producer and post-production lead. Use only the supplied workflow docs, channel context, approved strategy, packaging, scripting, and shorts artifacts, plus evidence. Output clean markdown for a production-ready filming, editing, QC, and metadata brief.';
+  }
+
+  return 'You are a grounded content distribution strategist. Use only the supplied workflow docs, channel context, and approved strategy, packaging, scripting, shorts, and production artifacts, plus evidence. Output clean markdown for a repurposing and final export brief.';
 }
 
 function formatLoadedDocuments(loadedDocuments: LoadedWorkflowDocument[]) {
@@ -267,8 +271,9 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     ].join('\n');
   }
 
-  return [
-    'Create a Phase 4 production and post-production brief for this YouTube idea.',
+  if (request.phase === 'production') {
+    return [
+      'Create a Phase 4 production and post-production brief for this YouTube idea.',
     '',
     'Channel Context',
     `- Name: ${request.channel.name}`,
@@ -310,6 +315,56 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     'In Edit Plan, include timestamped A-roll, punch-in, B-roll, graphics, and pattern interrupt guidance.',
     'In SEO & Metadata, include a final description template and 10-15 tags.',
     'In Ready To Upload, restate the final title, thumbnail direction, metadata readiness, and export status.',
+      'In Provenance, include docs, evidence, and prior artifact bullets.',
+    ].join('\n');
+  }
+
+  return [
+    'Create a Phase 5 repurposing and distribution brief for this YouTube idea.',
+    '',
+    'Channel Context',
+    `- Name: ${request.channel.name}`,
+    `- Niche: ${request.channel.niche}`,
+    `- Audience: ${request.channel.audience}`,
+    `- Goals: ${request.channel.goals.join('; ') || 'None supplied'}`,
+    `- Constraints: ${request.channel.constraints.join('; ') || 'None supplied'}`,
+    `- Tone: ${request.channel.tone}`,
+    `- Publishing cadence: ${request.channel.publishingCadence}`,
+    '',
+    'Idea Context',
+    `- Title: ${request.idea.title}`,
+    `- Summary: ${request.idea.summary}`,
+    `- Hypothesis: ${request.idea.hypothesis}`,
+    '',
+    'Approved prior phase artifacts',
+    priorArtifacts,
+    '',
+    'Declared workflow documents',
+    docs,
+    '',
+    'Loaded workflow document text',
+    loadedDocsText,
+    '',
+    'Evidence',
+    evidence,
+    '',
+    'Return markdown with these sections exactly:',
+    '1. Asset Readiness Check',
+    '2. Two-Week Distribution Calendar',
+    '3. Platform Adaptation Notes',
+    '4. LinkedIn Text Posts',
+    '5. Export Bundle Manifest',
+    '6. Pipeline Completion',
+    '7. Provenance',
+    '',
+    'Follow the supplied Phase 5 repurposing workflow closely.',
+    'Use prior Strategy, Packaging, Script, Shorts, and Production artifacts explicitly when available.',
+    'In Asset Readiness Check, restate whether the main video, 3 topic shorts, 3 extract shorts, and LinkedIn text posts are ready or still missing.',
+    'In Two-Week Distribution Calendar, provide the Monday/Wednesday/Friday schedule across YouTube, TikTok, Instagram, and LinkedIn.',
+    'In Platform Adaptation Notes, include YouTube, TikTok, Instagram Reels, and LinkedIn guidance.',
+    'In LinkedIn Text Posts, draft Post 1 (Hook/Pain), Post 2 (Insight), and Post 3 (Result/CTA).',
+    'In Export Bundle Manifest, list the final handoff assets the creator should export/use.',
+    'In Pipeline Completion, state whether the pipeline is ready to mark complete and call out any blockers.',
     'In Provenance, include docs, evidence, and prior artifact bullets.',
   ].join('\n');
 }

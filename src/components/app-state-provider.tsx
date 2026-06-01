@@ -25,7 +25,7 @@ import { appStateSchema, buildSeedState, type AppState } from '@/lib/persistence
 const STORAGE_KEY = 'takomi-build-005-state';
 const GENERATION_MODE_KEY = 'takomi-build-009-generation-mode';
 
-type PriorArtifactPhase = 'strategy' | 'packaging' | 'scripting' | 'shorts';
+type PriorArtifactPhase = 'strategy' | 'packaging' | 'scripting' | 'shorts' | 'production';
 
 type CreateIdeaInput = {
   title: string;
@@ -302,6 +302,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           setRunningPhase(null);
           return;
         }
+        const shortsRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'shorts');
+        const productionRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'production');
+        if (phase === 'repurposing' && (!['approved', 'skipped'].includes(scriptingRun?.status ?? '') || !['approved', 'skipped'].includes(shortsRun?.status ?? '') || !['approved', 'skipped'].includes(productionRun?.status ?? ''))) {
+          setRunningPhase(null);
+          return;
+        }
         const readinessInputs = phase === 'strategy'
           ? ['channelProfile', 'ideaHypothesis']
           : phase === 'packaging'
@@ -312,13 +318,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                 ? ['approvedScriptDraft']
                 : phase === 'production'
                   ? ['approvedScriptDraft', 'approvedPackagingBrief']
-                  : ['channelProfile', 'ideaHypothesis'];
+                  : phase === 'repurposing'
+                    ? ['approvedScriptDraft']
+                    : ['channelProfile', 'ideaHypothesis'];
         const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
         const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
         const toolRun = { id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' };
         const documentReferences = buildPhaseDocumentReferences(phase);
         const priorArtifacts = current.artifacts
-          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging' || item.phase === 'scripting' || item.phase === 'shorts'))
+          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging' || item.phase === 'scripting' || item.phase === 'shorts' || item.phase === 'production'))
           .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1)
           .map((item) => ({ phase: item.phase as PriorArtifactPhase, title: item.title, content: item.content }));
 
@@ -343,7 +351,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           }));
         };
 
-        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting' || phase === 'shorts' || phase === 'production')) {
+        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting' || phase === 'shorts' || phase === 'production' || phase === 'repurposing')) {
           try {
             const payload = livePhaseRunRequestSchema.parse({
               id: slugId(`ai-${phase}`),
@@ -355,7 +363,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
               },
               channel: current.channel,
               phase,
-              promptVersion: 'build-013-live-v1',
+              promptVersion: 'build-014-live-v1',
               documentReferences,
               evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
               requestedAt,
@@ -401,7 +409,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           ...response.artifact,
           id: slugId(`artifact-${phase}`),
           version,
-          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : phase === 'scripting' ? `Phase 3 Script Draft v${version}` : phase === 'shorts' ? `Phase 3.5 Shorts Plan v${version}` : phase === 'production' ? `Phase 4 Production Brief v${version}` : `Phase ${phase} Artifact v${version}`,
+          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : phase === 'scripting' ? `Phase 3 Script Draft v${version}` : phase === 'shorts' ? `Phase 3.5 Shorts Plan v${version}` : phase === 'production' ? `Phase 4 Production Brief v${version}` : phase === 'repurposing' ? `Phase 5 Repurposing Bundle v${version}` : `Phase ${phase} Artifact v${version}`,
           content:
             phase === 'strategy'
               ? [
@@ -521,7 +529,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                       ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
                       ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
                     ].join('\n')
-                    : [
+                    : phase === 'production'
+                      ? [
                         'Pre-Filming Checklist',
                         '- [ ] Lighting: soft, even light on face with no harsh shadows',
                         '- [ ] Audio: mic close to mouth and test recording captured',
@@ -565,7 +574,55 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                         'Provenance',
                         ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
                         ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
-                      ].join('\n'),
+                      ].join('\n')
+                      : [
+                          'Asset Readiness Check',
+                          '- Main video uploaded/scheduled: pending confirmation',
+                          '- 3 topic shorts exported: planned from prior shorts artifact',
+                          '- 3 extract shorts exported: planned from prior shorts artifact',
+                          '- 3 LinkedIn text posts drafted: included below',
+                          '',
+                          'Two-Week Distribution Calendar',
+                          '| Day | YouTube | TikTok | Instagram | LinkedIn |',
+                          '| --- | --- | --- | --- | --- |',
+                          '| Monday (Day 1) | Main Video + Topic Short 1 | Topic Short 1 | Topic Short 1 (Reel) | Topic Short 1 + Text Post 1 |',
+                          '| Wednesday | Topic Short 2 | Topic Short 2 | Topic Short 2 (Reel) | Topic Short 2 |',
+                          '| Friday | Topic Short 3 | Topic Short 3 | Topic Short 3 (Reel) | Topic Short 3 + Text Post 2 |',
+                          '| Next Monday | Extract Short 1 | Extract Short 1 | Extract Short 1 (Reel) | Extract Short 1 |',
+                          '| Next Wednesday | Extract Short 2 | Extract Short 2 | Extract Short 2 (Reel) | Extract Short 2 + Text Post 3 |',
+                          '| Next Friday | Extract Short 3 | Extract Short 3 | Extract Short 3 (Reel) | Extract Short 3 |',
+                          '',
+                          'Platform Adaptation Notes',
+                          '- YouTube: finalize description, tags, end screens, and schedule Shorts natively.',
+                          '- TikTok: remove YouTube-specific CTA language and post with platform-native caption/hashtags.',
+                          '- Instagram Reels: reuse Shorts cut, tighten caption, and mirror the weekly schedule.',
+                          '- LinkedIn: post all 6 video shorts plus 3 text posts using business-oriented framing.',
+                          '',
+                          'LinkedIn Text Posts',
+                          '### Post 1 — Hook/Pain',
+                          `Most creators waste a full filming session by shipping only one asset. ${idea.title} is a better distribution system.`,
+                          '',
+                          '### Post 2 — Insight',
+                          '💡 One strong long-form video should create a full week-plus content calendar when the packaging, scripting, and shorts plan are aligned before production.',
+                          '',
+                          '### Post 3 — Result/CTA',
+                          'If you are struggling to stay consistent, turn one approved video workflow into a repeatable repurposing system and schedule the outputs before you publish.',
+                          '',
+                          'Export Bundle Manifest',
+                          '- Main video upload package',
+                          '- 3 topic shorts',
+                          '- 3 extract shorts',
+                          '- LinkedIn text posts x3',
+                          '- Final metadata + distribution checklist',
+                          '',
+                          'Pipeline Completion',
+                          '- Ready to mark complete after final scheduling review.',
+                          '- Remaining blocker: confirm exported files and published URLs.',
+                          '',
+                          'Provenance',
+                          ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
+                          ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                        ].join('\n'),
           createdAt: requestedAt,
         };
         const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };
@@ -577,6 +634,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           const completedAt = now();
           const phaseRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === phase);
           const nextPhase = getNextPhase(phase);
+          const isFinalPhase = phase === 'repurposing';
           if (!phaseRun) return current;
           const alreadyApproved = phaseRun.status === 'approved';
           const wasSkipped = phaseRun.status === 'skipped';
@@ -585,7 +643,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           return {
             ...current,
             ideas: current.ideas.map((idea) =>
-              idea.id === ideaId ? { ...idea, currentPhase: nextPhase ?? phase, updatedAt: completedAt } : idea,
+              idea.id === ideaId ? { ...idea, currentPhase: nextPhase ?? phase, jobStatus: isFinalPhase ? 'succeeded' : idea.jobStatus, updatedAt: completedAt } : idea,
             ),
             aiRuns: current.aiRuns.map((run) =>
               run.ideaId === ideaId && run.phase === phase ? { ...run, approvalStatus: 'approved' } : run,
