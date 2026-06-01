@@ -25,6 +25,8 @@ import { appStateSchema, buildSeedState, type AppState } from '@/lib/persistence
 const STORAGE_KEY = 'takomi-build-005-state';
 const GENERATION_MODE_KEY = 'takomi-build-009-generation-mode';
 
+type PriorArtifactPhase = 'strategy' | 'packaging' | 'scripting' | 'shorts';
+
 type CreateIdeaInput = {
   title: string;
   summary: string;
@@ -296,6 +298,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           setRunningPhase(null);
           return;
         }
+        if (phase === 'production' && (!['approved', 'skipped'].includes(packagingRun?.status ?? '') || !['approved', 'skipped'].includes(scriptingRun?.status ?? ''))) {
+          setRunningPhase(null);
+          return;
+        }
         const readinessInputs = phase === 'strategy'
           ? ['channelProfile', 'ideaHypothesis']
           : phase === 'packaging'
@@ -304,15 +310,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
               ? ['approvedStrategyBrief', 'approvedPackagingBrief']
               : phase === 'shorts'
                 ? ['approvedScriptDraft']
-                : ['channelProfile', 'ideaHypothesis'];
+                : phase === 'production'
+                  ? ['approvedScriptDraft', 'approvedPackagingBrief']
+                  : ['channelProfile', 'ideaHypothesis'];
         const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
         const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
         const toolRun = { id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' };
         const documentReferences = buildPhaseDocumentReferences(phase);
         const priorArtifacts = current.artifacts
-          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging' || item.phase === 'scripting'))
+          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging' || item.phase === 'scripting' || item.phase === 'shorts'))
           .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1)
-          .map((item) => ({ phase: item.phase as 'strategy' | 'packaging' | 'scripting', title: item.title, content: item.content }));
+          .map((item) => ({ phase: item.phase as PriorArtifactPhase, title: item.title, content: item.content }));
 
         const applyResult = (artifact: Artifact, aiRun: AiRunLog) => {
           const updatedPhaseRun: PhaseRun = {
@@ -335,7 +343,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           }));
         };
 
-        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting' || phase === 'shorts')) {
+        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting' || phase === 'shorts' || phase === 'production')) {
           try {
             const payload = livePhaseRunRequestSchema.parse({
               id: slugId(`ai-${phase}`),
@@ -347,7 +355,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
               },
               channel: current.channel,
               phase,
-              promptVersion: 'build-012-live-v1',
+              promptVersion: 'build-013-live-v1',
               documentReferences,
               evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
               requestedAt,
@@ -393,7 +401,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           ...response.artifact,
           id: slugId(`artifact-${phase}`),
           version,
-          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : phase === 'scripting' ? `Phase 3 Script Draft v${version}` : `Phase 3.5 Shorts Plan v${version}`,
+          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : phase === 'scripting' ? `Phase 3 Script Draft v${version}` : phase === 'shorts' ? `Phase 3.5 Shorts Plan v${version}` : phase === 'production' ? `Phase 4 Production Brief v${version}` : `Phase ${phase} Artifact v${version}`,
           content:
             phase === 'strategy'
               ? [
@@ -458,7 +466,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                       ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
                       ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
                     ].join('\n')
-                  : [
+                  : phase === 'shorts'
+                    ? [
                       'Topic Shorts',
                       '### Topic Short 1 — Hot Take',
                       '- Script: "Most creators are using Shorts backwards. Post topic-led Shorts before your extract clips if you want the long-form video to survive."',
@@ -511,7 +520,52 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                       'Provenance',
                       ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
                       ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
-                    ].join('\n'),
+                    ].join('\n')
+                    : [
+                        'Pre-Filming Checklist',
+                        '- [ ] Lighting: soft, even light on face with no harsh shadows',
+                        '- [ ] Audio: mic close to mouth and test recording captured',
+                        '- [ ] Camera: lens clean, framing checked, 4K capture enabled',
+                        '- [ ] Background: clean, non-distracting, aligned to video tone',
+                        '- [ ] Energy: creator is at 8+ before filming',
+                        '',
+                        'Filming Protocol',
+                        '1. Memorize 1-2 sentences at a time, then deliver to lens with 110% energy.',
+                        '2. Record hook, body sections, and CTA separately with 2-3 takes each.',
+                        '3. Clap before each take for easy syncing and cut points.',
+                        '',
+                        'Edit Plan',
+                        '[0:00-0:05] A-Roll hook with direct viewer pain statement',
+                        '[0:05-0:09] Punch-in on key phrase and remove all dead air',
+                        '[0:09-0:18] B-Roll or screen capture that visualizes the core problem',
+                        '[0:18-0:28] Graphic callout for the mechanism or framework',
+                        '[0:45-0:55] Pattern interrupt: meme insert, sound hit, or visual reset',
+                        '',
+                        'Visual & Audio Polish',
+                        '- Highlight keywords only, not full captions',
+                        '- Add whoosh/pop/bass-hit SFX to every moving graphic and emphasis beat',
+                        '- Keep screen changes every 3-5 seconds to sustain retention',
+                        '',
+                        'Final QC',
+                        '- Boredom test: mark every moment attention drops and tighten it',
+                        '- Mute test: confirm the story still works visually',
+                        '- 10% rule: cut at least 10% if the edit still feels loose',
+                        '',
+                        'SEO & Metadata',
+                        `- Final title: ${idea.title}`,
+                        '- Description: hook line, 3 bullet takeaways, links, business inquiry line, and 3 hashtags',
+                        '- Tags: youtube workflow, video production, editing checklist, retention editing, creator systems, content engine, filming setup, post production, metadata optimization, b-roll planning',
+                        '',
+                        'Ready To Upload',
+                        `- Title: ${idea.title}`,
+                        '- Thumbnail: use the approved packaging promise and thumbnail direction',
+                        '- Metadata: description and tags prepared',
+                        '- Export: final video, thumbnail, and upload checklist ready',
+                        '',
+                        'Provenance',
+                        ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
+                        ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                      ].join('\n'),
           createdAt: requestedAt,
         };
         const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };

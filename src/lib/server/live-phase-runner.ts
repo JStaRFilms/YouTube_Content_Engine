@@ -18,14 +18,16 @@ function buildArtifactTitle(phase: SupportedLivePhase, version: number) {
   if (phase === 'strategy') return `Phase 1 Strategy Brief v${version}`;
   if (phase === 'packaging') return `Phase 2 Packaging Brief v${version}`;
   if (phase === 'scripting') return `Phase 3 Script Draft v${version}`;
-  return `Phase 3.5 Shorts Plan v${version}`;
+  if (phase === 'shorts') return `Phase 3.5 Shorts Plan v${version}`;
+  return `Phase 4 Production Brief v${version}`;
 }
 
 function buildArtifactKind(phase: SupportedLivePhase): Artifact['kind'] {
   if (phase === 'strategy') return 'strategy_brief';
   if (phase === 'packaging') return 'packaging_brief';
   if (phase === 'scripting') return 'script_draft';
-  return 'shorts_plan';
+  if (phase === 'shorts') return 'shorts_plan';
+  return 'production_brief';
 }
 
 export async function runLivePhase(

@@ -273,6 +273,90 @@ test('live phase runner injects strategy, packaging, and scripting artifacts for
   assert.match(captured.request!.prompt, /Phase 3\.5 shorts framework excerpt/);
 });
 
+test('live phase runner injects strategy, packaging, scripting, and shorts artifacts for production', async () => {
+  const captured: { request?: AiTextRequest } = {};
+
+  const result = await runLivePhase({
+    id: 'ai-live-5',
+    idea: {
+      id: 'idea-1',
+      title: 'Why creators should use AI SDKs',
+      summary: 'A practical breakdown for builders.',
+      hypothesis: 'Grounded AI tooling will improve shipping speed.',
+    },
+    channel: {
+      id: 'channel-1',
+      name: 'JStaRFilms Dev',
+      niche: 'AI coding',
+      audience: 'Builders',
+      goals: ['Ship faster'],
+      constraints: ['No fluff'],
+      tone: 'Direct',
+      offer: 'https://example.com',
+      competitors: ['Theo'],
+      publishingCadence: 'Weekly',
+    },
+    phase: 'production',
+    promptVersion: 'build-013-live-v1',
+    documentReferences: buildPhaseDocumentReferences('production'),
+    evidence: [
+      { id: 'evidence-1', kind: 'manual_note', title: 'Production note', summary: 'Visual changes every 3-5 seconds help retention.' },
+    ],
+    requestedAt: '2026-05-31T00:00:00.000Z',
+    artifactId: 'artifact-5',
+    artifactVersion: 1,
+    toolRun: {
+      id: 'tool-5',
+      toolName: 'manual-evidence-intake',
+      provenanceLabel: 'User-supplied local evidence',
+    },
+    priorArtifacts: [
+      { phase: 'strategy', title: 'Phase 1 Strategy Brief v1', content: 'Strategic Angle\n\nFocus on proof-first AI workflows.' },
+      { phase: 'packaging', title: 'Phase 2 Packaging Brief v1', content: 'Winning Title\n\nWhy creators should use AI SDKs' },
+      { phase: 'scripting', title: 'Phase 3 Script Draft v1', content: 'Main Script\n\nPoint 1 — Why weak process design kills output.' },
+      { phase: 'shorts', title: 'Phase 3.5 Shorts Plan v1', content: 'Posting Schedule\n\nWeek 1 topic shorts, week 2 extract shorts.' },
+    ],
+  }, createPromptCapturingService(captured), async () => [
+    {
+      documentId: 'workflow-overview',
+      title: 'Workflow Overview',
+      uri: 'docs/workflows/youtube-pipeline/youtube-pipeline.md',
+      content: 'Workflow overview excerpt',
+      truncated: false,
+      warnings: [],
+    },
+    {
+      documentId: 'production-checklist-framework',
+      title: 'Production Framework',
+      uri: 'docs/workflows/youtube-pipeline/youtube-phase4-production.md',
+      content: 'Phase 4 production workflow excerpt with pre-filming, edit plan, QC, and metadata guidance.',
+      truncated: false,
+      warnings: [],
+    },
+    {
+      documentId: 'channel-context',
+      title: 'Channel Context',
+      uri: 'docs/Project_Requirements.md',
+      content: 'Channel context excerpt',
+      truncated: false,
+      warnings: [],
+    },
+  ]);
+
+  assert.equal(result.artifact.phase, 'production');
+  assert.equal(result.artifact.kind, 'production_brief');
+  assert.equal(result.artifact.title, 'Phase 4 Production Brief v1');
+  assert.ok(captured.request);
+  assert.match(captured.request!.system ?? '', /producer and post-production lead/);
+  assert.match(captured.request!.prompt, /Phase 1 Strategy Brief v1/);
+  assert.match(captured.request!.prompt, /Phase 2 Packaging Brief v1/);
+  assert.match(captured.request!.prompt, /Phase 3 Script Draft v1/);
+  assert.match(captured.request!.prompt, /Phase 3\.5 Shorts Plan v1/);
+  assert.match(captured.request!.prompt, /Phase 4 production workflow excerpt/);
+  assert.match(captured.request!.prompt, /Return markdown with these sections exactly:/);
+  assert.match(captured.request!.prompt, /Ready To Upload/);
+});
+
 test('live phase runner surfaces document loading failures clearly', async () => {
   await assert.rejects(
     () => runLivePhase({

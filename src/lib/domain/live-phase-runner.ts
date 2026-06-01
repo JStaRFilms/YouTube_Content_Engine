@@ -3,11 +3,11 @@ import { aiRunLogSchema, artifactSchema, type Artifact, type AiRunLog } from './
 import { documentReferenceSchema } from './document-registry';
 import type { LoadedWorkflowDocument } from './live-phase-documents';
 
-const supportedLivePhases = ['strategy', 'packaging', 'scripting', 'shorts'] as const;
+const supportedLivePhases = ['strategy', 'packaging', 'scripting', 'shorts', 'production'] as const;
 export type SupportedLivePhase = (typeof supportedLivePhases)[number];
 
 const priorArtifactContextSchema = z.object({
-  phase: z.enum(['strategy', 'packaging', 'scripting'] as const),
+  phase: z.enum(['strategy', 'packaging', 'scripting', 'shorts'] as const),
   title: z.string().min(1),
   content: z.string().min(1),
 });
@@ -72,7 +72,11 @@ export function buildSystemPrompt(phase: SupportedLivePhase) {
     return 'You are a grounded YouTube scriptwriter. Use only the supplied workflow docs, channel context, approved strategy and packaging artifacts, and evidence. Output clean markdown for a retention-first YouTube script.';
   }
 
-  return 'You are a grounded YouTube Shorts strategist. Use only the supplied workflow docs, channel context, approved strategy, packaging, and scripting artifacts, plus evidence. Output clean markdown for a six-shorts bridge plan that protects main-video retention.';
+  if (phase === 'shorts') {
+    return 'You are a grounded YouTube Shorts strategist. Use only the supplied workflow docs, channel context, approved strategy, packaging, and scripting artifacts, plus evidence. Output clean markdown for a six-shorts bridge plan that protects main-video retention.';
+  }
+
+  return 'You are a grounded YouTube producer and post-production lead. Use only the supplied workflow docs, channel context, approved strategy, packaging, scripting, and shorts artifacts, plus evidence. Output clean markdown for a production-ready filming, editing, QC, and metadata brief.';
 }
 
 function formatLoadedDocuments(loadedDocuments: LoadedWorkflowDocument[]) {
@@ -217,8 +221,9 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     ].join('\n');
   }
 
-  return [
-    'Create a Phase 3.5 Shorts bridge plan for this YouTube idea.',
+  if (request.phase === 'shorts') {
+    return [
+      'Create a Phase 3.5 Shorts bridge plan for this YouTube idea.',
     '',
     'Channel Context',
     `- Name: ${request.channel.name}`,
@@ -258,6 +263,53 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     'Use the prior Strategy, Packaging, and Script artifacts explicitly when available.',
     'For Extract Shorts, include timestamp suggestions, hook options, CTA options, and the meat segment summary.',
     'Protect retention by scheduling Topic Shorts in week 1 and Extract Shorts in week 2 after the main video has its first watch-through wave.',
+      'In Provenance, include docs, evidence, and prior artifact bullets.',
+    ].join('\n');
+  }
+
+  return [
+    'Create a Phase 4 production and post-production brief for this YouTube idea.',
+    '',
+    'Channel Context',
+    `- Name: ${request.channel.name}`,
+    `- Niche: ${request.channel.niche}`,
+    `- Audience: ${request.channel.audience}`,
+    `- Goals: ${request.channel.goals.join('; ') || 'None supplied'}`,
+    `- Constraints: ${request.channel.constraints.join('; ') || 'None supplied'}`,
+    `- Tone: ${request.channel.tone}`,
+    '',
+    'Idea Context',
+    `- Title: ${request.idea.title}`,
+    `- Summary: ${request.idea.summary}`,
+    `- Hypothesis: ${request.idea.hypothesis}`,
+    '',
+    'Approved prior phase artifacts',
+    priorArtifacts,
+    '',
+    'Declared workflow documents',
+    docs,
+    '',
+    'Loaded workflow document text',
+    loadedDocsText,
+    '',
+    'Evidence',
+    evidence,
+    '',
+    'Return markdown with these sections exactly:',
+    '1. Pre-Filming Checklist',
+    '2. Filming Protocol',
+    '3. Edit Plan',
+    '4. Visual & Audio Polish',
+    '5. Final QC',
+    '6. SEO & Metadata',
+    '7. Ready To Upload',
+    '8. Provenance',
+    '',
+    'Follow the supplied Phase 4 production workflow closely.',
+    'Use prior Strategy, Packaging, Script, and Shorts artifacts explicitly when available.',
+    'In Edit Plan, include timestamped A-roll, punch-in, B-roll, graphics, and pattern interrupt guidance.',
+    'In SEO & Metadata, include a final description template and 10-15 tags.',
+    'In Ready To Upload, restate the final title, thumbnail direction, metadata readiness, and export status.',
     'In Provenance, include docs, evidence, and prior artifact bullets.',
   ].join('\n');
 }
