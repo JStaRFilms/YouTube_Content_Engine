@@ -3,11 +3,11 @@ import { aiRunLogSchema, artifactSchema, type Artifact, type AiRunLog } from './
 import { documentReferenceSchema } from './document-registry';
 import type { LoadedWorkflowDocument } from './live-phase-documents';
 
-const supportedLivePhases = ['strategy', 'packaging', 'scripting'] as const;
+const supportedLivePhases = ['strategy', 'packaging', 'scripting', 'shorts'] as const;
 export type SupportedLivePhase = (typeof supportedLivePhases)[number];
 
 const priorArtifactContextSchema = z.object({
-  phase: z.enum(['strategy', 'packaging'] as const),
+  phase: z.enum(['strategy', 'packaging', 'scripting'] as const),
   title: z.string().min(1),
   content: z.string().min(1),
 });
@@ -68,7 +68,11 @@ export function buildSystemPrompt(phase: SupportedLivePhase) {
     return 'You are a grounded YouTube packaging strategist. Use only the supplied docs, approved strategy context, and evidence. Output clean markdown with practical title and thumbnail guidance.';
   }
 
-  return 'You are a grounded YouTube scriptwriter. Use only the supplied workflow docs, channel context, approved strategy and packaging artifacts, and evidence. Output clean markdown for a retention-first YouTube script.';
+  if (phase === 'scripting') {
+    return 'You are a grounded YouTube scriptwriter. Use only the supplied workflow docs, channel context, approved strategy and packaging artifacts, and evidence. Output clean markdown for a retention-first YouTube script.';
+  }
+
+  return 'You are a grounded YouTube Shorts strategist. Use only the supplied workflow docs, channel context, approved strategy, packaging, and scripting artifacts, plus evidence. Output clean markdown for a six-shorts bridge plan that protects main-video retention.';
 }
 
 function formatLoadedDocuments(loadedDocuments: LoadedWorkflowDocument[]) {
@@ -169,8 +173,52 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     ].join('\n');
   }
 
+  if (request.phase === 'scripting') {
+    return [
+      'Create a Phase 3 scripting brief for this YouTube idea.',
+      '',
+      'Channel Context',
+      `- Name: ${request.channel.name}`,
+      `- Niche: ${request.channel.niche}`,
+      `- Audience: ${request.channel.audience}`,
+      `- Goals: ${request.channel.goals.join('; ') || 'None supplied'}`,
+      `- Constraints: ${request.channel.constraints.join('; ') || 'None supplied'}`,
+      `- Tone: ${request.channel.tone}`,
+      '',
+      'Idea Context',
+      `- Title: ${request.idea.title}`,
+      `- Summary: ${request.idea.summary}`,
+      `- Hypothesis: ${request.idea.hypothesis}`,
+      '',
+      'Approved prior phase artifacts',
+      priorArtifacts,
+      '',
+      'Declared workflow documents',
+      docs,
+      '',
+      'Loaded workflow document text',
+      loadedDocsText,
+      '',
+      'Evidence',
+      evidence,
+      '',
+      'Return markdown with these sections exactly:',
+      '1. Hook Options',
+      '2. Hook Draft (0:00-0:45)',
+      '3. Breaking Beliefs',
+      '4. Main Script',
+      '5. Outro & CTA',
+      '6. Provenance',
+      '',
+      'Follow the supplied Phase 3 scripting workflow closely.',
+      'Use the prior Strategy and Packaging artifacts when available.',
+      'In Main Script, include clear section labels, loop transitions, and visual cue notes.',
+      'In Provenance, include both docs, evidence, and prior artifact bullets.',
+    ].join('\n');
+  }
+
   return [
-    'Create a Phase 3 scripting brief for this YouTube idea.',
+    'Create a Phase 3.5 Shorts bridge plan for this YouTube idea.',
     '',
     'Channel Context',
     `- Name: ${request.channel.name}`,
@@ -198,16 +246,18 @@ export function buildUserPrompt(request: LivePhaseRunRequest, loadedDocuments: L
     evidence,
     '',
     'Return markdown with these sections exactly:',
-    '1. Hook Options',
-    '2. Hook Draft (0:00-0:45)',
-    '3. Breaking Beliefs',
-    '4. Main Script',
-    '5. Outro & CTA',
+    '1. Topic Shorts',
+    '2. Extract Shorts',
+    '3. Posting Schedule',
+    '4. Recording Checklist',
+    '5. Retention Protection Notes',
     '6. Provenance',
     '',
-    'Follow the supplied Phase 3 scripting workflow closely.',
-    'Use the prior Strategy and Packaging artifacts when available.',
-    'In Main Script, include clear section labels, loop transitions, and visual cue notes.',
-    'In Provenance, include both docs, evidence, and prior artifact bullets.',
+    'Follow the supplied Phase 3.5 Shorts workflow closely.',
+    'Generate exactly 3 Topic Shorts and 3 Extract Shorts.',
+    'Use the prior Strategy, Packaging, and Script artifacts explicitly when available.',
+    'For Extract Shorts, include timestamp suggestions, hook options, CTA options, and the meat segment summary.',
+    'Protect retention by scheduling Topic Shorts in week 1 and Extract Shorts in week 2 after the main video has its first watch-through wave.',
+    'In Provenance, include docs, evidence, and prior artifact bullets.',
   ].join('\n');
 }

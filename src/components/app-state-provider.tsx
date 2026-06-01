@@ -283,11 +283,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         const requestedAt = now();
         const strategyRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'strategy');
         const packagingRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'packaging');
+        const scriptingRun = current.phaseRuns.find((item) => item.ideaId === ideaId && item.phase === 'scripting');
         if (phase === 'packaging' && !['approved', 'skipped'].includes(strategyRun?.status ?? '')) {
           setRunningPhase(null);
           return;
         }
         if (phase === 'scripting' && (!['approved', 'skipped'].includes(strategyRun?.status ?? '') || !['approved', 'skipped'].includes(packagingRun?.status ?? ''))) {
+          setRunningPhase(null);
+          return;
+        }
+        if (phase === 'shorts' && !['approved', 'skipped'].includes(scriptingRun?.status ?? '')) {
           setRunningPhase(null);
           return;
         }
@@ -297,15 +302,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             ? ['channelProfile', 'ideaHypothesis', 'approvedStrategyBrief']
             : phase === 'scripting'
               ? ['approvedStrategyBrief', 'approvedPackagingBrief']
-              : ['channelProfile', 'ideaHypothesis'];
+              : phase === 'shorts'
+                ? ['approvedScriptDraft']
+                : ['channelProfile', 'ideaHypothesis'];
         const readiness = evaluatePhaseReadiness(phase, readinessInputs, ideaEvidence);
         const version = current.artifacts.filter((item) => item.ideaId === ideaId && item.phase === phase).length + 1;
         const toolRun = { id: slugId(`tool-${phase}`), toolName: 'manual-evidence-intake', provenanceLabel: 'User-supplied local evidence' };
         const documentReferences = buildPhaseDocumentReferences(phase);
         const priorArtifacts = current.artifacts
-          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging'))
+          .filter((item) => item.ideaId === ideaId && (item.phase === 'strategy' || item.phase === 'packaging' || item.phase === 'scripting'))
           .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1)
-          .map((item) => ({ phase: item.phase, title: item.title, content: item.content }));
+          .map((item) => ({ phase: item.phase as 'strategy' | 'packaging' | 'scripting', title: item.title, content: item.content }));
 
         const applyResult = (artifact: Artifact, aiRun: AiRunLog) => {
           const updatedPhaseRun: PhaseRun = {
@@ -328,7 +335,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           }));
         };
 
-        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting')) {
+        if (generationMode === 'live' && (phase === 'strategy' || phase === 'packaging' || phase === 'scripting' || phase === 'shorts')) {
           try {
             const payload = livePhaseRunRequestSchema.parse({
               id: slugId(`ai-${phase}`),
@@ -340,7 +347,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
               },
               channel: current.channel,
               phase,
-              promptVersion: 'build-009-live-v1',
+              promptVersion: 'build-012-live-v1',
               documentReferences,
               evidence: ideaEvidence.map((item) => ({ id: item.id, kind: item.kind, title: item.title, summary: item.summary })),
               requestedAt,
@@ -386,7 +393,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           ...response.artifact,
           id: slugId(`artifact-${phase}`),
           version,
-          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : `Phase 3 Script Draft v${version}`,
+          title: phase === 'strategy' ? `Phase 1 Strategy Brief v${version}` : phase === 'packaging' ? `Phase 2 Packaging Brief v${version}` : phase === 'scripting' ? `Phase 3 Script Draft v${version}` : `Phase 3.5 Shorts Plan v${version}`,
           content:
             phase === 'strategy'
               ? [
@@ -423,33 +430,88 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
                     `Provenance`,
                     ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
                   ].join('\n')
-                : [
-                    'Hook Options',
-                    '- Most creators script this the wrong way. Here is the retention-first version.',
-                    '- I rewrote this video structure so viewers stop dropping at 30 seconds.',
-                    '- Stop writing YouTube scripts like blog posts.',
-                    '',
-                    'Hook Draft (0:00-0:45)',
-                    'Open with the cost of weak scripting, prove why this topic matters now, establish earned credibility, and promise three practical fixes.',
-                    '',
-                    'Breaking Beliefs',
-                    'Most creators think more information wins. It does not. Tension, clarity, and pacing win.',
-                    '',
-                    'Main Script',
-                    '## Point 1 — Why viewers leave',
-                    '[Visual cue: retention graph + failed hook examples]',
-                    '## Point 2 — The new scripting mechanism',
-                    '[Visual cue: annotated script beats]',
-                    '## Point 3 — Apply it to this video idea',
-                    '[Visual cue: before/after script comparison]',
-                    '',
-                    'Outro & CTA',
-                    'Bridge naturally into the next video that solves the follow-up problem created by this topic.',
-                    '',
-                    'Provenance',
-                    ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
-                    ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
-                  ].join('\n'),
+                : phase === 'scripting'
+                  ? [
+                      'Hook Options',
+                      '- Most creators script this the wrong way. Here is the retention-first version.',
+                      '- I rewrote this video structure so viewers stop dropping at 30 seconds.',
+                      '- Stop writing YouTube scripts like blog posts.',
+                      '',
+                      'Hook Draft (0:00-0:45)',
+                      'Open with the cost of weak scripting, prove why this topic matters now, establish earned credibility, and promise three practical fixes.',
+                      '',
+                      'Breaking Beliefs',
+                      'Most creators think more information wins. It does not. Tension, clarity, and pacing win.',
+                      '',
+                      'Main Script',
+                      '## Point 1 — Why viewers leave',
+                      '[Visual cue: retention graph + failed hook examples]',
+                      '## Point 2 — The new scripting mechanism',
+                      '[Visual cue: annotated script beats]',
+                      '## Point 3 — Apply it to this video idea',
+                      '[Visual cue: before/after script comparison]',
+                      '',
+                      'Outro & CTA',
+                      'Bridge naturally into the next video that solves the follow-up problem created by this topic.',
+                      '',
+                      'Provenance',
+                      ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
+                      ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                    ].join('\n')
+                  : [
+                      'Topic Shorts',
+                      '### Topic Short 1 — Hot Take',
+                      '- Script: "Most creators are using Shorts backwards. Post topic-led Shorts before your extract clips if you want the long-form video to survive."',
+                      '- Post: Monday (with main video)',
+                      '### Topic Short 2 — Quick Win',
+                      '- Script: "Steal one sharp lesson from your main video, but teach it as a standalone 45-second win with a stronger first line."',
+                      '- Post: Wednesday',
+                      '### Topic Short 3 — Story Hook',
+                      '- Script: "I changed one part of this workflow and the whole content system became easier to ship. Full breakdown in the main upload."',
+                      '- Post: Friday',
+                      '',
+                      'Extract Shorts',
+                      '### Extract Short 1 — Result',
+                      '- Timestamp: 01:10 - 01:55',
+                      '- Hook options: "You think this workflow is overkill, but look at the output." | "I turned one video into seven assets. Watch this."',
+                      '- Meat summary: Showcase the main result/payoff moment from the script.',
+                      '- CTA options: "Want the full breakdown? Main video is linked below." | "This is only the payoff. The full system is in the long-form video."',
+                      '- Post: Next Monday',
+                      '### Extract Short 2 — Pain',
+                      '- Timestamp: 02:20 - 03:00',
+                      '- Hook options: "Stop doing Shorts this way. It hurts your retention." | "If you clip the wrong section first, your main video pays for it."',
+                      '- Meat summary: Call out the main mistake or pain point.',
+                      '- CTA options: "I break the fix down step by step in the full video." | "There is a better way, and it is in the main upload."',
+                      '- Post: Next Wednesday',
+                      '### Extract Short 3 — Value',
+                      '- Timestamp: 04:10 - 04:55',
+                      '- Hook options: "This is the fastest way to turn one video into six Shorts." | "Everyone skips this planning step. That is the mistake."',
+                      '- Meat summary: Deliver one standalone actionable lesson.',
+                      '- CTA options: "This was step one. Full masterclass is linked below." | "The full workflow is in the long-form breakdown."',
+                      '- Post: Next Friday',
+                      '',
+                      'Posting Schedule',
+                      '- Monday (Day 1): Main Video + Topic Short 1',
+                      '- Wednesday: Topic Short 2',
+                      '- Friday: Topic Short 3',
+                      '- Next Monday: Extract Short 1',
+                      '- Next Wednesday: Extract Short 2',
+                      '- Next Friday: Extract Short 3',
+                      '',
+                      'Recording Checklist',
+                      '- [ ] Record 3 topic shorts after the main video in the same setup',
+                      '- [ ] Record 3 short hook intros',
+                      '- [ ] Record 3 short CTA outros',
+                      '- [ ] Clip 3 meat segments from the main video edit',
+                      '',
+                      'Retention Protection Notes',
+                      '- Post extract Shorts after the main video has had its first watch-through wave.',
+                      '- Keep topic Shorts fresh so they build interest without spoiling key long-form moments.',
+                      '',
+                      'Provenance',
+                      ...priorArtifacts.map((item) => `- prior ${item.phase}: ${item.title}`),
+                      ...ideaEvidence.map((item) => `- ${item.kind}: ${item.title} (${item.sourceLabel})`),
+                    ].join('\n'),
           createdAt: requestedAt,
         };
         const aiRun: AiRunLog = { ...response.runLog, artifactIds: [artifact.id], outputSummary: artifact.title };
